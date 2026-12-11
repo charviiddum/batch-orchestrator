@@ -1,0 +1,20 @@
+{"id": "1", "prompt": "Summarize topic 1"}
+{"id": "2", "prompt": "Summarize topic 2"}
+{"id": "3", "prompt": "Summarize topic 3"}
+{"id": "4", "prompt": "Summarize topic 4"}
+{"id": "5", "prompt": "Summarize topic 5"}
+{"id": "6", "prompt": "Summarize topic 6"}
+{"id": "7", "prompt": "This prompt is __POISON__ and will be rejected"}
+{"id": "8", "prompt": "Summarize topic 8"}
+{"id": "9", "prompt": "Summarize topic 9"}
+{"id": "10", "prompt": "Summarize topic 10"}
+{"id": "11", "prompt": "Summarize topic 11"}
+{"id": "12", "prompt": "Summarize topic 12"}
+{"id": "13", "prompt": "This prompt is __POISON__ and will be rejected"}
+{"id": "14", "prompt": "Summarize topic 14"}
+{"id": "15", "prompt": "Summarize topic 15"}
+{"id": "16", "prompt": "Summarize topic 16"}
+{"id": "17", "prompt": "Summarize topic 17"}
+{"id": "18", "prompt": "Summarize topic 18"}
+{"id": "19", "prompt": "Summarize topic 19"}
+{"id": "20", "prompt": "Summarize topic 20"}

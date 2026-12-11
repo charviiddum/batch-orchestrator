@@ -1,0 +1,87 @@
+package com.batchforge.worker;
+
+import com.batchforge.provider.LlmRequest;
+import com.batchforge.provider.LlmResponse;
+import com.batchforge.provider.ProviderException;
+import com.batchforge.provider.ProviderRouter;
+import com.batchforge.reliability.ErrorClassifier;
+import com.batchforge.reliability.FailureCategory;
+import com.batchforge.task.ClaimOutcome;
+import com.batchforge.task.ClaimedTask;
+import com.batchforge.task.TaskClaimService;
+import com.batchforge.task.TaskCompletionService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+/**
+ * One unit of work: claim -> (cache hit | call provider) -> record outcome.
+ * Stateless and thread-safe; the WorkerPool calls it from many threads.
+ */
+@Component
+public class Worker {
+
+    private static final Logger log = LoggerFactory.getLogger(Worker.class);
+
+    private final TaskClaimService claims;
+    private final TaskCompletionService completions;
+    private final ProviderRouter providers;
+    private final ErrorClassifier classifier;
+    private final WorkerHeartbeat heartbeat;
+
+    public Worker(TaskClaimService claims, TaskCompletionService completions, ProviderRouter providers,
+                  ErrorClassifier classifier, WorkerHeartbeat heartbeat) {
+        this.claims = claims;
+        this.completions = completions;
+        this.providers = providers;
+        this.classifier = classifier;
+        this.heartbeat = heartbeat;
+    }
+
+    /**
+     * Processes at most one task.
+     *
+     * @return false if no task was available (caller should back off)
+     */
+    public boolean processNext(String workerId) {
+        ClaimOutcome outcome = claims.claim(workerId);
+        return switch (outcome) {
+            case ClaimOutcome.None none -> false;
+            case ClaimOutcome.CacheHit hit -> true;
+            case ClaimOutcome.Claimed claimed -> {
+                execute(claimed.task());
+                yield true;
+            }
+        };
+    }
+
+    void execute(ClaimedTask task) {
+        heartbeat.register(task);
+        long start = System.nanoTime();
+        try {
+            LlmRequest request = new LlmRequest(task.model(), task.prompt(), task.maxOutputTokens(),
+                    task.temperature(), task.idempotencyKey(), task.attemptNo());
+            LlmResponse response;
+            try {
+                response = providers.forModel(task.model()).generate(request);
+            } catch (ProviderException e) {
+                FailureCategory category = classifier.classify(e);
+                completions.fail(task, category, e.getMessage(), e.httpStatus(), e.retryAfterMs(), elapsedMs(start));
+                return;
+            } catch (RuntimeException e) {
+                log.error("Unexpected error calling provider for task {}", task.taskId(), e);
+                completions.fail(task, classifier.classify(e), e.toString(), null, null, elapsedMs(start));
+                return;
+            }
+            completions.succeed(task, response, elapsedMs(start));
+        } finally {
+            // Completion failures (e.g. database down) propagate to the pool loop; the lease then
+            // expires and the reaper recovers the task.
+            heartbeat.unregister(task);
+        }
+    }
+
+    private static long elapsedMs(long startNanos) {
+        return (System.nanoTime() - startNanos) / 1_000_000;
+    }
+}

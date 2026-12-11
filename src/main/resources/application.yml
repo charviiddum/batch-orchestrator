@@ -1,0 +1,84 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: batchforge
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/batchforge}
+    username: ${DB_USER:batchforge}
+    password: ${DB_PASSWORD:batchforge}
+    hikari:
+      maximum-pool-size: 30
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  task:
+    scheduling:
+      pool:
+        size: 3   # heartbeat, lease reaper and job reconciler must not starve each other
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+batchforge:
+  submission:
+    max-lines: 100000
+    max-prompt-chars: 32000
+    cache-version: 1
+    default-model: mock-gpt
+    default-max-concurrency: 5
+    default-max-attempts: 3
+    default-max-output-tokens: 256
+
+  worker:
+    enabled: ${WORKER_ENABLED:true}
+    # Threads in the fixed pool. The ConcurrencyGate caps how many are actually calling the provider.
+    pool-size: 20
+    initial-concurrency: 5
+    poll-interval-ms: 200
+    lease-seconds: 30
+    heartbeat-seconds: 10
+    reaper-interval-ms: 5000
+    reconcile-interval-ms: 2000
+
+  retry:
+    base-delay-ms: 1000
+    max-delay-ms: 30000
+
+  # USD per 1M tokens. Used for pre-request reservations (worst case) and post-request accounting.
+  pricing:
+    default-price:
+      input-per-million: 0.50
+      output-per-million: 1.50
+    models:
+      mock-gpt:
+        input-per-million: 0.50
+        output-per-million: 1.50
+
+  provider:
+    mock:
+      seed: 42
+      latency-mean-ms: 200
+      latency-jitter-ms: 100
+      rate-limit-per-second: 0        # 0 = no simulated rate limit
+      retry-after-ms: 1000
+      transient-error-rate: 0.05
+      timeout-rate: 0.02
+      permanent-error-rate: 0.0       # prompts containing __POISON__ always fail with 400
+      timeout-ms: 1500
+    openai:
+      enabled: ${OPENAI_ENABLED:false}
+      # Works with any OpenAI-compatible server, e.g. a free local Ollama: http://localhost:11434/v1
+      base-url: ${OPENAI_BASE_URL:http://localhost:11434/v1}
+      api-key: ${OPENAI_API_KEY:}
+      request-timeout-seconds: 120

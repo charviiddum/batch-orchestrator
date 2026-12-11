@@ -1,0 +1,1000 @@
+{"id": "1", "prompt": "Explain Raft consensus in three bullet points (variant 1)."}
+{"id": "2", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 2)."}
+{"id": "3", "prompt": "Explain Java concurrency to a junior engineer (variant 3)."}
+{"id": "4", "prompt": "Explain CQRS to a junior engineer (variant 4)."}
+{"id": "5", "prompt": "Explain idempotent APIs as an interview answer (variant 5)."}
+{"id": "6", "prompt": "Explain Java concurrency as an interview answer (variant 6)."}
+{"id": "7", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 7)."}
+{"id": "8", "prompt": "Explain vector databases in under 100 words (variant 8)."}
+{"id": "9", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 9)."}
+{"id": "10", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 10)."}
+{"id": "11", "prompt": "Explain CQRS in under 100 words (variant 11)."}
+{"id": "12", "prompt": "Explain Java concurrency as an interview answer (variant 12)."}
+{"id": "13", "prompt": "Explain consistent hashing in three bullet points (variant 13)."}
+{"id": "14", "prompt": "Explain KV caching in LLM inference comparing trade-offs (variant 14)."}
+{"id": "15", "prompt": "Explain bloom filters to a junior engineer (variant 15)."}
+{"id": "16", "prompt": "Explain bloom filters as an interview answer (variant 16)."}
+{"id": "17", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 17)."}
+{"id": "18", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 18)."}
+{"id": "19", "prompt": "Explain CQRS in three bullet points (variant 19)."}
+{"id": "20", "prompt": "Explain TCP congestion control in under 100 words (variant 20)."}
+{"id": "21", "prompt": "Explain the CAP theorem as an interview answer (variant 21)."}
+{"id": "22", "prompt": "Explain consistent hashing as an interview answer (variant 22)."}
+{"id": "23", "prompt": "Explain TCP congestion control as an interview answer (variant 23)."}
+{"id": "24", "prompt": "Explain tokenization in LLMs in three bullet points (variant 24)."}
+{"id": "25", "prompt": "Explain consistent hashing as an interview answer (variant 25)."}
+{"id": "26", "prompt": "Explain bloom filters comparing trade-offs (variant 26)."}
+{"id": "27", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 27)."}
+{"id": "28", "prompt": "Explain consistent hashing as an interview answer (variant 28)."}
+{"id": "29", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 29)."}
+{"id": "30", "prompt": "Explain bloom filters to a junior engineer (variant 30)."}
+{"id": "31", "prompt": "Explain transformer attention in three bullet points (variant 31)."}
+{"id": "32", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 32)."}
+{"id": "33", "prompt": "Explain CQRS in under 100 words (variant 33)."}
+{"id": "34", "prompt": "Explain speculative decoding with a concrete example (variant 34)."}
+{"id": "35", "prompt": "Explain PostgreSQL MVCC as an interview answer (variant 35)."}
+{"id": "36", "prompt": "Explain PostgreSQL MVCC with a concrete example (variant 36)."}
+{"id": "37", "prompt": "Explain TCP congestion control in three bullet points (variant 37)."}
+{"id": "38", "prompt": "Explain write-ahead logging comparing trade-offs (variant 38)."}
+{"id": "39", "prompt": "Explain speculative decoding in three bullet points (variant 39)."}
+{"id": "40", "prompt": "Explain vector databases as an interview answer (variant 40)."}
+{"id": "41", "prompt": "Explain TCP congestion control as an interview answer (variant 41)."}
+{"id": "42", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 42)."}
+{"id": "43", "prompt": "Explain embedding models in under 100 words (variant 43)."}
+{"id": "44", "prompt": "Explain TCP congestion control as an interview answer (variant 44)."}
+{"id": "45", "prompt": "Explain vector databases to a junior engineer (variant 45)."}
+{"id": "46", "prompt": "Explain event sourcing in under 100 words (variant 46)."}
+{"id": "47", "prompt": "Explain write-ahead logging with a concrete example (variant 47)."}
+{"id": "48", "prompt": "Explain the CAP theorem in under 100 words (variant 48)."}
+{"id": "49", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 49)."}
+{"id": "50", "prompt": "Explain tokenization in LLMs to a junior engineer (variant 50)."}
+{"id": "51", "prompt": "Explain speculative decoding as an interview answer (variant 51)."}
+{"id": "52", "prompt": "Explain bloom filters with a concrete example (variant 52)."}
+{"id": "53", "prompt": "Explain Raft consensus comparing trade-offs (variant 53)."}
+{"id": "54", "prompt": "Explain idempotent APIs as an interview answer (variant 54)."}
+{"id": "55", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 55)."}
+{"id": "56", "prompt": "Explain PostgreSQL MVCC to a junior engineer (variant 56)."}
+{"id": "57", "prompt": "Explain vector databases with a concrete example (variant 57)."}
+{"id": "58", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 58)."}
+{"id": "59", "prompt": "Explain tokenization in LLMs to a junior engineer (variant 59)."}
+{"id": "60", "prompt": "Explain Java concurrency comparing trade-offs (variant 60)."}
+{"id": "61", "prompt": "Explain retrieval-augmented generation with a concrete example (variant 61)."}
+{"id": "62", "prompt": "Explain KV caching in LLM inference as an interview answer (variant 62)."}
+{"id": "63", "prompt": "Explain tokenization in LLMs in under 100 words (variant 63)."}
+{"id": "64", "prompt": "Explain TCP congestion control comparing trade-offs (variant 64)."}
+{"id": "65", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 65)."}
+{"id": "66", "prompt": "Explain idempotent APIs to a junior engineer (variant 66)."}
+{"id": "67", "prompt": "Explain PostgreSQL MVCC with a concrete example (variant 67)."}
+{"id": "68", "prompt": "Explain write-ahead logging as an interview answer (variant 68)."}
+{"id": "69", "prompt": "Explain consistent hashing in under 100 words (variant 69)."}
+{"id": "70", "prompt": "Explain Java concurrency in three bullet points (variant 70)."}
+{"id": "71", "prompt": "Explain speculative decoding with a concrete example (variant 71)."}
+{"id": "72", "prompt": "Explain the CAP theorem comparing trade-offs (variant 72)."}
+{"id": "73", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 73)."}
+{"id": "74", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 74)."}
+{"id": "75", "prompt": "Explain vector databases in three bullet points (variant 75)."}
+{"id": "76", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 76)."}
+{"id": "77", "prompt": "Explain CQRS with a concrete example (variant 77)."}
+{"id": "78", "prompt": "Explain the CAP theorem in under 100 words (variant 78)."}
+{"id": "79", "prompt": "Explain CQRS with a concrete example (variant 79)."}
+{"id": "80", "prompt": "Explain retrieval-augmented generation in under 100 words (variant 80)."}
+{"id": "81", "prompt": "Explain idempotent APIs comparing trade-offs (variant 81)."}
+{"id": "82", "prompt": "Explain exponential backoff with jitter in three bullet points (variant 82)."}
+{"id": "83", "prompt": "Explain the CAP theorem to a junior engineer (variant 83)."}
+{"id": "84", "prompt": "Explain write-ahead logging in three bullet points (variant 84)."}
+{"id": "85", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 85)."}
+{"id": "86", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 86)."}
+{"id": "87", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 87)."}
+{"id": "88", "prompt": "Explain write-ahead logging with a concrete example (variant 88)."}
+{"id": "89", "prompt": "Explain TCP congestion control to a junior engineer (variant 89)."}
+{"id": "90", "prompt": "Explain the CAP theorem in under 100 words (variant 90)."}
+{"id": "91", "prompt": "Explain CQRS with a concrete example (variant 91)."}
+{"id": "92", "prompt": "Explain transformer attention as an interview answer (variant 92)."}
+{"id": "93", "prompt": "Explain Raft consensus in three bullet points (variant 93)."}
+{"id": "94", "prompt": "Explain retrieval-augmented generation as an interview answer (variant 94)."}
+{"id": "95", "prompt": "Explain transformer attention comparing trade-offs (variant 95)."}
+{"id": "96", "prompt": "Explain tokenization in LLMs comparing trade-offs (variant 96)."}
+{"id": "97", "prompt": "Explain Java concurrency in under 100 words (variant 97)."}
+{"id": "98", "prompt": "Explain speculative decoding comparing trade-offs (variant 98)."}
+{"id": "99", "prompt": "Explain CQRS in under 100 words (variant 99)."}
+{"id": "100", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 100)."}
+{"id": "101", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 101)."}
+{"id": "102", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 102)."}
+{"id": "103", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 103)."}
+{"id": "104", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 104)."}
+{"id": "105", "prompt": "Explain B-trees vs LSM trees in under 100 words (variant 105)."}
+{"id": "106", "prompt": "Explain write-ahead logging to a junior engineer (variant 106)."}
+{"id": "107", "prompt": "Explain Raft consensus as an interview answer (variant 107)."}
+{"id": "108", "prompt": "Explain Java concurrency to a junior engineer (variant 108)."}
+{"id": "109", "prompt": "Explain database indexing as an interview answer (variant 109)."}
+{"id": "110", "prompt": "Explain the CAP theorem as an interview answer (variant 110)."}
+{"id": "111", "prompt": "Explain consistent hashing with a concrete example (variant 111)."}
+{"id": "112", "prompt": "Explain transformer attention to a junior engineer (variant 112)."}
+{"id": "113", "prompt": "Explain vector databases in three bullet points (variant 113)."}
+{"id": "114", "prompt": "Explain transformer attention in under 100 words (variant 114)."}
+{"id": "115", "prompt": "Explain the CAP theorem comparing trade-offs (variant 115)."}
+{"id": "116", "prompt": "Explain HTTP/2 multiplexing with a concrete example (variant 116)."}
+{"id": "117", "prompt": "Explain transformer attention with a concrete example (variant 117)."}
+{"id": "118", "prompt": "Explain SKIP LOCKED queues to a junior engineer (variant 118)."}
+{"id": "119", "prompt": "Explain consistent hashing in under 100 words (variant 119)."}
+{"id": "120", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 120)."}
+{"id": "121", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 121)."}
+{"id": "122", "prompt": "Explain vector databases in three bullet points (variant 122)."}
+{"id": "123", "prompt": "Explain consistent hashing comparing trade-offs (variant 123)."}
+{"id": "124", "prompt": "Explain Raft consensus comparing trade-offs (variant 124)."}
+{"id": "125", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 125)."}
+{"id": "126", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 126)."}
+{"id": "127", "prompt": "Explain event sourcing to a junior engineer (variant 127)."}
+{"id": "128", "prompt": "Explain B-trees vs LSM trees as an interview answer (variant 128)."}
+{"id": "129", "prompt": "Explain idempotent APIs in three bullet points (variant 129)."}
+{"id": "130", "prompt": "Explain retrieval-augmented generation as an interview answer (variant 130)."}
+{"id": "131", "prompt": "Explain database indexing as an interview answer (variant 131)."}
+{"id": "132", "prompt": "Explain TCP congestion control comparing trade-offs (variant 132)."}
+{"id": "133", "prompt": "Explain vector databases comparing trade-offs (variant 133)."}
+{"id": "134", "prompt": "Explain HTTP/2 multiplexing as an interview answer (variant 134)."}
+{"id": "135", "prompt": "Explain idempotent APIs in three bullet points (variant 135)."}
+{"id": "136", "prompt": "Explain idempotent APIs in three bullet points (variant 136)."}
+{"id": "137", "prompt": "Explain CQRS as an interview answer (variant 137)."}
+{"id": "138", "prompt": "Explain speculative decoding as an interview answer (variant 138)."}
+{"id": "139", "prompt": "Explain Raft consensus comparing trade-offs (variant 139)."}
+{"id": "140", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 140)."}
+{"id": "141", "prompt": "Explain speculative decoding in three bullet points (variant 141)."}
+{"id": "142", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 142)."}
+{"id": "143", "prompt": "Explain embedding models in three bullet points (variant 143)."}
+{"id": "144", "prompt": "Explain B-trees vs LSM trees as an interview answer (variant 144)."}
+{"id": "145", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 145)."}
+{"id": "146", "prompt": "Explain embedding models to a junior engineer (variant 146)."}
+{"id": "147", "prompt": "Explain database indexing with a concrete example (variant 147)."}
+{"id": "148", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 148)."}
+{"id": "149", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 149)."}
+{"id": "150", "prompt": "Explain transformer attention with a concrete example (variant 150)."}
+{"id": "151", "prompt": "Explain PostgreSQL MVCC comparing trade-offs (variant 151)."}
+{"id": "152", "prompt": "Explain idempotent APIs with a concrete example (variant 152)."}
+{"id": "153", "prompt": "Explain vector databases in three bullet points (variant 153)."}
+{"id": "154", "prompt": "Explain consistent hashing in three bullet points (variant 154)."}
+{"id": "155", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 155)."}
+{"id": "156", "prompt": "Explain Raft consensus in three bullet points (variant 156)."}
+{"id": "157", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 157)."}
+{"id": "158", "prompt": "Explain transformer attention to a junior engineer (variant 158)."}
+{"id": "159", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 159)."}
+{"id": "160", "prompt": "Explain idempotent APIs comparing trade-offs (variant 160)."}
+{"id": "161", "prompt": "Explain vector databases comparing trade-offs (variant 161)."}
+{"id": "162", "prompt": "Explain consistent hashing in under 100 words (variant 162)."}
+{"id": "163", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 163)."}
+{"id": "164", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 164)."}
+{"id": "165", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 165)."}
+{"id": "166", "prompt": "Explain Raft consensus to a junior engineer (variant 166)."}
+{"id": "167", "prompt": "Explain embedding models in under 100 words (variant 167)."}
+{"id": "168", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 168)."}
+{"id": "169", "prompt": "Explain embedding models to a junior engineer (variant 169)."}
+{"id": "170", "prompt": "Explain embedding models in three bullet points (variant 170)."}
+{"id": "171", "prompt": "Explain write-ahead logging in three bullet points (variant 171)."}
+{"id": "172", "prompt": "Explain database indexing in three bullet points (variant 172)."}
+{"id": "173", "prompt": "Explain bloom filters in under 100 words (variant 173)."}
+{"id": "174", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 174)."}
+{"id": "175", "prompt": "Explain transformer attention as an interview answer (variant 175)."}
+{"id": "176", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 176)."}
+{"id": "177", "prompt": "Explain idempotent APIs in three bullet points (variant 177)."}
+{"id": "178", "prompt": "Explain CQRS as an interview answer (variant 178)."}
+{"id": "179", "prompt": "Explain the CAP theorem to a junior engineer (variant 179)."}
+{"id": "180", "prompt": "Explain database indexing comparing trade-offs (variant 180)."}
+{"id": "181", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 181)."}
+{"id": "182", "prompt": "Explain event sourcing comparing trade-offs (variant 182)."}
+{"id": "183", "prompt": "Explain the CAP theorem in under 100 words (variant 183)."}
+{"id": "184", "prompt": "Explain B-trees vs LSM trees in three bullet points (variant 184)."}
+{"id": "185", "prompt": "Explain database indexing with a concrete example (variant 185)."}
+{"id": "186", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 186)."}
+{"id": "187", "prompt": "Explain event sourcing in three bullet points (variant 187)."}
+{"id": "188", "prompt": "Explain speculative decoding as an interview answer (variant 188)."}
+{"id": "189", "prompt": "Explain Raft consensus with a concrete example (variant 189)."}
+{"id": "190", "prompt": "Explain CQRS in under 100 words (variant 190)."}
+{"id": "191", "prompt": "Explain the CAP theorem to a junior engineer (variant 191)."}
+{"id": "192", "prompt": "Explain embedding models with a concrete example (variant 192)."}
+{"id": "193", "prompt": "Explain PostgreSQL MVCC comparing trade-offs (variant 193)."}
+{"id": "194", "prompt": "Explain bloom filters as an interview answer (variant 194)."}
+{"id": "195", "prompt": "Explain rate limiting algorithms as an interview answer (variant 195)."}
+{"id": "196", "prompt": "Explain the CAP theorem as an interview answer (variant 196)."}
+{"id": "197", "prompt": "Explain the CAP theorem as an interview answer (variant 197)."}
+{"id": "198", "prompt": "Explain event sourcing to a junior engineer (variant 198)."}
+{"id": "199", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 199)."}
+{"id": "200", "prompt": "Explain transformer attention to a junior engineer (variant 200)."}
+{"id": "201", "prompt": "Explain speculative decoding in three bullet points (variant 201)."}
+{"id": "202", "prompt": "Explain write-ahead logging in three bullet points (variant 202)."}
+{"id": "203", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 203)."}
+{"id": "204", "prompt": "Explain embedding models to a junior engineer (variant 204)."}
+{"id": "205", "prompt": "Explain CQRS to a junior engineer (variant 205)."}
+{"id": "206", "prompt": "Explain Raft consensus comparing trade-offs (variant 206)."}
+{"id": "207", "prompt": "Explain event sourcing as an interview answer (variant 207)."}
+{"id": "208", "prompt": "Explain CQRS in under 100 words (variant 208)."}
+{"id": "209", "prompt": "Explain speculative decoding to a junior engineer (variant 209)."}
+{"id": "210", "prompt": "Explain CQRS to a junior engineer (variant 210)."}
+{"id": "211", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 211)."}
+{"id": "212", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 212)."}
+{"id": "213", "prompt": "Explain speculative decoding to a junior engineer (variant 213)."}
+{"id": "214", "prompt": "Explain event sourcing in under 100 words (variant 214)."}
+{"id": "215", "prompt": "Explain CQRS to a junior engineer (variant 215)."}
+{"id": "216", "prompt": "Explain speculative decoding to a junior engineer (variant 216)."}
+{"id": "217", "prompt": "Explain PostgreSQL MVCC with a concrete example (variant 217)."}
+{"id": "218", "prompt": "Explain transformer attention as an interview answer (variant 218)."}
+{"id": "219", "prompt": "Explain transformer attention as an interview answer (variant 219)."}
+{"id": "220", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 220)."}
+{"id": "221", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 221)."}
+{"id": "222", "prompt": "Explain event sourcing as an interview answer (variant 222)."}
+{"id": "223", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 223)."}
+{"id": "224", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 224)."}
+{"id": "225", "prompt": "Explain event sourcing with a concrete example (variant 225)."}
+{"id": "226", "prompt": "Explain CQRS in three bullet points (variant 226)."}
+{"id": "227", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 227)."}
+{"id": "228", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 228)."}
+{"id": "229", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 229)."}
+{"id": "230", "prompt": "Explain Raft consensus to a junior engineer (variant 230)."}
+{"id": "231", "prompt": "Explain tokenization in LLMs in three bullet points (variant 231)."}
+{"id": "232", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 232)."}
+{"id": "233", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 233)."}
+{"id": "234", "prompt": "Explain TCP congestion control to a junior engineer (variant 234)."}
+{"id": "235", "prompt": "Explain speculative decoding in three bullet points (variant 235)."}
+{"id": "236", "prompt": "Explain retrieval-augmented generation comparing trade-offs (variant 236)."}
+{"id": "237", "prompt": "Explain tokenization in LLMs with a concrete example (variant 237)."}
+{"id": "238", "prompt": "Explain the CAP theorem with a concrete example (variant 238)."}
+{"id": "239", "prompt": "Explain the CAP theorem in under 100 words (variant 239)."}
+{"id": "240", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 240)."}
+{"id": "241", "prompt": "Explain consistent hashing in under 100 words (variant 241)."}
+{"id": "242", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 242)."}
+{"id": "243", "prompt": "Explain tokenization in LLMs in three bullet points (variant 243)."}
+{"id": "244", "prompt": "Explain write-ahead logging comparing trade-offs (variant 244)."}
+{"id": "245", "prompt": "Explain rate limiting algorithms as an interview answer (variant 245)."}
+{"id": "246", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 246)."}
+{"id": "247", "prompt": "Explain rate limiting algorithms in three bullet points (variant 247)."}
+{"id": "248", "prompt": "Explain idempotent APIs with a concrete example (variant 248)."}
+{"id": "249", "prompt": "Explain vector databases comparing trade-offs (variant 249)."}
+{"id": "250", "prompt": "Explain idempotent APIs to a junior engineer (variant 250)."}
+{"id": "251", "prompt": "Explain Raft consensus as an interview answer (variant 251)."}
+{"id": "252", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 252)."}
+{"id": "253", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 253)."}
+{"id": "254", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 254)."}
+{"id": "255", "prompt": "Explain event sourcing as an interview answer (variant 255)."}
+{"id": "256", "prompt": "Explain TCP congestion control as an interview answer (variant 256)."}
+{"id": "257", "prompt": "Explain vector databases to a junior engineer (variant 257)."}
+{"id": "258", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 258)."}
+{"id": "259", "prompt": "Explain vector databases with a concrete example (variant 259)."}
+{"id": "260", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 260)."}
+{"id": "261", "prompt": "Explain speculative decoding in three bullet points (variant 261)."}
+{"id": "262", "prompt": "Explain HTTP/2 multiplexing in three bullet points (variant 262)."}
+{"id": "263", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 263)."}
+{"id": "264", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 264)."}
+{"id": "265", "prompt": "Explain the CAP theorem as an interview answer (variant 265)."}
+{"id": "266", "prompt": "Explain event sourcing as an interview answer (variant 266)."}
+{"id": "267", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 267)."}
+{"id": "268", "prompt": "Explain Raft consensus to a junior engineer (variant 268)."}
+{"id": "269", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 269)."}
+{"id": "270", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 270)."}
+{"id": "271", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 271)."}
+{"id": "272", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 272)."}
+{"id": "273", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 273)."}
+{"id": "274", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 274)."}
+{"id": "275", "prompt": "Explain transformer attention in three bullet points (variant 275)."}
+{"id": "276", "prompt": "Explain vector databases with a concrete example (variant 276)."}
+{"id": "277", "prompt": "Explain consistent hashing in under 100 words (variant 277)."}
+{"id": "278", "prompt": "Explain database indexing with a concrete example (variant 278)."}
+{"id": "279", "prompt": "Explain CQRS in under 100 words (variant 279)."}
+{"id": "280", "prompt": "Explain HTTP/2 multiplexing as an interview answer (variant 280)."}
+{"id": "281", "prompt": "Explain the CAP theorem to a junior engineer (variant 281)."}
+{"id": "282", "prompt": "Explain event sourcing comparing trade-offs (variant 282)."}
+{"id": "283", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 283)."}
+{"id": "284", "prompt": "Explain write-ahead logging with a concrete example (variant 284)."}
+{"id": "285", "prompt": "Explain Java concurrency in three bullet points (variant 285)."}
+{"id": "286", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 286)."}
+{"id": "287", "prompt": "Explain KV caching in LLM inference with a concrete example (variant 287)."}
+{"id": "288", "prompt": "Explain event sourcing in three bullet points (variant 288)."}
+{"id": "289", "prompt": "Explain TCP congestion control in under 100 words (variant 289)."}
+{"id": "290", "prompt": "Explain event sourcing comparing trade-offs (variant 290)."}
+{"id": "291", "prompt": "Explain write-ahead logging with a concrete example (variant 291)."}
+{"id": "292", "prompt": "Explain idempotent APIs to a junior engineer (variant 292)."}
+{"id": "293", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 293)."}
+{"id": "294", "prompt": "Explain database indexing to a junior engineer (variant 294)."}
+{"id": "295", "prompt": "Explain embedding models as an interview answer (variant 295)."}
+{"id": "296", "prompt": "Explain CQRS in three bullet points (variant 296)."}
+{"id": "297", "prompt": "Explain event sourcing in under 100 words (variant 297)."}
+{"id": "298", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 298)."}
+{"id": "299", "prompt": "Explain consistent hashing comparing trade-offs (variant 299)."}
+{"id": "300", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 300)."}
+{"id": "301", "prompt": "Explain tokenization in LLMs in under 100 words (variant 301)."}
+{"id": "302", "prompt": "Explain CQRS in under 100 words (variant 302)."}
+{"id": "303", "prompt": "Explain event sourcing with a concrete example (variant 303)."}
+{"id": "304", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 304)."}
+{"id": "305", "prompt": "Explain garbage collection in the JVM with a concrete example (variant 305)."}
+{"id": "306", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 306)."}
+{"id": "307", "prompt": "Explain embedding models comparing trade-offs (variant 307)."}
+{"id": "308", "prompt": "Explain the CAP theorem in under 100 words (variant 308)."}
+{"id": "309", "prompt": "Explain idempotent APIs to a junior engineer (variant 309)."}
+{"id": "310", "prompt": "Explain the CAP theorem to a junior engineer (variant 310)."}
+{"id": "311", "prompt": "Explain vector databases comparing trade-offs (variant 311)."}
+{"id": "312", "prompt": "Explain embedding models with a concrete example (variant 312)."}
+{"id": "313", "prompt": "Explain rate limiting algorithms in three bullet points (variant 313)."}
+{"id": "314", "prompt": "Explain Java concurrency to a junior engineer (variant 314)."}
+{"id": "315", "prompt": "Explain tokenization in LLMs in under 100 words (variant 315)."}
+{"id": "316", "prompt": "Explain event sourcing comparing trade-offs (variant 316)."}
+{"id": "317", "prompt": "Explain TCP congestion control as an interview answer (variant 317)."}
+{"id": "318", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 318)."}
+{"id": "319", "prompt": "Explain TCP congestion control to a junior engineer (variant 319)."}
+{"id": "320", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 320)."}
+{"id": "321", "prompt": "Explain write-ahead logging with a concrete example (variant 321)."}
+{"id": "322", "prompt": "Explain PostgreSQL MVCC to a junior engineer (variant 322)."}
+{"id": "323", "prompt": "Explain HTTP/2 multiplexing with a concrete example (variant 323)."}
+{"id": "324", "prompt": "Explain Raft consensus as an interview answer (variant 324)."}
+{"id": "325", "prompt": "Explain Raft consensus in three bullet points (variant 325)."}
+{"id": "326", "prompt": "Explain Java concurrency with a concrete example (variant 326)."}
+{"id": "327", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 327)."}
+{"id": "328", "prompt": "Explain write-ahead logging to a junior engineer (variant 328)."}
+{"id": "329", "prompt": "Explain Raft consensus in under 100 words (variant 329)."}
+{"id": "330", "prompt": "Explain vector databases in under 100 words (variant 330)."}
+{"id": "331", "prompt": "Explain HTTP/2 multiplexing as an interview answer (variant 331)."}
+{"id": "332", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 332)."}
+{"id": "333", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 333)."}
+{"id": "334", "prompt": "Explain speculative decoding to a junior engineer (variant 334)."}
+{"id": "335", "prompt": "Explain vector databases with a concrete example (variant 335)."}
+{"id": "336", "prompt": "Explain vector databases in three bullet points (variant 336)."}
+{"id": "337", "prompt": "Explain exponential backoff with jitter as an interview answer (variant 337)."}
+{"id": "338", "prompt": "Explain Java concurrency in under 100 words (variant 338)."}
+{"id": "339", "prompt": "Explain database indexing with a concrete example (variant 339)."}
+{"id": "340", "prompt": "Explain TCP congestion control comparing trade-offs (variant 340)."}
+{"id": "341", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 341)."}
+{"id": "342", "prompt": "Explain bloom filters as an interview answer (variant 342)."}
+{"id": "343", "prompt": "Explain speculative decoding in three bullet points (variant 343)."}
+{"id": "344", "prompt": "Explain tokenization in LLMs comparing trade-offs (variant 344)."}
+{"id": "345", "prompt": "Explain transformer attention in under 100 words (variant 345)."}
+{"id": "346", "prompt": "Explain speculative decoding with a concrete example (variant 346)."}
+{"id": "347", "prompt": "Explain embedding models in under 100 words (variant 347)."}
+{"id": "348", "prompt": "Explain the CAP theorem with a concrete example (variant 348)."}
+{"id": "349", "prompt": "Explain embedding models as an interview answer (variant 349)."}
+{"id": "350", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 350)."}
+{"id": "351", "prompt": "Explain Java concurrency comparing trade-offs (variant 351)."}
+{"id": "352", "prompt": "Explain event sourcing comparing trade-offs (variant 352)."}
+{"id": "353", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 353)."}
+{"id": "354", "prompt": "Explain retrieval-augmented generation as an interview answer (variant 354)."}
+{"id": "355", "prompt": "Explain the CAP theorem as an interview answer (variant 355)."}
+{"id": "356", "prompt": "Explain speculative decoding as an interview answer (variant 356)."}
+{"id": "357", "prompt": "Explain bloom filters to a junior engineer (variant 357)."}
+{"id": "358", "prompt": "Explain tokenization in LLMs as an interview answer (variant 358)."}
+{"id": "359", "prompt": "Explain retrieval-augmented generation comparing trade-offs (variant 359)."}
+{"id": "360", "prompt": "Explain retrieval-augmented generation comparing trade-offs (variant 360)."}
+{"id": "361", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 361)."}
+{"id": "362", "prompt": "Explain database indexing to a junior engineer (variant 362)."}
+{"id": "363", "prompt": "Explain the CAP theorem comparing trade-offs (variant 363)."}
+{"id": "364", "prompt": "Explain idempotent APIs to a junior engineer (variant 364)."}
+{"id": "365", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 365)."}
+{"id": "366", "prompt": "Explain CQRS to a junior engineer (variant 366)."}
+{"id": "367", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 367)."}
+{"id": "368", "prompt": "Explain KV caching in LLM inference as an interview answer (variant 368)."}
+{"id": "369", "prompt": "Explain tokenization in LLMs in three bullet points (variant 369)."}
+{"id": "370", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 370)."}
+{"id": "371", "prompt": "Explain database indexing in under 100 words (variant 371)."}
+{"id": "372", "prompt": "Explain vector databases comparing trade-offs (variant 372)."}
+{"id": "373", "prompt": "Explain event sourcing as an interview answer (variant 373)."}
+{"id": "374", "prompt": "Explain vector databases comparing trade-offs (variant 374)."}
+{"id": "375", "prompt": "Explain event sourcing to a junior engineer (variant 375)."}
+{"id": "376", "prompt": "Explain embedding models comparing trade-offs (variant 376)."}
+{"id": "377", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 377)."}
+{"id": "378", "prompt": "Explain vector databases with a concrete example (variant 378)."}
+{"id": "379", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 379)."}
+{"id": "380", "prompt": "Explain speculative decoding in three bullet points (variant 380)."}
+{"id": "381", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 381)."}
+{"id": "382", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 382)."}
+{"id": "383", "prompt": "Explain SKIP LOCKED queues in under 100 words (variant 383)."}
+{"id": "384", "prompt": "Explain vector databases in under 100 words (variant 384)."}
+{"id": "385", "prompt": "Explain tokenization in LLMs with a concrete example (variant 385)."}
+{"id": "386", "prompt": "Explain speculative decoding to a junior engineer (variant 386)."}
+{"id": "387", "prompt": "Explain transformer attention comparing trade-offs (variant 387)."}
+{"id": "388", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 388)."}
+{"id": "389", "prompt": "Explain vector databases as an interview answer (variant 389)."}
+{"id": "390", "prompt": "Explain the CAP theorem with a concrete example (variant 390)."}
+{"id": "391", "prompt": "Explain HTTP/2 multiplexing comparing trade-offs (variant 391)."}
+{"id": "392", "prompt": "Explain embedding models comparing trade-offs (variant 392)."}
+{"id": "393", "prompt": "Explain TCP congestion control as an interview answer (variant 393)."}
+{"id": "394", "prompt": "Explain bloom filters in three bullet points (variant 394)."}
+{"id": "395", "prompt": "Explain database indexing in under 100 words (variant 395)."}
+{"id": "396", "prompt": "Explain Java concurrency in under 100 words (variant 396)."}
+{"id": "397", "prompt": "Explain HTTP/2 multiplexing comparing trade-offs (variant 397)."}
+{"id": "398", "prompt": "Explain consistent hashing comparing trade-offs (variant 398)."}
+{"id": "399", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 399)."}
+{"id": "400", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 400)."}
+{"id": "401", "prompt": "Explain retrieval-augmented generation as an interview answer (variant 401)."}
+{"id": "402", "prompt": "Explain TCP congestion control in under 100 words (variant 402)."}
+{"id": "403", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 403)."}
+{"id": "404", "prompt": "Explain speculative decoding to a junior engineer (variant 404)."}
+{"id": "405", "prompt": "Explain CQRS in three bullet points (variant 405)."}
+{"id": "406", "prompt": "Explain TCP congestion control to a junior engineer (variant 406)."}
+{"id": "407", "prompt": "Explain SKIP LOCKED queues to a junior engineer (variant 407)."}
+{"id": "408", "prompt": "Explain TCP congestion control in under 100 words (variant 408)."}
+{"id": "409", "prompt": "Explain vector databases as an interview answer (variant 409)."}
+{"id": "410", "prompt": "Explain PostgreSQL MVCC with a concrete example (variant 410)."}
+{"id": "411", "prompt": "Explain exponential backoff with jitter in three bullet points (variant 411)."}
+{"id": "412", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 412)."}
+{"id": "413", "prompt": "Explain bloom filters to a junior engineer (variant 413)."}
+{"id": "414", "prompt": "Explain the CAP theorem comparing trade-offs (variant 414)."}
+{"id": "415", "prompt": "Explain event sourcing with a concrete example (variant 415)."}
+{"id": "416", "prompt": "Explain idempotent APIs in three bullet points (variant 416)."}
+{"id": "417", "prompt": "Explain transformer attention comparing trade-offs (variant 417)."}
+{"id": "418", "prompt": "Explain event sourcing with a concrete example (variant 418)."}
+{"id": "419", "prompt": "Explain consistent hashing comparing trade-offs (variant 419)."}
+{"id": "420", "prompt": "Explain idempotent APIs in three bullet points (variant 420)."}
+{"id": "421", "prompt": "Explain SKIP LOCKED queues in under 100 words (variant 421)."}
+{"id": "422", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 422)."}
+{"id": "423", "prompt": "Explain write-ahead logging to a junior engineer (variant 423)."}
+{"id": "424", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 424)."}
+{"id": "425", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 425)."}
+{"id": "426", "prompt": "Explain TCP congestion control comparing trade-offs (variant 426)."}
+{"id": "427", "prompt": "Explain the CAP theorem in under 100 words (variant 427)."}
+{"id": "428", "prompt": "Explain idempotent APIs in under 100 words (variant 428)."}
+{"id": "429", "prompt": "Explain Raft consensus to a junior engineer (variant 429)."}
+{"id": "430", "prompt": "Explain Raft consensus to a junior engineer (variant 430)."}
+{"id": "431", "prompt": "Explain Raft consensus with a concrete example (variant 431)."}
+{"id": "432", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 432)."}
+{"id": "433", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 433)."}
+{"id": "434", "prompt": "Explain database indexing comparing trade-offs (variant 434)."}
+{"id": "435", "prompt": "Explain TCP congestion control with a concrete example (variant 435)."}
+{"id": "436", "prompt": "Explain idempotent APIs to a junior engineer (variant 436)."}
+{"id": "437", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 437)."}
+{"id": "438", "prompt": "Explain bloom filters to a junior engineer (variant 438)."}
+{"id": "439", "prompt": "Explain idempotent APIs in under 100 words (variant 439)."}
+{"id": "440", "prompt": "Explain speculative decoding with a concrete example (variant 440)."}
+{"id": "441", "prompt": "Explain Java concurrency with a concrete example (variant 441)."}
+{"id": "442", "prompt": "Explain consistent hashing to a junior engineer (variant 442)."}
+{"id": "443", "prompt": "Explain tokenization in LLMs with a concrete example (variant 443)."}
+{"id": "444", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 444)."}
+{"id": "445", "prompt": "Explain garbage collection in the JVM with a concrete example (variant 445)."}
+{"id": "446", "prompt": "Explain rate limiting algorithms as an interview answer (variant 446)."}
+{"id": "447", "prompt": "Explain Raft consensus in three bullet points (variant 447)."}
+{"id": "448", "prompt": "Explain speculative decoding with a concrete example (variant 448)."}
+{"id": "449", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 449)."}
+{"id": "450", "prompt": "Explain speculative decoding comparing trade-offs (variant 450)."}
+{"id": "451", "prompt": "Explain exponential backoff with jitter as an interview answer (variant 451)."}
+{"id": "452", "prompt": "Explain CQRS in three bullet points (variant 452)."}
+{"id": "453", "prompt": "Explain embedding models to a junior engineer (variant 453)."}
+{"id": "454", "prompt": "Explain Java concurrency comparing trade-offs (variant 454)."}
+{"id": "455", "prompt": "Explain rate limiting algorithms in under 100 words (variant 455)."}
+{"id": "456", "prompt": "Explain transformer attention in three bullet points (variant 456)."}
+{"id": "457", "prompt": "Explain KV caching in LLM inference with a concrete example (variant 457)."}
+{"id": "458", "prompt": "Explain SKIP LOCKED queues to a junior engineer (variant 458)."}
+{"id": "459", "prompt": "Explain CQRS in three bullet points (variant 459)."}
+{"id": "460", "prompt": "Explain write-ahead logging in under 100 words (variant 460)."}
+{"id": "461", "prompt": "Explain rate limiting algorithms with a concrete example (variant 461)."}
+{"id": "462", "prompt": "Explain TCP congestion control with a concrete example (variant 462)."}
+{"id": "463", "prompt": "Explain HTTP/2 multiplexing comparing trade-offs (variant 463)."}
+{"id": "464", "prompt": "Explain embedding models comparing trade-offs (variant 464)."}
+{"id": "465", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 465)."}
+{"id": "466", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 466)."}
+{"id": "467", "prompt": "Explain TCP congestion control in under 100 words (variant 467)."}
+{"id": "468", "prompt": "Explain CQRS comparing trade-offs (variant 468)."}
+{"id": "469", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 469)."}
+{"id": "470", "prompt": "Explain write-ahead logging comparing trade-offs (variant 470)."}
+{"id": "471", "prompt": "Explain write-ahead logging to a junior engineer (variant 471)."}
+{"id": "472", "prompt": "Explain B-trees vs LSM trees as an interview answer (variant 472)."}
+{"id": "473", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 473)."}
+{"id": "474", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 474)."}
+{"id": "475", "prompt": "Explain Raft consensus in under 100 words (variant 475)."}
+{"id": "476", "prompt": "Explain rate limiting algorithms in three bullet points (variant 476)."}
+{"id": "477", "prompt": "Explain CQRS in three bullet points (variant 477)."}
+{"id": "478", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 478)."}
+{"id": "479", "prompt": "Explain write-ahead logging with a concrete example (variant 479)."}
+{"id": "480", "prompt": "Explain CQRS to a junior engineer (variant 480)."}
+{"id": "481", "prompt": "Explain Raft consensus in three bullet points (variant 481)."}
+{"id": "482", "prompt": "Explain idempotent APIs with a concrete example (variant 482)."}
+{"id": "483", "prompt": "Explain bloom filters in three bullet points (variant 483)."}
+{"id": "484", "prompt": "Explain database indexing comparing trade-offs (variant 484)."}
+{"id": "485", "prompt": "Explain rate limiting algorithms in under 100 words (variant 485)."}
+{"id": "486", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 486)."}
+{"id": "487", "prompt": "Explain event sourcing in three bullet points (variant 487)."}
+{"id": "488", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 488)."}
+{"id": "489", "prompt": "Explain Raft consensus to a junior engineer (variant 489)."}
+{"id": "490", "prompt": "Explain SKIP LOCKED queues with a concrete example (variant 490)."}
+{"id": "491", "prompt": "Explain bloom filters with a concrete example (variant 491)."}
+{"id": "492", "prompt": "Explain the CAP theorem comparing trade-offs (variant 492)."}
+{"id": "493", "prompt": "Explain event sourcing as an interview answer (variant 493)."}
+{"id": "494", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 494)."}
+{"id": "495", "prompt": "Explain vector databases with a concrete example (variant 495)."}
+{"id": "496", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 496)."}
+{"id": "497", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 497)."}
+{"id": "498", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 498)."}
+{"id": "499", "prompt": "Explain TCP congestion control to a junior engineer (variant 499)."}
+{"id": "500", "prompt": "Explain the CAP theorem to a junior engineer (variant 500)."}
+{"id": "501", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 501)."}
+{"id": "502", "prompt": "Explain speculative decoding in under 100 words (variant 502)."}
+{"id": "503", "prompt": "Explain bloom filters in under 100 words (variant 503)."}
+{"id": "504", "prompt": "Explain database indexing to a junior engineer (variant 504)."}
+{"id": "505", "prompt": "Explain exponential backoff with jitter as an interview answer (variant 505)."}
+{"id": "506", "prompt": "Explain PostgreSQL MVCC in under 100 words (variant 506)."}
+{"id": "507", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 507)."}
+{"id": "508", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 508)."}
+{"id": "509", "prompt": "Explain the CAP theorem as an interview answer (variant 509)."}
+{"id": "510", "prompt": "Explain tokenization in LLMs to a junior engineer (variant 510)."}
+{"id": "511", "prompt": "Explain embedding models comparing trade-offs (variant 511)."}
+{"id": "512", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 512)."}
+{"id": "513", "prompt": "Explain vector databases as an interview answer (variant 513)."}
+{"id": "514", "prompt": "Explain speculative decoding to a junior engineer (variant 514)."}
+{"id": "515", "prompt": "Explain database indexing in three bullet points (variant 515)."}
+{"id": "516", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 516)."}
+{"id": "517", "prompt": "Explain Java concurrency comparing trade-offs (variant 517)."}
+{"id": "518", "prompt": "Explain retrieval-augmented generation with a concrete example (variant 518)."}
+{"id": "519", "prompt": "Explain the CAP theorem comparing trade-offs (variant 519)."}
+{"id": "520", "prompt": "Explain HTTP/2 multiplexing as an interview answer (variant 520)."}
+{"id": "521", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 521)."}
+{"id": "522", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 522)."}
+{"id": "523", "prompt": "Explain consistent hashing to a junior engineer (variant 523)."}
+{"id": "524", "prompt": "Explain TCP congestion control as an interview answer (variant 524)."}
+{"id": "525", "prompt": "Explain bloom filters in three bullet points (variant 525)."}
+{"id": "526", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 526)."}
+{"id": "527", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 527)."}
+{"id": "528", "prompt": "Explain database indexing to a junior engineer (variant 528)."}
+{"id": "529", "prompt": "Explain CQRS with a concrete example (variant 529)."}
+{"id": "530", "prompt": "Explain PostgreSQL MVCC with a concrete example (variant 530)."}
+{"id": "531", "prompt": "Explain Raft consensus comparing trade-offs (variant 531)."}
+{"id": "532", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 532)."}
+{"id": "533", "prompt": "Explain event sourcing in three bullet points (variant 533)."}
+{"id": "534", "prompt": "Explain CQRS in three bullet points (variant 534)."}
+{"id": "535", "prompt": "Explain database indexing in under 100 words (variant 535)."}
+{"id": "536", "prompt": "Explain retrieval-augmented generation comparing trade-offs (variant 536)."}
+{"id": "537", "prompt": "Explain TCP congestion control to a junior engineer (variant 537)."}
+{"id": "538", "prompt": "Explain database indexing in three bullet points (variant 538)."}
+{"id": "539", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 539)."}
+{"id": "540", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 540)."}
+{"id": "541", "prompt": "Explain vector databases with a concrete example (variant 541)."}
+{"id": "542", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 542)."}
+{"id": "543", "prompt": "Explain rate limiting algorithms with a concrete example (variant 543)."}
+{"id": "544", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 544)."}
+{"id": "545", "prompt": "Explain Java concurrency comparing trade-offs (variant 545)."}
+{"id": "546", "prompt": "Explain Raft consensus comparing trade-offs (variant 546)."}
+{"id": "547", "prompt": "Explain rate limiting algorithms with a concrete example (variant 547)."}
+{"id": "548", "prompt": "Explain tokenization in LLMs in under 100 words (variant 548)."}
+{"id": "549", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 549)."}
+{"id": "550", "prompt": "Explain TCP congestion control comparing trade-offs (variant 550)."}
+{"id": "551", "prompt": "Explain event sourcing to a junior engineer (variant 551)."}
+{"id": "552", "prompt": "Explain B-trees vs LSM trees in under 100 words (variant 552)."}
+{"id": "553", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 553)."}
+{"id": "554", "prompt": "Explain speculative decoding in three bullet points (variant 554)."}
+{"id": "555", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 555)."}
+{"id": "556", "prompt": "Explain garbage collection in the JVM with a concrete example (variant 556)."}
+{"id": "557", "prompt": "Explain speculative decoding with a concrete example (variant 557)."}
+{"id": "558", "prompt": "Explain consistent hashing as an interview answer (variant 558)."}
+{"id": "559", "prompt": "Explain SKIP LOCKED queues as an interview answer (variant 559)."}
+{"id": "560", "prompt": "Explain write-ahead logging in three bullet points (variant 560)."}
+{"id": "561", "prompt": "Explain SKIP LOCKED queues in under 100 words (variant 561)."}
+{"id": "562", "prompt": "Explain tokenization in LLMs to a junior engineer (variant 562)."}
+{"id": "563", "prompt": "Explain transformer attention in three bullet points (variant 563)."}
+{"id": "564", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 564)."}
+{"id": "565", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 565)."}
+{"id": "566", "prompt": "Explain transformer attention in three bullet points (variant 566)."}
+{"id": "567", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 567)."}
+{"id": "568", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 568)."}
+{"id": "569", "prompt": "Explain write-ahead logging in under 100 words (variant 569)."}
+{"id": "570", "prompt": "Explain PostgreSQL MVCC comparing trade-offs (variant 570)."}
+{"id": "571", "prompt": "Explain Raft consensus comparing trade-offs (variant 571)."}
+{"id": "572", "prompt": "Explain consistent hashing to a junior engineer (variant 572)."}
+{"id": "573", "prompt": "Explain write-ahead logging with a concrete example (variant 573)."}
+{"id": "574", "prompt": "Explain B-trees vs LSM trees in three bullet points (variant 574)."}
+{"id": "575", "prompt": "Explain KV caching in LLM inference as an interview answer (variant 575)."}
+{"id": "576", "prompt": "Explain embedding models in under 100 words (variant 576)."}
+{"id": "577", "prompt": "Explain Java concurrency with a concrete example (variant 577)."}
+{"id": "578", "prompt": "Explain tokenization in LLMs comparing trade-offs (variant 578)."}
+{"id": "579", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 579)."}
+{"id": "580", "prompt": "Explain Raft consensus in under 100 words (variant 580)."}
+{"id": "581", "prompt": "Explain write-ahead logging to a junior engineer (variant 581)."}
+{"id": "582", "prompt": "Explain database indexing to a junior engineer (variant 582)."}
+{"id": "583", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 583)."}
+{"id": "584", "prompt": "Explain idempotent APIs in under 100 words (variant 584)."}
+{"id": "585", "prompt": "Explain consistent hashing as an interview answer (variant 585)."}
+{"id": "586", "prompt": "Explain speculative decoding in three bullet points (variant 586)."}
+{"id": "587", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 587)."}
+{"id": "588", "prompt": "Explain speculative decoding with a concrete example (variant 588)."}
+{"id": "589", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 589)."}
+{"id": "590", "prompt": "Explain Java concurrency comparing trade-offs (variant 590)."}
+{"id": "591", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 591)."}
+{"id": "592", "prompt": "Explain idempotent APIs as an interview answer (variant 592)."}
+{"id": "593", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 593)."}
+{"id": "594", "prompt": "Explain Raft consensus with a concrete example (variant 594)."}
+{"id": "595", "prompt": "Explain embedding models in under 100 words (variant 595)."}
+{"id": "596", "prompt": "Explain database indexing comparing trade-offs (variant 596)."}
+{"id": "597", "prompt": "Explain rate limiting algorithms in three bullet points (variant 597)."}
+{"id": "598", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 598)."}
+{"id": "599", "prompt": "Explain Java concurrency in under 100 words (variant 599)."}
+{"id": "600", "prompt": "Explain Java concurrency in under 100 words (variant 600)."}
+{"id": "601", "prompt": "Explain vector databases to a junior engineer (variant 601)."}
+{"id": "602", "prompt": "Explain HTTP/2 multiplexing in three bullet points (variant 602)."}
+{"id": "603", "prompt": "Explain embedding models to a junior engineer (variant 603)."}
+{"id": "604", "prompt": "Explain transformer attention with a concrete example (variant 604)."}
+{"id": "605", "prompt": "Explain idempotent APIs with a concrete example (variant 605)."}
+{"id": "606", "prompt": "Explain Raft consensus as an interview answer (variant 606)."}
+{"id": "607", "prompt": "Explain Java concurrency with a concrete example (variant 607)."}
+{"id": "608", "prompt": "Explain embedding models comparing trade-offs (variant 608)."}
+{"id": "609", "prompt": "Explain retrieval-augmented generation with a concrete example (variant 609)."}
+{"id": "610", "prompt": "Explain HTTP/2 multiplexing with a concrete example (variant 610)."}
+{"id": "611", "prompt": "Explain database indexing comparing trade-offs (variant 611)."}
+{"id": "612", "prompt": "Explain speculative decoding as an interview answer (variant 612)."}
+{"id": "613", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 613)."}
+{"id": "614", "prompt": "Explain database indexing in three bullet points (variant 614)."}
+{"id": "615", "prompt": "Explain consistent hashing in under 100 words (variant 615)."}
+{"id": "616", "prompt": "Explain retrieval-augmented generation in under 100 words (variant 616)."}
+{"id": "617", "prompt": "Explain speculative decoding in under 100 words (variant 617)."}
+{"id": "618", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 618)."}
+{"id": "619", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 619)."}
+{"id": "620", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 620)."}
+{"id": "621", "prompt": "Explain database indexing comparing trade-offs (variant 621)."}
+{"id": "622", "prompt": "Explain TCP congestion control comparing trade-offs (variant 622)."}
+{"id": "623", "prompt": "Explain speculative decoding in three bullet points (variant 623)."}
+{"id": "624", "prompt": "Explain transformer attention in three bullet points (variant 624)."}
+{"id": "625", "prompt": "Explain Raft consensus with a concrete example (variant 625)."}
+{"id": "626", "prompt": "Explain PostgreSQL MVCC with a concrete example (variant 626)."}
+{"id": "627", "prompt": "Explain transformer attention to a junior engineer (variant 627)."}
+{"id": "628", "prompt": "Explain event sourcing in three bullet points (variant 628)."}
+{"id": "629", "prompt": "Explain exponential backoff with jitter in three bullet points (variant 629)."}
+{"id": "630", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 630)."}
+{"id": "631", "prompt": "Explain vector databases comparing trade-offs (variant 631)."}
+{"id": "632", "prompt": "Explain Java concurrency in under 100 words (variant 632)."}
+{"id": "633", "prompt": "Explain CQRS as an interview answer (variant 633)."}
+{"id": "634", "prompt": "Explain Raft consensus in three bullet points (variant 634)."}
+{"id": "635", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 635)."}
+{"id": "636", "prompt": "Explain vector databases with a concrete example (variant 636)."}
+{"id": "637", "prompt": "Explain transformer attention to a junior engineer (variant 637)."}
+{"id": "638", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 638)."}
+{"id": "639", "prompt": "Explain rate limiting algorithms in under 100 words (variant 639)."}
+{"id": "640", "prompt": "Explain retrieval-augmented generation in under 100 words (variant 640)."}
+{"id": "641", "prompt": "Explain write-ahead logging in three bullet points (variant 641)."}
+{"id": "642", "prompt": "Explain the CAP theorem in under 100 words (variant 642)."}
+{"id": "643", "prompt": "Explain PostgreSQL MVCC as an interview answer (variant 643)."}
+{"id": "644", "prompt": "Explain tokenization in LLMs in three bullet points (variant 644)."}
+{"id": "645", "prompt": "Explain embedding models as an interview answer (variant 645)."}
+{"id": "646", "prompt": "Explain speculative decoding comparing trade-offs (variant 646)."}
+{"id": "647", "prompt": "Explain speculative decoding to a junior engineer (variant 647)."}
+{"id": "648", "prompt": "Explain speculative decoding with a concrete example (variant 648)."}
+{"id": "649", "prompt": "Explain TCP congestion control with a concrete example (variant 649)."}
+{"id": "650", "prompt": "Explain bloom filters with a concrete example (variant 650)."}
+{"id": "651", "prompt": "Explain idempotent APIs with a concrete example (variant 651)."}
+{"id": "652", "prompt": "Explain embedding models with a concrete example (variant 652)."}
+{"id": "653", "prompt": "Explain B-trees vs LSM trees in under 100 words (variant 653)."}
+{"id": "654", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 654)."}
+{"id": "655", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 655)."}
+{"id": "656", "prompt": "Explain the CAP theorem with a concrete example (variant 656)."}
+{"id": "657", "prompt": "Explain bloom filters in three bullet points (variant 657)."}
+{"id": "658", "prompt": "Explain Raft consensus to a junior engineer (variant 658)."}
+{"id": "659", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 659)."}
+{"id": "660", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 660)."}
+{"id": "661", "prompt": "Explain event sourcing in three bullet points (variant 661)."}
+{"id": "662", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 662)."}
+{"id": "663", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 663)."}
+{"id": "664", "prompt": "Explain Java concurrency to a junior engineer (variant 664)."}
+{"id": "665", "prompt": "Explain database indexing in under 100 words (variant 665)."}
+{"id": "666", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 666)."}
+{"id": "667", "prompt": "Explain idempotent APIs to a junior engineer (variant 667)."}
+{"id": "668", "prompt": "Explain TCP congestion control in three bullet points (variant 668)."}
+{"id": "669", "prompt": "Explain consistent hashing to a junior engineer (variant 669)."}
+{"id": "670", "prompt": "Explain B-trees vs LSM trees as an interview answer (variant 670)."}
+{"id": "671", "prompt": "Explain bloom filters in three bullet points (variant 671)."}
+{"id": "672", "prompt": "Explain vector databases with a concrete example (variant 672)."}
+{"id": "673", "prompt": "Explain event sourcing in three bullet points (variant 673)."}
+{"id": "674", "prompt": "Explain PostgreSQL MVCC as an interview answer (variant 674)."}
+{"id": "675", "prompt": "Explain HTTP/2 multiplexing comparing trade-offs (variant 675)."}
+{"id": "676", "prompt": "Explain database indexing to a junior engineer (variant 676)."}
+{"id": "677", "prompt": "Explain KV caching in LLM inference as an interview answer (variant 677)."}
+{"id": "678", "prompt": "Explain retrieval-augmented generation as an interview answer (variant 678)."}
+{"id": "679", "prompt": "Explain idempotent APIs in three bullet points (variant 679)."}
+{"id": "680", "prompt": "Explain Java concurrency with a concrete example (variant 680)."}
+{"id": "681", "prompt": "Explain Raft consensus in three bullet points (variant 681)."}
+{"id": "682", "prompt": "Explain Java concurrency in three bullet points (variant 682)."}
+{"id": "683", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 683)."}
+{"id": "684", "prompt": "Explain transformer attention comparing trade-offs (variant 684)."}
+{"id": "685", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 685)."}
+{"id": "686", "prompt": "Explain database indexing with a concrete example (variant 686)."}
+{"id": "687", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 687)."}
+{"id": "688", "prompt": "Explain idempotent APIs in three bullet points (variant 688)."}
+{"id": "689", "prompt": "Explain transformer attention with a concrete example (variant 689)."}
+{"id": "690", "prompt": "Explain vector databases in three bullet points (variant 690)."}
+{"id": "691", "prompt": "Explain Java concurrency in under 100 words (variant 691)."}
+{"id": "692", "prompt": "Explain CQRS in under 100 words (variant 692)."}
+{"id": "693", "prompt": "Explain vector databases in under 100 words (variant 693)."}
+{"id": "694", "prompt": "Explain consistent hashing in under 100 words (variant 694)."}
+{"id": "695", "prompt": "Explain tokenization in LLMs as an interview answer (variant 695)."}
+{"id": "696", "prompt": "Explain the CAP theorem comparing trade-offs (variant 696)."}
+{"id": "697", "prompt": "Explain CQRS to a junior engineer (variant 697)."}
+{"id": "698", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 698)."}
+{"id": "699", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 699)."}
+{"id": "700", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 700)."}
+{"id": "701", "prompt": "Explain TCP congestion control comparing trade-offs (variant 701)."}
+{"id": "702", "prompt": "Explain TCP congestion control in under 100 words (variant 702)."}
+{"id": "703", "prompt": "Explain Java concurrency with a concrete example (variant 703)."}
+{"id": "704", "prompt": "Explain embedding models as an interview answer (variant 704)."}
+{"id": "705", "prompt": "Explain idempotent APIs in under 100 words (variant 705)."}
+{"id": "706", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 706)."}
+{"id": "707", "prompt": "Explain speculative decoding with a concrete example (variant 707)."}
+{"id": "708", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 708)."}
+{"id": "709", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 709)."}
+{"id": "710", "prompt": "Explain exponential backoff with jitter in three bullet points (variant 710)."}
+{"id": "711", "prompt": "Explain database indexing in under 100 words (variant 711)."}
+{"id": "712", "prompt": "Explain write-ahead logging in under 100 words (variant 712)."}
+{"id": "713", "prompt": "Explain consistent hashing to a junior engineer (variant 713)."}
+{"id": "714", "prompt": "Explain exponential backoff with jitter as an interview answer (variant 714)."}
+{"id": "715", "prompt": "Explain idempotent APIs in under 100 words (variant 715)."}
+{"id": "716", "prompt": "Explain speculative decoding in three bullet points (variant 716)."}
+{"id": "717", "prompt": "Explain the CAP theorem to a junior engineer (variant 717)."}
+{"id": "718", "prompt": "Explain Java concurrency as an interview answer (variant 718)."}
+{"id": "719", "prompt": "Explain the CAP theorem comparing trade-offs (variant 719)."}
+{"id": "720", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 720)."}
+{"id": "721", "prompt": "Explain bloom filters as an interview answer (variant 721)."}
+{"id": "722", "prompt": "Explain idempotent APIs comparing trade-offs (variant 722)."}
+{"id": "723", "prompt": "Explain event sourcing in three bullet points (variant 723)."}
+{"id": "724", "prompt": "Explain the CAP theorem with a concrete example (variant 724)."}
+{"id": "725", "prompt": "Explain TCP congestion control in three bullet points (variant 725)."}
+{"id": "726", "prompt": "Explain event sourcing in three bullet points (variant 726)."}
+{"id": "727", "prompt": "Explain vector databases to a junior engineer (variant 727)."}
+{"id": "728", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 728)."}
+{"id": "729", "prompt": "Explain speculative decoding in three bullet points (variant 729)."}
+{"id": "730", "prompt": "Explain TCP congestion control in three bullet points (variant 730)."}
+{"id": "731", "prompt": "Explain Java concurrency in under 100 words (variant 731)."}
+{"id": "732", "prompt": "Explain Raft consensus to a junior engineer (variant 732)."}
+{"id": "733", "prompt": "Explain transformer attention comparing trade-offs (variant 733)."}
+{"id": "734", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 734)."}
+{"id": "735", "prompt": "Explain retrieval-augmented generation as an interview answer (variant 735)."}
+{"id": "736", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 736)."}
+{"id": "737", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 737)."}
+{"id": "738", "prompt": "Explain transformer attention in under 100 words (variant 738)."}
+{"id": "739", "prompt": "Explain transformer attention in three bullet points (variant 739)."}
+{"id": "740", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 740)."}
+{"id": "741", "prompt": "Explain bloom filters in three bullet points (variant 741)."}
+{"id": "742", "prompt": "Explain Java concurrency in under 100 words (variant 742)."}
+{"id": "743", "prompt": "Explain event sourcing in three bullet points (variant 743)."}
+{"id": "744", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 744)."}
+{"id": "745", "prompt": "Explain consistent hashing in three bullet points (variant 745)."}
+{"id": "746", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 746)."}
+{"id": "747", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 747)."}
+{"id": "748", "prompt": "Explain CQRS comparing trade-offs (variant 748)."}
+{"id": "749", "prompt": "Explain Java concurrency comparing trade-offs (variant 749)."}
+{"id": "750", "prompt": "Explain Raft consensus to a junior engineer (variant 750)."}
+{"id": "751", "prompt": "Explain exponential backoff with jitter as an interview answer (variant 751)."}
+{"id": "752", "prompt": "Explain PostgreSQL MVCC as an interview answer (variant 752)."}
+{"id": "753", "prompt": "Explain KV caching in LLM inference with a concrete example (variant 753)."}
+{"id": "754", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 754)."}
+{"id": "755", "prompt": "Explain TCP congestion control as an interview answer (variant 755)."}
+{"id": "756", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 756)."}
+{"id": "757", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 757)."}
+{"id": "758", "prompt": "Explain idempotent APIs in under 100 words (variant 758)."}
+{"id": "759", "prompt": "Explain event sourcing in under 100 words (variant 759)."}
+{"id": "760", "prompt": "Explain write-ahead logging to a junior engineer (variant 760)."}
+{"id": "761", "prompt": "Explain database indexing as an interview answer (variant 761)."}
+{"id": "762", "prompt": "Explain SKIP LOCKED queues in under 100 words (variant 762)."}
+{"id": "763", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 763)."}
+{"id": "764", "prompt": "Explain speculative decoding as an interview answer (variant 764)."}
+{"id": "765", "prompt": "Explain speculative decoding in under 100 words (variant 765)."}
+{"id": "766", "prompt": "Explain write-ahead logging in under 100 words (variant 766)."}
+{"id": "767", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 767)."}
+{"id": "768", "prompt": "Explain vector databases in three bullet points (variant 768)."}
+{"id": "769", "prompt": "Explain idempotent APIs in under 100 words (variant 769)."}
+{"id": "770", "prompt": "Explain idempotent APIs to a junior engineer (variant 770)."}
+{"id": "771", "prompt": "Explain PostgreSQL MVCC as an interview answer (variant 771)."}
+{"id": "772", "prompt": "Explain event sourcing comparing trade-offs (variant 772)."}
+{"id": "773", "prompt": "Explain Java concurrency to a junior engineer (variant 773)."}
+{"id": "774", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 774)."}
+{"id": "775", "prompt": "Explain vector databases comparing trade-offs (variant 775)."}
+{"id": "776", "prompt": "Explain Raft consensus comparing trade-offs (variant 776)."}
+{"id": "777", "prompt": "Explain event sourcing to a junior engineer (variant 777)."}
+{"id": "778", "prompt": "Explain Java concurrency as an interview answer (variant 778)."}
+{"id": "779", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 779)."}
+{"id": "780", "prompt": "Explain the CAP theorem to a junior engineer (variant 780)."}
+{"id": "781", "prompt": "Explain vector databases as an interview answer (variant 781)."}
+{"id": "782", "prompt": "Explain embedding models comparing trade-offs (variant 782)."}
+{"id": "783", "prompt": "Explain consistent hashing in three bullet points (variant 783)."}
+{"id": "784", "prompt": "Explain the CAP theorem in under 100 words (variant 784)."}
+{"id": "785", "prompt": "Explain TCP congestion control in three bullet points (variant 785)."}
+{"id": "786", "prompt": "Explain tokenization in LLMs comparing trade-offs (variant 786)."}
+{"id": "787", "prompt": "Explain garbage collection in the JVM to a junior engineer (variant 787)."}
+{"id": "788", "prompt": "Explain idempotent APIs as an interview answer (variant 788)."}
+{"id": "789", "prompt": "Explain speculative decoding with a concrete example (variant 789)."}
+{"id": "790", "prompt": "Explain write-ahead logging with a concrete example (variant 790)."}
+{"id": "791", "prompt": "Explain transformer attention with a concrete example (variant 791)."}
+{"id": "792", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 792)."}
+{"id": "793", "prompt": "Explain HTTP/2 multiplexing as an interview answer (variant 793)."}
+{"id": "794", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 794)."}
+{"id": "795", "prompt": "Explain bloom filters with a concrete example (variant 795)."}
+{"id": "796", "prompt": "Explain transformer attention as an interview answer (variant 796)."}
+{"id": "797", "prompt": "Explain garbage collection in the JVM with a concrete example (variant 797)."}
+{"id": "798", "prompt": "Explain idempotent APIs to a junior engineer (variant 798)."}
+{"id": "799", "prompt": "Explain B-trees vs LSM trees in three bullet points (variant 799)."}
+{"id": "800", "prompt": "Explain exponential backoff with jitter in three bullet points (variant 800)."}
+{"id": "801", "prompt": "Explain KV caching in LLM inference with a concrete example (variant 801)."}
+{"id": "802", "prompt": "Explain tokenization in LLMs with a concrete example (variant 802)."}
+{"id": "803", "prompt": "Explain exponential backoff with jitter in three bullet points (variant 803)."}
+{"id": "804", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 804)."}
+{"id": "805", "prompt": "Explain speculative decoding as an interview answer (variant 805)."}
+{"id": "806", "prompt": "Explain Java concurrency comparing trade-offs (variant 806)."}
+{"id": "807", "prompt": "Explain idempotent APIs in under 100 words (variant 807)."}
+{"id": "808", "prompt": "Explain CQRS as an interview answer (variant 808)."}
+{"id": "809", "prompt": "Explain bloom filters comparing trade-offs (variant 809)."}
+{"id": "810", "prompt": "Explain consistent hashing with a concrete example (variant 810)."}
+{"id": "811", "prompt": "Explain CQRS comparing trade-offs (variant 811)."}
+{"id": "812", "prompt": "Explain exponential backoff with jitter comparing trade-offs (variant 812)."}
+{"id": "813", "prompt": "Explain idempotent APIs with a concrete example (variant 813)."}
+{"id": "814", "prompt": "Explain exponential backoff with jitter with a concrete example (variant 814)."}
+{"id": "815", "prompt": "Explain bloom filters in three bullet points (variant 815)."}
+{"id": "816", "prompt": "Explain idempotent APIs with a concrete example (variant 816)."}
+{"id": "817", "prompt": "Explain speculative decoding to a junior engineer (variant 817)."}
+{"id": "818", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 818)."}
+{"id": "819", "prompt": "Explain write-ahead logging as an interview answer (variant 819)."}
+{"id": "820", "prompt": "Explain embedding models to a junior engineer (variant 820)."}
+{"id": "821", "prompt": "Explain TCP congestion control as an interview answer (variant 821)."}
+{"id": "822", "prompt": "Explain HTTP/2 multiplexing with a concrete example (variant 822)."}
+{"id": "823", "prompt": "Explain KV caching in LLM inference as an interview answer (variant 823)."}
+{"id": "824", "prompt": "Explain tokenization in LLMs with a concrete example (variant 824)."}
+{"id": "825", "prompt": "Explain embedding models to a junior engineer (variant 825)."}
+{"id": "826", "prompt": "Explain embedding models to a junior engineer (variant 826)."}
+{"id": "827", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 827)."}
+{"id": "828", "prompt": "Explain TCP congestion control as an interview answer (variant 828)."}
+{"id": "829", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 829)."}
+{"id": "830", "prompt": "Explain rate limiting algorithms as an interview answer (variant 830)."}
+{"id": "831", "prompt": "Explain idempotent APIs to a junior engineer (variant 831)."}
+{"id": "832", "prompt": "Explain the CAP theorem in under 100 words (variant 832)."}
+{"id": "833", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 833)."}
+{"id": "834", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 834)."}
+{"id": "835", "prompt": "Explain database indexing to a junior engineer (variant 835)."}
+{"id": "836", "prompt": "Explain database indexing as an interview answer (variant 836)."}
+{"id": "837", "prompt": "Explain idempotent APIs with a concrete example (variant 837)."}
+{"id": "838", "prompt": "Explain consistent hashing as an interview answer (variant 838)."}
+{"id": "839", "prompt": "Explain idempotent APIs as an interview answer (variant 839)."}
+{"id": "840", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 840)."}
+{"id": "841", "prompt": "Explain bloom filters with a concrete example (variant 841)."}
+{"id": "842", "prompt": "Explain bloom filters in three bullet points (variant 842)."}
+{"id": "843", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 843)."}
+{"id": "844", "prompt": "Explain transformer attention in under 100 words (variant 844)."}
+{"id": "845", "prompt": "Explain write-ahead logging in three bullet points (variant 845)."}
+{"id": "846", "prompt": "Explain database indexing in three bullet points (variant 846)."}
+{"id": "847", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 847)."}
+{"id": "848", "prompt": "Explain PostgreSQL MVCC to a junior engineer (variant 848)."}
+{"id": "849", "prompt": "Explain vector databases comparing trade-offs (variant 849)."}
+{"id": "850", "prompt": "Explain the CAP theorem comparing trade-offs (variant 850)."}
+{"id": "851", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 851)."}
+{"id": "852", "prompt": "Explain HTTP/2 multiplexing to a junior engineer (variant 852)."}
+{"id": "853", "prompt": "Explain Java concurrency comparing trade-offs (variant 853)."}
+{"id": "854", "prompt": "Explain CQRS with a concrete example (variant 854)."}
+{"id": "855", "prompt": "Explain transformer attention comparing trade-offs (variant 855)."}
+{"id": "856", "prompt": "Explain bloom filters in under 100 words (variant 856)."}
+{"id": "857", "prompt": "Explain transformer attention as an interview answer (variant 857)."}
+{"id": "858", "prompt": "Explain embedding models in under 100 words (variant 858)."}
+{"id": "859", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 859)."}
+{"id": "860", "prompt": "Explain database indexing to a junior engineer (variant 860)."}
+{"id": "861", "prompt": "Explain Java concurrency as an interview answer (variant 861)."}
+{"id": "862", "prompt": "Explain database indexing in under 100 words (variant 862)."}
+{"id": "863", "prompt": "Explain write-ahead logging in three bullet points (variant 863)."}
+{"id": "864", "prompt": "Explain write-ahead logging to a junior engineer (variant 864)."}
+{"id": "865", "prompt": "Explain speculative decoding to a junior engineer (variant 865)."}
+{"id": "866", "prompt": "Explain database indexing as an interview answer (variant 866)."}
+{"id": "867", "prompt": "Explain CQRS comparing trade-offs (variant 867)."}
+{"id": "868", "prompt": "Explain B-trees vs LSM trees in three bullet points (variant 868)."}
+{"id": "869", "prompt": "Explain rate limiting algorithms in three bullet points (variant 869)."}
+{"id": "870", "prompt": "Explain event sourcing as an interview answer (variant 870)."}
+{"id": "871", "prompt": "Explain KV caching in LLM inference as an interview answer (variant 871)."}
+{"id": "872", "prompt": "Explain KV caching in LLM inference comparing trade-offs (variant 872)."}
+{"id": "873", "prompt": "Explain rate limiting algorithms as an interview answer (variant 873)."}
+{"id": "874", "prompt": "Explain write-ahead logging as an interview answer (variant 874)."}
+{"id": "875", "prompt": "Explain TCP congestion control to a junior engineer (variant 875)."}
+{"id": "876", "prompt": "Explain TCP congestion control comparing trade-offs (variant 876)."}
+{"id": "877", "prompt": "Explain Java concurrency comparing trade-offs (variant 877)."}
+{"id": "878", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 878)."}
+{"id": "879", "prompt": "Explain CQRS to a junior engineer (variant 879)."}
+{"id": "880", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 880)."}
+{"id": "881", "prompt": "Explain embedding models in under 100 words (variant 881)."}
+{"id": "882", "prompt": "Explain vector databases comparing trade-offs (variant 882)."}
+{"id": "883", "prompt": "Explain KV caching in LLM inference in under 100 words (variant 883)."}
+{"id": "884", "prompt": "Explain write-ahead logging in three bullet points (variant 884)."}
+{"id": "885", "prompt": "Explain consistent hashing with a concrete example (variant 885)."}
+{"id": "886", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 886)."}
+{"id": "887", "prompt": "Explain Java concurrency to a junior engineer (variant 887)."}
+{"id": "888", "prompt": "Explain Raft consensus comparing trade-offs (variant 888)."}
+{"id": "889", "prompt": "Explain retrieval-augmented generation with a concrete example (variant 889)."}
+{"id": "890", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 890)."}
+{"id": "891", "prompt": "Explain HTTP/2 multiplexing comparing trade-offs (variant 891)."}
+{"id": "892", "prompt": "Explain CQRS comparing trade-offs (variant 892)."}
+{"id": "893", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 893)."}
+{"id": "894", "prompt": "Explain event sourcing with a concrete example (variant 894)."}
+{"id": "895", "prompt": "Explain TCP congestion control comparing trade-offs (variant 895)."}
+{"id": "896", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 896)."}
+{"id": "897", "prompt": "Explain event sourcing to a junior engineer (variant 897)."}
+{"id": "898", "prompt": "Explain write-ahead logging with a concrete example (variant 898)."}
+{"id": "899", "prompt": "Explain garbage collection in the JVM comparing trade-offs (variant 899)."}
+{"id": "900", "prompt": "Explain B-trees vs LSM trees in three bullet points (variant 900)."}
+{"id": "901", "prompt": "Explain embedding models with a concrete example (variant 901)."}
+{"id": "902", "prompt": "Explain B-trees vs LSM trees in under 100 words (variant 902)."}
+{"id": "903", "prompt": "Explain Raft consensus as an interview answer (variant 903)."}
+{"id": "904", "prompt": "Explain garbage collection in the JVM in under 100 words (variant 904)."}
+{"id": "905", "prompt": "Explain KV caching in LLM inference comparing trade-offs (variant 905)."}
+{"id": "906", "prompt": "Explain tokenization in LLMs as an interview answer (variant 906)."}
+{"id": "907", "prompt": "Explain SKIP LOCKED queues in under 100 words (variant 907)."}
+{"id": "908", "prompt": "Explain event sourcing comparing trade-offs (variant 908)."}
+{"id": "909", "prompt": "Explain database indexing to a junior engineer (variant 909)."}
+{"id": "910", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 910)."}
+{"id": "911", "prompt": "Explain garbage collection in the JVM as an interview answer (variant 911)."}
+{"id": "912", "prompt": "Explain TCP congestion control in three bullet points (variant 912)."}
+{"id": "913", "prompt": "Explain exponential backoff with jitter as an interview answer (variant 913)."}
+{"id": "914", "prompt": "Explain bloom filters to a junior engineer (variant 914)."}
+{"id": "915", "prompt": "Explain bloom filters in three bullet points (variant 915)."}
+{"id": "916", "prompt": "Explain the CAP theorem to a junior engineer (variant 916)."}
+{"id": "917", "prompt": "Explain database indexing to a junior engineer (variant 917)."}
+{"id": "918", "prompt": "Explain consistent hashing as an interview answer (variant 918)."}
+{"id": "919", "prompt": "Explain write-ahead logging with a concrete example (variant 919)."}
+{"id": "920", "prompt": "Explain the CAP theorem comparing trade-offs (variant 920)."}
+{"id": "921", "prompt": "Explain database indexing to a junior engineer (variant 921)."}
+{"id": "922", "prompt": "Explain Java concurrency in three bullet points (variant 922)."}
+{"id": "923", "prompt": "Explain retrieval-augmented generation comparing trade-offs (variant 923)."}
+{"id": "924", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 924)."}
+{"id": "925", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 925)."}
+{"id": "926", "prompt": "Explain embedding models to a junior engineer (variant 926)."}
+{"id": "927", "prompt": "Explain vector databases as an interview answer (variant 927)."}
+{"id": "928", "prompt": "Explain speculative decoding with a concrete example (variant 928)."}
+{"id": "929", "prompt": "Explain B-trees vs LSM trees as an interview answer (variant 929)."}
+{"id": "930", "prompt": "Explain tokenization in LLMs to a junior engineer (variant 930)."}
+{"id": "931", "prompt": "Explain speculative decoding comparing trade-offs (variant 931)."}
+{"id": "932", "prompt": "Explain exponential backoff with jitter to a junior engineer (variant 932)."}
+{"id": "933", "prompt": "Explain garbage collection in the JVM in three bullet points (variant 933)."}
+{"id": "934", "prompt": "Explain B-trees vs LSM trees to a junior engineer (variant 934)."}
+{"id": "935", "prompt": "Explain Java concurrency to a junior engineer (variant 935)."}
+{"id": "936", "prompt": "Explain speculative decoding comparing trade-offs (variant 936)."}
+{"id": "937", "prompt": "Explain vector databases comparing trade-offs (variant 937)."}
+{"id": "938", "prompt": "Explain KV caching in LLM inference with a concrete example (variant 938)."}
+{"id": "939", "prompt": "Explain SKIP LOCKED queues to a junior engineer (variant 939)."}
+{"id": "940", "prompt": "Explain the CAP theorem to a junior engineer (variant 940)."}
+{"id": "941", "prompt": "Explain speculative decoding comparing trade-offs (variant 941)."}
+{"id": "942", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 942)."}
+{"id": "943", "prompt": "Explain Raft consensus with a concrete example (variant 943)."}
+{"id": "944", "prompt": "Explain rate limiting algorithms with a concrete example (variant 944)."}
+{"id": "945", "prompt": "Explain database indexing with a concrete example (variant 945)."}
+{"id": "946", "prompt": "Explain HTTP/2 multiplexing with a concrete example (variant 946)."}
+{"id": "947", "prompt": "Explain Java concurrency comparing trade-offs (variant 947)."}
+{"id": "948", "prompt": "Explain speculative decoding with a concrete example (variant 948)."}
+{"id": "949", "prompt": "Explain Raft consensus as an interview answer (variant 949)."}
+{"id": "950", "prompt": "Explain event sourcing in under 100 words (variant 950)."}
+{"id": "951", "prompt": "Explain TCP congestion control as an interview answer (variant 951)."}
+{"id": "952", "prompt": "Explain embedding models to a junior engineer (variant 952)."}
+{"id": "953", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 953)."}
+{"id": "954", "prompt": "Explain rate limiting algorithms as an interview answer (variant 954)."}
+{"id": "955", "prompt": "Explain speculative decoding to a junior engineer (variant 955)."}
+{"id": "956", "prompt": "Explain idempotent APIs in under 100 words (variant 956)."}
+{"id": "957", "prompt": "Explain retrieval-augmented generation to a junior engineer (variant 957)."}
+{"id": "958", "prompt": "Explain CQRS as an interview answer (variant 958)."}
+{"id": "959", "prompt": "Explain B-trees vs LSM trees comparing trade-offs (variant 959)."}
+{"id": "960", "prompt": "Explain vector databases as an interview answer (variant 960)."}
+{"id": "961", "prompt": "Explain TCP congestion control in three bullet points (variant 961)."}
+{"id": "962", "prompt": "Explain rate limiting algorithms to a junior engineer (variant 962)."}
+{"id": "963", "prompt": "Explain event sourcing in three bullet points (variant 963)."}
+{"id": "964", "prompt": "Explain TCP congestion control to a junior engineer (variant 964)."}
+{"id": "965", "prompt": "Explain database indexing with a concrete example (variant 965)."}
+{"id": "966", "prompt": "Explain SKIP LOCKED queues to a junior engineer (variant 966)."}
+{"id": "967", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 967)."}
+{"id": "968", "prompt": "Explain write-ahead logging in under 100 words (variant 968)."}
+{"id": "969", "prompt": "Explain bloom filters with a concrete example (variant 969)."}
+{"id": "970", "prompt": "Explain event sourcing with a concrete example (variant 970)."}
+{"id": "971", "prompt": "Explain bloom filters in three bullet points (variant 971)."}
+{"id": "972", "prompt": "Explain TCP congestion control in three bullet points (variant 972)."}
+{"id": "973", "prompt": "Explain retrieval-augmented generation in three bullet points (variant 973)."}
+{"id": "974", "prompt": "Explain SKIP LOCKED queues in three bullet points (variant 974)."}
+{"id": "975", "prompt": "Explain consistent hashing comparing trade-offs (variant 975)."}
+{"id": "976", "prompt": "Explain speculative decoding to a junior engineer (variant 976)."}
+{"id": "977", "prompt": "Explain SKIP LOCKED queues comparing trade-offs (variant 977)."}
+{"id": "978", "prompt": "Explain CQRS to a junior engineer (variant 978)."}
+{"id": "979", "prompt": "Explain KV caching in LLM inference with a concrete example (variant 979)."}
+{"id": "980", "prompt": "Explain idempotent APIs to a junior engineer (variant 980)."}
+{"id": "981", "prompt": "Explain exponential backoff with jitter in under 100 words (variant 981)."}
+{"id": "982", "prompt": "Explain embedding models to a junior engineer (variant 982)."}
+{"id": "983", "prompt": "Explain rate limiting algorithms comparing trade-offs (variant 983)."}
+{"id": "984", "prompt": "Explain database indexing with a concrete example (variant 984)."}
+{"id": "985", "prompt": "Explain B-trees vs LSM trees with a concrete example (variant 985)."}
+{"id": "986", "prompt": "Explain HTTP/2 multiplexing in under 100 words (variant 986)."}
+{"id": "987", "prompt": "Explain CQRS as an interview answer (variant 987)."}
+{"id": "988", "prompt": "Explain write-ahead logging in under 100 words (variant 988)."}
+{"id": "989", "prompt": "Explain KV caching in LLM inference in three bullet points (variant 989)."}
+{"id": "990", "prompt": "Explain PostgreSQL MVCC in three bullet points (variant 990)."}
+{"id": "991", "prompt": "Explain CQRS as an interview answer (variant 991)."}
+{"id": "992", "prompt": "Explain speculative decoding comparing trade-offs (variant 992)."}
+{"id": "993", "prompt": "Explain speculative decoding as an interview answer (variant 993)."}
+{"id": "994", "prompt": "Explain KV caching in LLM inference to a junior engineer (variant 994)."}
+{"id": "995", "prompt": "Explain idempotent APIs as an interview answer (variant 995)."}
+{"id": "996", "prompt": "Explain Raft consensus as an interview answer (variant 996)."}
+{"id": "997", "prompt": "Explain the CAP theorem in under 100 words (variant 997)."}
+{"id": "998", "prompt": "Explain tokenization in LLMs as an interview answer (variant 998)."}
+{"id": "999", "prompt": "Explain embedding models with a concrete example (variant 999)."}
+{"id": "1000", "prompt": "Explain write-ahead logging in under 100 words (variant 1000)."}
