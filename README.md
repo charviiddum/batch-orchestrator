@@ -159,8 +159,8 @@ Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider, one session,
   ~6% loss AIMD on concurrency had there. Both results were predicted within 0.4% by a simulator calibrated on
   the earlier runs.
 - The benchmark also exposed a defect: combined with the provider-wide pause, the rate mode took 192.7 s
-  because threads hoarded rate tokens during each pause. Fixed, with a regression test; the pause is now off by
-  default for the rate mode.
+  because threads hoarded rate tokens during each pause. After the fix (with a regression test) the same
+  scenario took 110.2 s. The pause still slowed the rate mode, so it is now off by default for that mode.
 
 Methodology, all runs, charts, the calibrated simulator and caveats: [docs/experiments.md](docs/experiments.md).
 

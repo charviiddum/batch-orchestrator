@@ -1,0 +1,7 @@
+scenario,label,group,repeat,jobId,tasks,succeeded,deadLetter,completionSeconds,throughputTasksPerSec,serverCompletionSeconds,clockWarning,providerPauses,attempts,rateLimited429,retries,wastedAttempts,latencyAvgMs,latencyP50Ms,latencyP95Ms,spendUsd,limitChanges,stepAtSeconds
+rate_adaptive_pause,AIMD rate + provider pause,steady,0,77adb72b-8459-418a-bc73-fedeeb3e9d49,1000,1000,0,109.95,9.095,109.997,False,16,1089,16,89,89,203.087,202.5,293.05,0.217742,112,
+step_rate_pause,AIMD rate + provider pause,step,0,8ed97b45-7805-40c1-a2f3-44fce744f71f,1000,1000,0,160.78,6.22,160.745,False,19,1092,19,92,92,204.188,204.0,295.0,0.217742,113,23.68
+rate_adaptive_pause,AIMD rate + provider pause,steady,1,226a164c-8f79-4224-96a3-8772a8116d81,1000,1000,0,110.37,9.06,110.233,False,16,1089,16,89,89,203.601,202.0,294.0,0.217742,112,
+step_rate_pause,AIMD rate + provider pause,step,1,3b57fe30-f6f3-43a1-bb18-f66f897428c9,1000,1000,0,157.32,6.357,157.165,False,20,1093,20,93,93,203.056,202.5,293.0,0.217742,113,24.11
+rate_adaptive_pause,AIMD rate + provider pause,steady,2,0012c6de-934e-4960-99f7-47653c78bb3c,1000,1000,0,110.43,9.056,110.026,False,16,1089,16,89,89,203.083,203.0,293.0,0.217742,112,
+step_rate_pause,AIMD rate + provider pause,step,2,a99c33b2-9bf0-4713-8592-1c9c4bce104e,1000,1000,0,172.21,5.807,171.794,False,19,1092,19,92,92,204.031,204.0,295.0,0.217742,113,23.63

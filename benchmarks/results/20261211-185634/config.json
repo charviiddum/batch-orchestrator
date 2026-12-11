@@ -1,0 +1,58 @@
+{
+  "startedAt": "2026-12-11T18:56:34",
+  "tasks": 1000,
+  "repeat": 3,
+  "dataset": "samples/prompts.jsonl",
+  "baseMock": {
+    "seed": 42,
+    "latencyMeanMs": 200,
+    "latencyJitterMs": 100,
+    "rateLimitPerSecond": 10,
+    "retryAfterMs": 1000,
+    "transientErrorRate": 0.05,
+    "timeoutRate": 0.02,
+    "permanentErrorRate": 0.0,
+    "timeoutMs": 1500
+  },
+  "scenarios": [
+    {
+      "name": "rate_adaptive_pause",
+      "group": "steady",
+      "label": "AIMD rate + provider pause",
+      "concurrency": {
+        "mode": "ADAPTIVE_RATE",
+        "rate": 5.0,
+        "pauseOnRetryAfter": true
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "step_rate_pause",
+      "group": "step",
+      "label": "AIMD rate + provider pause",
+      "mock": {
+        "rateLimitPerSecond": 20
+      },
+      "step": {
+        "atFraction": 0.4,
+        "rateLimitPerSecond": 5
+      },
+      "concurrency": {
+        "mode": "ADAPTIVE_RATE",
+        "rate": 5.0,
+        "pauseOnRetryAfter": true
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    }
+  ],
+  "realModel": null,
+  "maxOutputTokens": null
+}

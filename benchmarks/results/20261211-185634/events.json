@@ -1,0 +1,4124 @@
+[
+ {
+  "scenario": "rate_adaptive_pause",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796995594817,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796995594817,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796995594817,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995594844,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995597200,
+    "from": 5.0,
+    "to": 10.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995598260,
+    "from": 10.0,
+    "to": 20.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995598880,
+    "from": 20.0,
+    "to": 40.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995598988,
+    "from": 40.0,
+    "to": 14.25,
+    "reason": "HTTP 429 (provider accepted 15 in the last second)"
+   },
+   {
+    "timestampMs": 1796995600308,
+    "from": 14.25,
+    "to": 14.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995600999,
+    "from": 14.75,
+    "to": 15.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995601493,
+    "from": 15.25,
+    "to": 11.4375,
+    "reason": "HTTP 429 (provider accepted 16 in the last second)"
+   },
+   {
+    "timestampMs": 1796995603198,
+    "from": 11.4375,
+    "to": 11.9375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995604055,
+    "from": 11.9375,
+    "to": 12.4375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995604856,
+    "from": 12.4375,
+    "to": 12.9375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995605722,
+    "from": 12.9375,
+    "to": 13.4375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995605973,
+    "from": 13.4375,
+    "to": 10.078125,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995607934,
+    "from": 10.078125,
+    "to": 10.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995608785,
+    "from": 10.578125,
+    "to": 11.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995609772,
+    "from": 11.078125,
+    "to": 11.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995610551,
+    "from": 11.578125,
+    "to": 12.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995611432,
+    "from": 12.078125,
+    "to": 12.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995612275,
+    "from": 12.578125,
+    "to": 13.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995612671,
+    "from": 13.078125,
+    "to": 9.80859375,
+    "reason": "HTTP 429 (provider accepted 11 in the last second)"
+   },
+   {
+    "timestampMs": 1796995614559,
+    "from": 9.80859375,
+    "to": 10.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995615530,
+    "from": 10.30859375,
+    "to": 10.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995616759,
+    "from": 10.80859375,
+    "to": 11.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995617613,
+    "from": 11.30859375,
+    "to": 11.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995618490,
+    "from": 11.80859375,
+    "to": 12.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995619314,
+    "from": 12.30859375,
+    "to": 12.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995620173,
+    "from": 12.80859375,
+    "to": 9.6064453125,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995621934,
+    "from": 9.6064453125,
+    "to": 10.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995622838,
+    "from": 10.1064453125,
+    "to": 10.6064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995623894,
+    "from": 10.6064453125,
+    "to": 11.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995624718,
+    "from": 11.1064453125,
+    "to": 11.6064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995625804,
+    "from": 11.6064453125,
+    "to": 12.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995626833,
+    "from": 12.1064453125,
+    "to": 12.6064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995627772,
+    "from": 12.6064453125,
+    "to": 13.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995627966,
+    "from": 13.1064453125,
+    "to": 9.829833984375,
+    "reason": "HTTP 429 (provider accepted 14 in the last second)"
+   },
+   {
+    "timestampMs": 1796995630029,
+    "from": 9.829833984375,
+    "to": 10.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995631133,
+    "from": 10.329833984375,
+    "to": 10.829833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995632026,
+    "from": 10.829833984375,
+    "to": 11.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995633003,
+    "from": 11.329833984375,
+    "to": 11.829833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995633875,
+    "from": 11.829833984375,
+    "to": 12.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995634567,
+    "from": 12.329833984375,
+    "to": 12.829833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995635458,
+    "from": 12.829833984375,
+    "to": 13.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995635553,
+    "from": 13.329833984375,
+    "to": 9.99737548828125,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995637409,
+    "from": 9.99737548828125,
+    "to": 10.49737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995638493,
+    "from": 10.49737548828125,
+    "to": 10.99737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995639664,
+    "from": 10.99737548828125,
+    "to": 11.49737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995640527,
+    "from": 11.49737548828125,
+    "to": 11.99737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995641378,
+    "from": 11.99737548828125,
+    "to": 12.49737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995642219,
+    "from": 12.49737548828125,
+    "to": 12.99737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995642655,
+    "from": 12.99737548828125,
+    "to": 9.748031616210938,
+    "reason": "HTTP 429 (provider accepted 11 in the last second)"
+   },
+   {
+    "timestampMs": 1796995644502,
+    "from": 9.748031616210938,
+    "to": 10.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995645619,
+    "from": 10.248031616210938,
+    "to": 10.748031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995646716,
+    "from": 10.748031616210938,
+    "to": 11.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995647664,
+    "from": 11.248031616210938,
+    "to": 11.748031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995648694,
+    "from": 11.748031616210938,
+    "to": 12.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995649372,
+    "from": 12.248031616210938,
+    "to": 12.748031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995650407,
+    "from": 12.748031616210938,
+    "to": 13.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995650436,
+    "from": 13.248031616210938,
+    "to": 9.936023712158203,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995652333,
+    "from": 9.936023712158203,
+    "to": 10.436023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995653273,
+    "from": 10.436023712158203,
+    "to": 10.936023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995654216,
+    "from": 10.936023712158203,
+    "to": 11.436023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995655286,
+    "from": 11.436023712158203,
+    "to": 11.936023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995656226,
+    "from": 11.936023712158203,
+    "to": 12.436023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995657092,
+    "from": 12.436023712158203,
+    "to": 12.936023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995657624,
+    "from": 12.936023712158203,
+    "to": 9.702017784118652,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995659725,
+    "from": 9.702017784118652,
+    "to": 10.202017784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995660718,
+    "from": 10.202017784118652,
+    "to": 10.702017784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995661724,
+    "from": 10.702017784118652,
+    "to": 11.202017784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995662887,
+    "from": 11.202017784118652,
+    "to": 11.702017784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995663870,
+    "from": 11.702017784118652,
+    "to": 12.202017784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995664876,
+    "from": 12.202017784118652,
+    "to": 12.702017784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995665721,
+    "from": 12.702017784118652,
+    "to": 9.52651333808899,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995667492,
+    "from": 9.52651333808899,
+    "to": 10.02651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995668569,
+    "from": 10.02651333808899,
+    "to": 10.52651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995669686,
+    "from": 10.52651333808899,
+    "to": 11.02651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995670673,
+    "from": 11.02651333808899,
+    "to": 11.52651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995671525,
+    "from": 11.52651333808899,
+    "to": 12.02651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995672379,
+    "from": 12.02651333808899,
+    "to": 12.52651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995673487,
+    "from": 12.52651333808899,
+    "to": 13.02651333808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995673905,
+    "from": 13.02651333808899,
+    "to": 9.769885003566742,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995676013,
+    "from": 9.769885003566742,
+    "to": 10.269885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995676927,
+    "from": 10.269885003566742,
+    "to": 10.769885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995677844,
+    "from": 10.769885003566742,
+    "to": 11.269885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995678735,
+    "from": 11.269885003566742,
+    "to": 11.769885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995679665,
+    "from": 11.769885003566742,
+    "to": 12.269885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995680524,
+    "from": 12.269885003566742,
+    "to": 12.769885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995681340,
+    "from": 12.769885003566742,
+    "to": 13.269885003566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995681498,
+    "from": 13.269885003566742,
+    "to": 9.952413752675056,
+    "reason": "HTTP 429 (provider accepted 14 in the last second)"
+   },
+   {
+    "timestampMs": 1796995683474,
+    "from": 9.952413752675056,
+    "to": 10.452413752675056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995684412,
+    "from": 10.452413752675056,
+    "to": 10.952413752675056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995685493,
+    "from": 10.952413752675056,
+    "to": 11.452413752675056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995686414,
+    "from": 11.452413752675056,
+    "to": 11.952413752675056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995687283,
+    "from": 11.952413752675056,
+    "to": 12.452413752675056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995688179,
+    "from": 12.452413752675056,
+    "to": 12.952413752675056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995688692,
+    "from": 12.952413752675056,
+    "to": 9.714310314506292,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995690697,
+    "from": 9.714310314506292,
+    "to": 10.214310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995691627,
+    "from": 10.214310314506292,
+    "to": 10.714310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995692583,
+    "from": 10.714310314506292,
+    "to": 11.214310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995693471,
+    "from": 11.214310314506292,
+    "to": 11.714310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995694483,
+    "from": 11.714310314506292,
+    "to": 12.214310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995695373,
+    "from": 12.214310314506292,
+    "to": 12.714310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995696131,
+    "from": 12.714310314506292,
+    "to": 13.214310314506292,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995696383,
+    "from": 13.214310314506292,
+    "to": 9.91073273587972,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995698114,
+    "from": 9.91073273587972,
+    "to": 10.41073273587972,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995699208,
+    "from": 10.41073273587972,
+    "to": 10.91073273587972,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995700259,
+    "from": 10.91073273587972,
+    "to": 11.41073273587972,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995701036,
+    "from": 11.41073273587972,
+    "to": 11.91073273587972,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995701930,
+    "from": 11.91073273587972,
+    "to": 12.41073273587972,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995702734,
+    "from": 12.41073273587972,
+    "to": 12.91073273587972,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995703473,
+    "from": 12.91073273587972,
+    "to": 9.68304955190979,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   }
+  ]
+ },
+ {
+  "scenario": "step_rate_pause",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796995704984,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796995704984,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796995704984,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995704991,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995707275,
+    "from": 5.0,
+    "to": 10.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995708327,
+    "from": 10.0,
+    "to": 20.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995708945,
+    "from": 20.0,
+    "to": 40.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995709319,
+    "from": 40.0,
+    "to": 80.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995709524,
+    "from": 80.0,
+    "to": 160.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995709528,
+    "from": 160.0,
+    "to": 28.5,
+    "reason": "HTTP 429 (provider accepted 30 in the last second)"
+   },
+   {
+    "timestampMs": 1796995709704,
+    "from": 28.5,
+    "to": 29.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995710809,
+    "from": 29.0,
+    "to": 29.5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995711204,
+    "from": 29.5,
+    "to": 30.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995711507,
+    "from": 30.0,
+    "to": 30.5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995711941,
+    "from": 30.5,
+    "to": 31.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995711982,
+    "from": 31.0,
+    "to": 23.25,
+    "reason": "HTTP 429 (provider accepted 31 in the last second)"
+   },
+   {
+    "timestampMs": 1796995713268,
+    "from": 23.25,
+    "to": 23.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995713628,
+    "from": 23.75,
+    "to": 24.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995714033,
+    "from": 24.25,
+    "to": 24.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995714438,
+    "from": 24.75,
+    "to": 25.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995714877,
+    "from": 25.25,
+    "to": 25.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995715275,
+    "from": 25.75,
+    "to": 26.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995715669,
+    "from": 26.25,
+    "to": 26.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995716037,
+    "from": 26.75,
+    "to": 20.0625,
+    "reason": "HTTP 429 (provider accepted 25 in the last second)"
+   },
+   {
+    "timestampMs": 1796995717477,
+    "from": 20.0625,
+    "to": 20.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995717877,
+    "from": 20.5625,
+    "to": 21.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995718334,
+    "from": 21.0625,
+    "to": 21.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995718826,
+    "from": 21.5625,
+    "to": 22.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995719328,
+    "from": 22.0625,
+    "to": 22.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995719800,
+    "from": 22.5625,
+    "to": 23.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995720235,
+    "from": 23.0625,
+    "to": 23.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995720660,
+    "from": 23.5625,
+    "to": 24.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995721094,
+    "from": 24.0625,
+    "to": 24.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995721574,
+    "from": 24.5625,
+    "to": 25.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995721964,
+    "from": 25.0625,
+    "to": 25.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995722505,
+    "from": 25.5625,
+    "to": 26.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995722592,
+    "from": 26.0625,
+    "to": 19.546875,
+    "reason": "HTTP 429 (provider accepted 24 in the last second)"
+   },
+   {
+    "timestampMs": 1796995724046,
+    "from": 19.546875,
+    "to": 20.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995724524,
+    "from": 20.046875,
+    "to": 20.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995725077,
+    "from": 20.546875,
+    "to": 21.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995725540,
+    "from": 21.046875,
+    "to": 21.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995726058,
+    "from": 21.546875,
+    "to": 22.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995726464,
+    "from": 22.046875,
+    "to": 22.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995726942,
+    "from": 22.546875,
+    "to": 23.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995727403,
+    "from": 23.046875,
+    "to": 23.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995727957,
+    "from": 23.546875,
+    "to": 24.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995728439,
+    "from": 24.046875,
+    "to": 24.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995728861,
+    "from": 24.546875,
+    "to": 25.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995729026,
+    "from": 25.046875,
+    "to": 18.78515625,
+    "reason": "HTTP 429 (provider accepted 26 in the last second)"
+   },
+   {
+    "timestampMs": 1796995730156,
+    "from": 18.78515625,
+    "to": 1.9,
+    "reason": "HTTP 429 (provider accepted 2 in the last second)"
+   },
+   {
+    "timestampMs": 1796995733537,
+    "from": 1.9,
+    "to": 2.4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995738178,
+    "from": 2.4,
+    "to": 2.9,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995741553,
+    "from": 2.9,
+    "to": 3.4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995744946,
+    "from": 3.4,
+    "to": 3.9,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995748082,
+    "from": 3.9,
+    "to": 4.4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995750413,
+    "from": 4.4,
+    "to": 4.9,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995752926,
+    "from": 4.9,
+    "to": 5.4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995754689,
+    "from": 5.4,
+    "to": 5.9,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995756691,
+    "from": 5.9,
+    "to": 6.4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995757827,
+    "from": 6.4,
+    "to": 4.800000000000001,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796995760843,
+    "from": 4.800000000000001,
+    "to": 5.300000000000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995763088,
+    "from": 5.300000000000001,
+    "to": 5.800000000000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995765120,
+    "from": 5.800000000000001,
+    "to": 6.300000000000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995766509,
+    "from": 6.300000000000001,
+    "to": 4.7250000000000005,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796995769474,
+    "from": 4.7250000000000005,
+    "to": 5.2250000000000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995771515,
+    "from": 5.2250000000000005,
+    "to": 5.7250000000000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995773601,
+    "from": 5.7250000000000005,
+    "to": 6.2250000000000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995775399,
+    "from": 6.2250000000000005,
+    "to": 4.66875,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796995778506,
+    "from": 4.66875,
+    "to": 5.16875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995780981,
+    "from": 5.16875,
+    "to": 5.66875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995782768,
+    "from": 5.66875,
+    "to": 6.16875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995784826,
+    "from": 6.16875,
+    "to": 6.66875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995784924,
+    "from": 6.66875,
+    "to": 5.0015625,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796995788028,
+    "from": 5.0015625,
+    "to": 5.5015625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995789960,
+    "from": 5.5015625,
+    "to": 6.0015625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995791755,
+    "from": 6.0015625,
+    "to": 6.5015625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995792714,
+    "from": 6.5015625,
+    "to": 4.876171875000001,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796995795958,
+    "from": 4.876171875000001,
+    "to": 5.376171875000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995797855,
+    "from": 5.376171875000001,
+    "to": 5.876171875000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995799847,
+    "from": 5.876171875000001,
+    "to": 6.376171875000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995800990,
+    "from": 6.376171875000001,
+    "to": 4.7821289062500005,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796995804510,
+    "from": 4.7821289062500005,
+    "to": 5.2821289062500005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995806638,
+    "from": 5.2821289062500005,
+    "to": 5.7821289062500005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995808429,
+    "from": 5.7821289062500005,
+    "to": 6.2821289062500005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995809996,
+    "from": 6.2821289062500005,
+    "to": 6.7821289062500005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995810084,
+    "from": 6.7821289062500005,
+    "to": 5.0865966796875,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796995813020,
+    "from": 5.0865966796875,
+    "to": 5.5865966796875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995815123,
+    "from": 5.5865966796875,
+    "to": 6.0865966796875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995816737,
+    "from": 6.0865966796875,
+    "to": 6.5865966796875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995817286,
+    "from": 6.5865966796875,
+    "to": 4.939947509765625,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796995820033,
+    "from": 4.939947509765625,
+    "to": 5.439947509765625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995822407,
+    "from": 5.439947509765625,
+    "to": 5.939947509765625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995824118,
+    "from": 5.939947509765625,
+    "to": 6.439947509765625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995825113,
+    "from": 6.439947509765625,
+    "to": 4.8299606323242195,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796995828403,
+    "from": 4.8299606323242195,
+    "to": 5.3299606323242195,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995830246,
+    "from": 5.3299606323242195,
+    "to": 5.8299606323242195,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995832389,
+    "from": 5.8299606323242195,
+    "to": 6.3299606323242195,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995833765,
+    "from": 6.3299606323242195,
+    "to": 4.747470474243165,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796995837114,
+    "from": 4.747470474243165,
+    "to": 5.247470474243165,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995838942,
+    "from": 5.247470474243165,
+    "to": 5.747470474243165,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995840737,
+    "from": 5.747470474243165,
+    "to": 6.247470474243165,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995842476,
+    "from": 6.247470474243165,
+    "to": 6.747470474243165,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995842646,
+    "from": 6.747470474243165,
+    "to": 5.060602855682373,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796995845845,
+    "from": 5.060602855682373,
+    "to": 5.560602855682373,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995847875,
+    "from": 5.560602855682373,
+    "to": 6.060602855682373,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995849516,
+    "from": 6.060602855682373,
+    "to": 6.560602855682373,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995850233,
+    "from": 6.560602855682373,
+    "to": 4.92045214176178,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796995853271,
+    "from": 4.92045214176178,
+    "to": 5.42045214176178,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995855126,
+    "from": 5.42045214176178,
+    "to": 5.92045214176178,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995857072,
+    "from": 5.92045214176178,
+    "to": 6.42045214176178,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995858096,
+    "from": 6.42045214176178,
+    "to": 4.8153391063213355,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796995861075,
+    "from": 4.8153391063213355,
+    "to": 5.3153391063213355,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995862805,
+    "from": 5.3153391063213355,
+    "to": 5.8153391063213355,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995864932,
+    "from": 5.8153391063213355,
+    "to": 6.3153391063213355,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "rate_adaptive_pause",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796995865917,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796995865917,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796995865917,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995865922,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995868337,
+    "from": 5.0,
+    "to": 10.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995869401,
+    "from": 10.0,
+    "to": 20.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995870012,
+    "from": 20.0,
+    "to": 40.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995870124,
+    "from": 40.0,
+    "to": 14.25,
+    "reason": "HTTP 429 (provider accepted 15 in the last second)"
+   },
+   {
+    "timestampMs": 1796995871452,
+    "from": 14.25,
+    "to": 14.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995872137,
+    "from": 14.75,
+    "to": 15.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995872630,
+    "from": 15.25,
+    "to": 11.4375,
+    "reason": "HTTP 429 (provider accepted 16 in the last second)"
+   },
+   {
+    "timestampMs": 1796995874335,
+    "from": 11.4375,
+    "to": 11.9375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995875196,
+    "from": 11.9375,
+    "to": 12.4375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995876001,
+    "from": 12.4375,
+    "to": 12.9375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995876862,
+    "from": 12.9375,
+    "to": 13.4375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995877032,
+    "from": 13.4375,
+    "to": 10.078125,
+    "reason": "HTTP 429 (provider accepted 11 in the last second)"
+   },
+   {
+    "timestampMs": 1796995878934,
+    "from": 10.078125,
+    "to": 10.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995879701,
+    "from": 10.578125,
+    "to": 11.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995880632,
+    "from": 11.078125,
+    "to": 11.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995881611,
+    "from": 11.578125,
+    "to": 12.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995882359,
+    "from": 12.078125,
+    "to": 12.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995883327,
+    "from": 12.578125,
+    "to": 13.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995883639,
+    "from": 13.078125,
+    "to": 9.80859375,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995885631,
+    "from": 9.80859375,
+    "to": 10.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995886692,
+    "from": 10.30859375,
+    "to": 10.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995887821,
+    "from": 10.80859375,
+    "to": 11.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995888618,
+    "from": 11.30859375,
+    "to": 11.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995889518,
+    "from": 11.80859375,
+    "to": 12.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995890359,
+    "from": 12.30859375,
+    "to": 12.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995891153,
+    "from": 12.80859375,
+    "to": 13.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995891241,
+    "from": 13.30859375,
+    "to": 9.9814453125,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995893075,
+    "from": 9.9814453125,
+    "to": 10.4814453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995893950,
+    "from": 10.4814453125,
+    "to": 10.9814453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995894965,
+    "from": 10.9814453125,
+    "to": 11.4814453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995895776,
+    "from": 11.4814453125,
+    "to": 11.9814453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995896825,
+    "from": 11.9814453125,
+    "to": 12.4814453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995897818,
+    "from": 12.4814453125,
+    "to": 12.9814453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995898149,
+    "from": 12.9814453125,
+    "to": 9.736083984375,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995900296,
+    "from": 9.736083984375,
+    "to": 10.236083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995901349,
+    "from": 10.236083984375,
+    "to": 10.736083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995902493,
+    "from": 10.736083984375,
+    "to": 11.236083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995903405,
+    "from": 11.236083984375,
+    "to": 11.736083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995904297,
+    "from": 11.736083984375,
+    "to": 12.236083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995905072,
+    "from": 12.236083984375,
+    "to": 12.736083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995905840,
+    "from": 12.736083984375,
+    "to": 13.236083984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995906065,
+    "from": 13.236083984375,
+    "to": 9.92706298828125,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995907978,
+    "from": 9.92706298828125,
+    "to": 10.42706298828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995909139,
+    "from": 10.42706298828125,
+    "to": 10.92706298828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995910119,
+    "from": 10.92706298828125,
+    "to": 11.42706298828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995910973,
+    "from": 11.42706298828125,
+    "to": 11.92706298828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995911950,
+    "from": 11.92706298828125,
+    "to": 12.42706298828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995912780,
+    "from": 12.42706298828125,
+    "to": 12.92706298828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995913361,
+    "from": 12.92706298828125,
+    "to": 9.695297241210938,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995915375,
+    "from": 9.695297241210938,
+    "to": 10.195297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995916310,
+    "from": 10.195297241210938,
+    "to": 10.695297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995917383,
+    "from": 10.695297241210938,
+    "to": 11.195297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995918389,
+    "from": 11.195297241210938,
+    "to": 11.695297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995919341,
+    "from": 11.695297241210938,
+    "to": 12.195297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995920270,
+    "from": 12.195297241210938,
+    "to": 12.695297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995921055,
+    "from": 12.695297241210938,
+    "to": 13.195297241210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995921257,
+    "from": 13.195297241210938,
+    "to": 9.896472930908203,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995923207,
+    "from": 9.896472930908203,
+    "to": 10.396472930908203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995924109,
+    "from": 10.396472930908203,
+    "to": 10.896472930908203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995925112,
+    "from": 10.896472930908203,
+    "to": 11.396472930908203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995926305,
+    "from": 11.396472930908203,
+    "to": 11.896472930908203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995927119,
+    "from": 11.896472930908203,
+    "to": 12.396472930908203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995928095,
+    "from": 12.396472930908203,
+    "to": 12.896472930908203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995928565,
+    "from": 12.896472930908203,
+    "to": 9.672354698181152,
+    "reason": "HTTP 429 (provider accepted 14 in the last second)"
+   },
+   {
+    "timestampMs": 1796995930406,
+    "from": 9.672354698181152,
+    "to": 10.172354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995931730,
+    "from": 10.172354698181152,
+    "to": 10.672354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995932729,
+    "from": 10.672354698181152,
+    "to": 11.172354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995933931,
+    "from": 11.172354698181152,
+    "to": 11.672354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995934680,
+    "from": 11.672354698181152,
+    "to": 12.172354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995935850,
+    "from": 12.172354698181152,
+    "to": 12.672354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995936691,
+    "from": 12.672354698181152,
+    "to": 13.172354698181152,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995936752,
+    "from": 13.172354698181152,
+    "to": 9.879266023635864,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796995938655,
+    "from": 9.879266023635864,
+    "to": 10.379266023635864,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995939734,
+    "from": 10.379266023635864,
+    "to": 10.879266023635864,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995940798,
+    "from": 10.879266023635864,
+    "to": 11.379266023635864,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995941716,
+    "from": 11.379266023635864,
+    "to": 11.879266023635864,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995942584,
+    "from": 11.879266023635864,
+    "to": 12.379266023635864,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995943339,
+    "from": 12.379266023635864,
+    "to": 12.879266023635864,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995944144,
+    "from": 12.879266023635864,
+    "to": 9.659449517726898,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995946209,
+    "from": 9.659449517726898,
+    "to": 10.159449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995947160,
+    "from": 10.159449517726898,
+    "to": 10.659449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995948134,
+    "from": 10.659449517726898,
+    "to": 11.159449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995949015,
+    "from": 11.159449517726898,
+    "to": 11.659449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995949887,
+    "from": 11.659449517726898,
+    "to": 12.159449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995950782,
+    "from": 12.159449517726898,
+    "to": 12.659449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995951612,
+    "from": 12.659449517726898,
+    "to": 13.159449517726898,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995951952,
+    "from": 13.159449517726898,
+    "to": 9.869587138295174,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995953710,
+    "from": 9.869587138295174,
+    "to": 10.369587138295174,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995954932,
+    "from": 10.369587138295174,
+    "to": 10.869587138295174,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995955890,
+    "from": 10.869587138295174,
+    "to": 11.369587138295174,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995956815,
+    "from": 11.369587138295174,
+    "to": 11.869587138295174,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995957745,
+    "from": 11.869587138295174,
+    "to": 12.369587138295174,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995958628,
+    "from": 12.369587138295174,
+    "to": 12.869587138295174,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995959253,
+    "from": 12.869587138295174,
+    "to": 9.65219035372138,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995961271,
+    "from": 9.65219035372138,
+    "to": 10.15219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995962322,
+    "from": 10.15219035372138,
+    "to": 10.65219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995963270,
+    "from": 10.65219035372138,
+    "to": 11.15219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995964138,
+    "from": 11.15219035372138,
+    "to": 11.65219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995965168,
+    "from": 11.65219035372138,
+    "to": 12.15219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995965958,
+    "from": 12.15219035372138,
+    "to": 12.65219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995966825,
+    "from": 12.65219035372138,
+    "to": 13.15219035372138,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995967153,
+    "from": 13.15219035372138,
+    "to": 9.864142765291035,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796995968874,
+    "from": 9.864142765291035,
+    "to": 10.364142765291035,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995970035,
+    "from": 10.364142765291035,
+    "to": 10.864142765291035,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995971032,
+    "from": 10.864142765291035,
+    "to": 11.364142765291035,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995972008,
+    "from": 11.364142765291035,
+    "to": 11.864142765291035,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995972899,
+    "from": 11.864142765291035,
+    "to": 12.364142765291035,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995973678,
+    "from": 12.364142765291035,
+    "to": 12.864142765291035,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995974443,
+    "from": 12.864142765291035,
+    "to": 9.648107073968276,
+    "reason": "HTTP 429 (provider accepted 11 in the last second)"
+   }
+  ]
+ },
+ {
+  "scenario": "step_rate_pause",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796995976429,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796995976429,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796995976429,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995976435,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796995978764,
+    "from": 5.0,
+    "to": 10.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995979829,
+    "from": 10.0,
+    "to": 20.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995980442,
+    "from": 20.0,
+    "to": 40.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995980817,
+    "from": 40.0,
+    "to": 80.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796995981013,
+    "from": 80.0,
+    "to": 25.65,
+    "reason": "HTTP 429 (provider accepted 27 in the last second)"
+   },
+   {
+    "timestampMs": 1796995981160,
+    "from": 25.65,
+    "to": 26.15,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995982247,
+    "from": 26.15,
+    "to": 26.65,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995982644,
+    "from": 26.65,
+    "to": 27.15,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995982996,
+    "from": 27.15,
+    "to": 27.65,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995983374,
+    "from": 27.65,
+    "to": 28.15,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995983871,
+    "from": 28.15,
+    "to": 28.65,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995984057,
+    "from": 28.65,
+    "to": 21.487499999999997,
+    "reason": "HTTP 429 (provider accepted 28 in the last second)"
+   },
+   {
+    "timestampMs": 1796995985346,
+    "from": 21.487499999999997,
+    "to": 21.987499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995985766,
+    "from": 21.987499999999997,
+    "to": 22.487499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995986206,
+    "from": 22.487499999999997,
+    "to": 22.987499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995986768,
+    "from": 22.987499999999997,
+    "to": 23.487499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995987213,
+    "from": 23.487499999999997,
+    "to": 23.987499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995987698,
+    "from": 23.987499999999997,
+    "to": 24.487499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995988051,
+    "from": 24.487499999999997,
+    "to": 24.987499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995988580,
+    "from": 24.987499999999997,
+    "to": 25.487499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995988978,
+    "from": 25.487499999999997,
+    "to": 25.987499999999997,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995989305,
+    "from": 25.987499999999997,
+    "to": 19.490624999999998,
+    "reason": "HTTP 429 (provider accepted 26 in the last second)"
+   },
+   {
+    "timestampMs": 1796995990612,
+    "from": 19.490624999999998,
+    "to": 19.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995991171,
+    "from": 19.990624999999998,
+    "to": 20.490624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995991633,
+    "from": 20.490624999999998,
+    "to": 20.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995992180,
+    "from": 20.990624999999998,
+    "to": 21.490624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995992563,
+    "from": 21.490624999999998,
+    "to": 21.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995993013,
+    "from": 21.990624999999998,
+    "to": 22.490624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995993550,
+    "from": 22.490624999999998,
+    "to": 22.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995994155,
+    "from": 22.990624999999998,
+    "to": 23.490624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995994704,
+    "from": 23.490624999999998,
+    "to": 23.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995995050,
+    "from": 23.990624999999998,
+    "to": 24.490624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995995650,
+    "from": 24.490624999999998,
+    "to": 24.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995996077,
+    "from": 24.990624999999998,
+    "to": 25.490624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995996447,
+    "from": 25.490624999999998,
+    "to": 25.990624999999998,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995996604,
+    "from": 25.990624999999998,
+    "to": 19.49296875,
+    "reason": "HTTP 429 (provider accepted 26 in the last second)"
+   },
+   {
+    "timestampMs": 1796995997814,
+    "from": 19.49296875,
+    "to": 19.99296875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995998310,
+    "from": 19.99296875,
+    "to": 20.49296875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995998870,
+    "from": 20.49296875,
+    "to": 20.99296875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995999366,
+    "from": 20.99296875,
+    "to": 21.49296875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796995999949,
+    "from": 21.49296875,
+    "to": 21.99296875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996000345,
+    "from": 21.99296875,
+    "to": 22.49296875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996000930,
+    "from": 22.49296875,
+    "to": 16.8697265625,
+    "reason": "HTTP 429 (provider accepted 21 in the last second)"
+   },
+   {
+    "timestampMs": 1796996002094,
+    "from": 16.8697265625,
+    "to": 2.8499999999999996,
+    "reason": "HTTP 429 (provider accepted 3 in the last second)"
+   },
+   {
+    "timestampMs": 1796996005445,
+    "from": 2.8499999999999996,
+    "to": 3.3499999999999996,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996008788,
+    "from": 3.3499999999999996,
+    "to": 3.8499999999999996,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996011414,
+    "from": 3.8499999999999996,
+    "to": 4.35,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996014189,
+    "from": 4.35,
+    "to": 4.85,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996016582,
+    "from": 4.85,
+    "to": 5.35,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996018382,
+    "from": 5.35,
+    "to": 5.85,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996020521,
+    "from": 5.85,
+    "to": 6.35,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996021851,
+    "from": 6.35,
+    "to": 4.762499999999999,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996025022,
+    "from": 4.762499999999999,
+    "to": 5.262499999999999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996026966,
+    "from": 5.262499999999999,
+    "to": 5.762499999999999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996028712,
+    "from": 5.762499999999999,
+    "to": 6.262499999999999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996030399,
+    "from": 6.262499999999999,
+    "to": 6.762499999999999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996030529,
+    "from": 6.762499999999999,
+    "to": 5.0718749999999995,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996033783,
+    "from": 5.0718749999999995,
+    "to": 5.5718749999999995,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996035683,
+    "from": 5.5718749999999995,
+    "to": 6.0718749999999995,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996037505,
+    "from": 6.0718749999999995,
+    "to": 6.5718749999999995,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996038110,
+    "from": 6.5718749999999995,
+    "to": 4.92890625,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996041055,
+    "from": 4.92890625,
+    "to": 5.42890625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996043405,
+    "from": 5.42890625,
+    "to": 5.92890625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996045202,
+    "from": 5.92890625,
+    "to": 6.42890625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996046147,
+    "from": 6.42890625,
+    "to": 4.8216796875,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996049575,
+    "from": 4.8216796875,
+    "to": 5.3216796875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996051590,
+    "from": 5.3216796875,
+    "to": 5.8216796875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996053776,
+    "from": 5.8216796875,
+    "to": 6.3216796875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996055028,
+    "from": 6.3216796875,
+    "to": 4.741259765624999,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796996057902,
+    "from": 4.741259765624999,
+    "to": 5.241259765624999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996059946,
+    "from": 5.241259765624999,
+    "to": 5.741259765624999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996061957,
+    "from": 5.741259765624999,
+    "to": 6.241259765624999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996063657,
+    "from": 6.241259765624999,
+    "to": 6.741259765624999,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996063705,
+    "from": 6.741259765624999,
+    "to": 5.0559448242187495,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996066591,
+    "from": 5.0559448242187495,
+    "to": 5.5559448242187495,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996068436,
+    "from": 5.5559448242187495,
+    "to": 6.0559448242187495,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996070793,
+    "from": 6.0559448242187495,
+    "to": 6.5559448242187495,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996071095,
+    "from": 6.5559448242187495,
+    "to": 4.916958618164062,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996074092,
+    "from": 4.916958618164062,
+    "to": 5.416958618164062,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996076006,
+    "from": 5.416958618164062,
+    "to": 5.916958618164062,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996077662,
+    "from": 5.916958618164062,
+    "to": 6.416958618164062,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996078925,
+    "from": 6.416958618164062,
+    "to": 4.8127189636230465,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996081871,
+    "from": 4.8127189636230465,
+    "to": 5.3127189636230465,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996083816,
+    "from": 5.3127189636230465,
+    "to": 5.8127189636230465,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996085600,
+    "from": 5.8127189636230465,
+    "to": 6.3127189636230465,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996087134,
+    "from": 6.3127189636230465,
+    "to": 6.8127189636230465,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996087181,
+    "from": 6.8127189636230465,
+    "to": 5.1095392227172844,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996090504,
+    "from": 5.1095392227172844,
+    "to": 5.6095392227172844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996092404,
+    "from": 5.6095392227172844,
+    "to": 6.1095392227172844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996094168,
+    "from": 6.1095392227172844,
+    "to": 6.6095392227172844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996094583,
+    "from": 6.6095392227172844,
+    "to": 4.957154417037963,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996097591,
+    "from": 4.957154417037963,
+    "to": 5.457154417037963,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996099908,
+    "from": 5.457154417037963,
+    "to": 5.957154417037963,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996101455,
+    "from": 5.957154417037963,
+    "to": 6.457154417037963,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996102584,
+    "from": 6.457154417037963,
+    "to": 4.75,
+    "reason": "HTTP 429 (provider accepted 5 in the last second)"
+   },
+   {
+    "timestampMs": 1796996105755,
+    "from": 4.75,
+    "to": 5.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996107684,
+    "from": 5.25,
+    "to": 5.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996109471,
+    "from": 5.75,
+    "to": 6.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996111109,
+    "from": 6.25,
+    "to": 6.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996111276,
+    "from": 6.75,
+    "to": 5.0625,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996114243,
+    "from": 5.0625,
+    "to": 5.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996116220,
+    "from": 5.5625,
+    "to": 6.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996117980,
+    "from": 6.0625,
+    "to": 6.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996118653,
+    "from": 6.5625,
+    "to": 4.921875,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996121875,
+    "from": 4.921875,
+    "to": 5.421875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996123916,
+    "from": 5.421875,
+    "to": 5.921875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996125726,
+    "from": 5.921875,
+    "to": 6.421875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996126874,
+    "from": 6.421875,
+    "to": 4.81640625,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796996129949,
+    "from": 4.81640625,
+    "to": 5.31640625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996132267,
+    "from": 5.31640625,
+    "to": 5.81640625,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "rate_adaptive_pause",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796996133887,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796996133887,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796996133887,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796996133892,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796996136192,
+    "from": 5.0,
+    "to": 10.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996137255,
+    "from": 10.0,
+    "to": 20.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996137868,
+    "from": 20.0,
+    "to": 40.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996137981,
+    "from": 40.0,
+    "to": 14.25,
+    "reason": "HTTP 429 (provider accepted 15 in the last second)"
+   },
+   {
+    "timestampMs": 1796996139345,
+    "from": 14.25,
+    "to": 14.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996140093,
+    "from": 14.75,
+    "to": 15.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996140557,
+    "from": 15.25,
+    "to": 11.4375,
+    "reason": "HTTP 429 (provider accepted 15 in the last second)"
+   },
+   {
+    "timestampMs": 1796996142180,
+    "from": 11.4375,
+    "to": 11.9375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996143035,
+    "from": 11.9375,
+    "to": 12.4375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996143836,
+    "from": 12.4375,
+    "to": 12.9375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996144701,
+    "from": 12.9375,
+    "to": 13.4375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996144948,
+    "from": 13.4375,
+    "to": 10.078125,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796996146918,
+    "from": 10.078125,
+    "to": 10.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996147760,
+    "from": 10.578125,
+    "to": 11.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996148747,
+    "from": 11.078125,
+    "to": 11.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996149527,
+    "from": 11.578125,
+    "to": 12.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996150407,
+    "from": 12.078125,
+    "to": 12.578125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996151248,
+    "from": 12.578125,
+    "to": 13.078125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996151644,
+    "from": 13.078125,
+    "to": 9.80859375,
+    "reason": "HTTP 429 (provider accepted 11 in the last second)"
+   },
+   {
+    "timestampMs": 1796996153536,
+    "from": 9.80859375,
+    "to": 10.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996154508,
+    "from": 10.30859375,
+    "to": 10.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996155728,
+    "from": 10.80859375,
+    "to": 11.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996156589,
+    "from": 11.30859375,
+    "to": 11.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996157462,
+    "from": 11.80859375,
+    "to": 12.30859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996158289,
+    "from": 12.30859375,
+    "to": 12.80859375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996159148,
+    "from": 12.80859375,
+    "to": 9.6064453125,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796996160909,
+    "from": 9.6064453125,
+    "to": 10.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996161813,
+    "from": 10.1064453125,
+    "to": 10.6064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996162870,
+    "from": 10.6064453125,
+    "to": 11.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996163699,
+    "from": 11.1064453125,
+    "to": 11.6064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996164780,
+    "from": 11.6064453125,
+    "to": 12.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996165804,
+    "from": 12.1064453125,
+    "to": 12.6064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996166754,
+    "from": 12.6064453125,
+    "to": 13.1064453125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996166938,
+    "from": 13.1064453125,
+    "to": 9.829833984375,
+    "reason": "HTTP 429 (provider accepted 15 in the last second)"
+   },
+   {
+    "timestampMs": 1796996169005,
+    "from": 9.829833984375,
+    "to": 10.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996170099,
+    "from": 10.329833984375,
+    "to": 10.829833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996170999,
+    "from": 10.829833984375,
+    "to": 11.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996171933,
+    "from": 11.329833984375,
+    "to": 11.829833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996172838,
+    "from": 11.829833984375,
+    "to": 12.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996173541,
+    "from": 12.329833984375,
+    "to": 12.829833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996174432,
+    "from": 12.829833984375,
+    "to": 13.329833984375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996174519,
+    "from": 13.329833984375,
+    "to": 9.99737548828125,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796996176371,
+    "from": 9.99737548828125,
+    "to": 10.49737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996177459,
+    "from": 10.49737548828125,
+    "to": 10.99737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996178594,
+    "from": 10.99737548828125,
+    "to": 11.49737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996179488,
+    "from": 11.49737548828125,
+    "to": 11.99737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996180343,
+    "from": 11.99737548828125,
+    "to": 12.49737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996181189,
+    "from": 12.49737548828125,
+    "to": 12.99737548828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996181616,
+    "from": 12.99737548828125,
+    "to": 9.748031616210938,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796996183467,
+    "from": 9.748031616210938,
+    "to": 10.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996184580,
+    "from": 10.248031616210938,
+    "to": 10.748031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996185582,
+    "from": 10.748031616210938,
+    "to": 11.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996186621,
+    "from": 11.248031616210938,
+    "to": 11.748031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996187652,
+    "from": 11.748031616210938,
+    "to": 12.248031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996188329,
+    "from": 12.248031616210938,
+    "to": 12.748031616210938,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996189318,
+    "from": 12.748031616210938,
+    "to": 9.561023712158203,
+    "reason": "HTTP 429 (provider accepted 11 in the last second)"
+   },
+   {
+    "timestampMs": 1796996191029,
+    "from": 9.561023712158203,
+    "to": 10.061023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996191980,
+    "from": 10.061023712158203,
+    "to": 10.561023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996193171,
+    "from": 10.561023712158203,
+    "to": 11.061023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996194218,
+    "from": 11.061023712158203,
+    "to": 11.561023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996195212,
+    "from": 11.561023712158203,
+    "to": 12.061023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996196056,
+    "from": 12.061023712158203,
+    "to": 12.561023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996196953,
+    "from": 12.561023712158203,
+    "to": 13.061023712158203,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996197314,
+    "from": 13.061023712158203,
+    "to": 9.795767784118652,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796996199483,
+    "from": 9.795767784118652,
+    "to": 10.295767784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996200520,
+    "from": 10.295767784118652,
+    "to": 10.795767784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996201767,
+    "from": 10.795767784118652,
+    "to": 11.295767784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996202549,
+    "from": 11.295767784118652,
+    "to": 11.795767784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996203751,
+    "from": 11.795767784118652,
+    "to": 12.295767784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996204619,
+    "from": 12.295767784118652,
+    "to": 12.795767784118652,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996205314,
+    "from": 12.795767784118652,
+    "to": 9.59682583808899,
+    "reason": "HTTP 429 (provider accepted 12 in the last second)"
+   },
+   {
+    "timestampMs": 1796996206972,
+    "from": 9.59682583808899,
+    "to": 10.09682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996208068,
+    "from": 10.09682583808899,
+    "to": 10.59682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996209285,
+    "from": 10.59682583808899,
+    "to": 11.09682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996210089,
+    "from": 11.09682583808899,
+    "to": 11.59682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996211108,
+    "from": 11.59682583808899,
+    "to": 12.09682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996212091,
+    "from": 12.09682583808899,
+    "to": 12.59682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996213103,
+    "from": 12.59682583808899,
+    "to": 13.09682583808899,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996213221,
+    "from": 13.09682583808899,
+    "to": 9.822619378566742,
+    "reason": "HTTP 429 (provider accepted 14 in the last second)"
+   },
+   {
+    "timestampMs": 1796996215127,
+    "from": 9.822619378566742,
+    "to": 10.322619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996216037,
+    "from": 10.322619378566742,
+    "to": 10.822619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996217063,
+    "from": 10.822619378566742,
+    "to": 11.322619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996218012,
+    "from": 11.322619378566742,
+    "to": 11.822619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996218871,
+    "from": 11.822619378566742,
+    "to": 12.322619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996219671,
+    "from": 12.322619378566742,
+    "to": 12.822619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996220452,
+    "from": 12.822619378566742,
+    "to": 13.322619378566742,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996220524,
+    "from": 13.322619378566742,
+    "to": 9.991964533925056,
+    "reason": "HTTP 429 (provider accepted 14 in the last second)"
+   },
+   {
+    "timestampMs": 1796996222496,
+    "from": 9.991964533925056,
+    "to": 10.491964533925056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996223437,
+    "from": 10.491964533925056,
+    "to": 10.991964533925056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996224512,
+    "from": 10.991964533925056,
+    "to": 11.491964533925056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996225439,
+    "from": 11.491964533925056,
+    "to": 11.991964533925056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996226298,
+    "from": 11.991964533925056,
+    "to": 12.491964533925056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996227188,
+    "from": 12.491964533925056,
+    "to": 12.991964533925056,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996227624,
+    "from": 12.991964533925056,
+    "to": 9.743973400443792,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   },
+   {
+    "timestampMs": 1796996229727,
+    "from": 9.743973400443792,
+    "to": 10.243973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996230649,
+    "from": 10.243973400443792,
+    "to": 10.743973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996231605,
+    "from": 10.743973400443792,
+    "to": 11.243973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996232492,
+    "from": 11.243973400443792,
+    "to": 11.743973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996233501,
+    "from": 11.743973400443792,
+    "to": 12.243973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996234389,
+    "from": 12.243973400443792,
+    "to": 12.743973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996235249,
+    "from": 12.743973400443792,
+    "to": 13.243973400443792,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996235325,
+    "from": 13.243973400443792,
+    "to": 9.932980050332844,
+    "reason": "HTTP 429 (provider accepted 15 in the last second)"
+   },
+   {
+    "timestampMs": 1796996237324,
+    "from": 9.932980050332844,
+    "to": 10.432980050332844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996238333,
+    "from": 10.432980050332844,
+    "to": 10.932980050332844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996239357,
+    "from": 10.932980050332844,
+    "to": 11.432980050332844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996240171,
+    "from": 11.432980050332844,
+    "to": 11.932980050332844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996241068,
+    "from": 11.932980050332844,
+    "to": 12.432980050332844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996241854,
+    "from": 12.432980050332844,
+    "to": 12.932980050332844,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996242520,
+    "from": 12.932980050332844,
+    "to": 9.699735037749633,
+    "reason": "HTTP 429 (provider accepted 13 in the last second)"
+   }
+  ]
+ },
+ {
+  "scenario": "step_rate_pause",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796996244449,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796996244449,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796996244449,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796996244457,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796996246733,
+    "from": 5.0,
+    "to": 10.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996247791,
+    "from": 10.0,
+    "to": 20.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996248406,
+    "from": 20.0,
+    "to": 40.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996248778,
+    "from": 40.0,
+    "to": 80.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996248983,
+    "from": 80.0,
+    "to": 160.0,
+    "reason": "slow start"
+   },
+   {
+    "timestampMs": 1796996248986,
+    "from": 160.0,
+    "to": 28.5,
+    "reason": "HTTP 429 (provider accepted 30 in the last second)"
+   },
+   {
+    "timestampMs": 1796996249166,
+    "from": 28.5,
+    "to": 29.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996250296,
+    "from": 29.0,
+    "to": 29.5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996250664,
+    "from": 29.5,
+    "to": 30.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996250964,
+    "from": 30.0,
+    "to": 30.5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996251396,
+    "from": 30.5,
+    "to": 31.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996251440,
+    "from": 31.0,
+    "to": 23.25,
+    "reason": "HTTP 429 (provider accepted 31 in the last second)"
+   },
+   {
+    "timestampMs": 1796996252720,
+    "from": 23.25,
+    "to": 23.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996253089,
+    "from": 23.75,
+    "to": 24.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996253487,
+    "from": 24.25,
+    "to": 24.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996253900,
+    "from": 24.75,
+    "to": 25.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996254334,
+    "from": 25.25,
+    "to": 25.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996254736,
+    "from": 25.75,
+    "to": 26.25,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996255155,
+    "from": 26.25,
+    "to": 26.75,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996255493,
+    "from": 26.75,
+    "to": 20.0625,
+    "reason": "HTTP 429 (provider accepted 25 in the last second)"
+   },
+   {
+    "timestampMs": 1796996256932,
+    "from": 20.0625,
+    "to": 20.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996257334,
+    "from": 20.5625,
+    "to": 21.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996257785,
+    "from": 21.0625,
+    "to": 21.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996258287,
+    "from": 21.5625,
+    "to": 22.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996258814,
+    "from": 22.0625,
+    "to": 22.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996259254,
+    "from": 22.5625,
+    "to": 23.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996259690,
+    "from": 23.0625,
+    "to": 23.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996260117,
+    "from": 23.5625,
+    "to": 24.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996260551,
+    "from": 24.0625,
+    "to": 24.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996261032,
+    "from": 24.5625,
+    "to": 25.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996261421,
+    "from": 25.0625,
+    "to": 25.5625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996261959,
+    "from": 25.5625,
+    "to": 26.0625,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996262086,
+    "from": 26.0625,
+    "to": 19.546875,
+    "reason": "HTTP 429 (provider accepted 25 in the last second)"
+   },
+   {
+    "timestampMs": 1796996263540,
+    "from": 19.546875,
+    "to": 20.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996264023,
+    "from": 20.046875,
+    "to": 20.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996264524,
+    "from": 20.546875,
+    "to": 21.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996264980,
+    "from": 21.046875,
+    "to": 21.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996265551,
+    "from": 21.546875,
+    "to": 22.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996265957,
+    "from": 22.046875,
+    "to": 22.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996266391,
+    "from": 22.546875,
+    "to": 23.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996266852,
+    "from": 23.046875,
+    "to": 23.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996267408,
+    "from": 23.546875,
+    "to": 24.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996267886,
+    "from": 24.046875,
+    "to": 24.546875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996268313,
+    "from": 24.546875,
+    "to": 25.046875,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996268434,
+    "from": 25.046875,
+    "to": 18.78515625,
+    "reason": "HTTP 429 (provider accepted 25 in the last second)"
+   },
+   {
+    "timestampMs": 1796996269563,
+    "from": 18.78515625,
+    "to": 0.95,
+    "reason": "HTTP 429 (provider accepted 1 in the last second)"
+   },
+   {
+    "timestampMs": 1796996274974,
+    "from": 0.95,
+    "to": 1.45,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996282061,
+    "from": 1.45,
+    "to": 1.95,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996287736,
+    "from": 1.95,
+    "to": 2.45,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996292180,
+    "from": 2.45,
+    "to": 2.95,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996296376,
+    "from": 2.95,
+    "to": 3.45,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996299337,
+    "from": 3.45,
+    "to": 3.95,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996302229,
+    "from": 3.95,
+    "to": 4.45,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996304672,
+    "from": 4.45,
+    "to": 4.95,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996307006,
+    "from": 4.95,
+    "to": 5.45,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996308736,
+    "from": 5.45,
+    "to": 5.95,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996310573,
+    "from": 5.95,
+    "to": 6.45,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996311698,
+    "from": 6.45,
+    "to": 4.8375,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796996315009,
+    "from": 4.8375,
+    "to": 5.3375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996317289,
+    "from": 5.3375,
+    "to": 5.8375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996319175,
+    "from": 5.8375,
+    "to": 6.3375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996320568,
+    "from": 6.3375,
+    "to": 4.753125000000001,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996323723,
+    "from": 4.753125000000001,
+    "to": 5.253125000000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996326037,
+    "from": 5.253125000000001,
+    "to": 5.753125000000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996327883,
+    "from": 5.753125000000001,
+    "to": 6.253125000000001,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996329653,
+    "from": 6.253125000000001,
+    "to": 4.6898437500000005,
+    "reason": "HTTP 429 (provider accepted 5 in the last second)"
+   },
+   {
+    "timestampMs": 1796996332702,
+    "from": 4.6898437500000005,
+    "to": 5.1898437500000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996335165,
+    "from": 5.1898437500000005,
+    "to": 5.6898437500000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996337067,
+    "from": 5.6898437500000005,
+    "to": 6.1898437500000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996338785,
+    "from": 6.1898437500000005,
+    "to": 6.6898437500000005,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996338973,
+    "from": 6.6898437500000005,
+    "to": 5.0173828125,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996341773,
+    "from": 5.0173828125,
+    "to": 5.5173828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996343890,
+    "from": 5.5173828125,
+    "to": 6.0173828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996345696,
+    "from": 6.0173828125,
+    "to": 6.5173828125,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996346536,
+    "from": 6.5173828125,
+    "to": 4.888037109375,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996349701,
+    "from": 4.888037109375,
+    "to": 5.388037109375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996351872,
+    "from": 5.388037109375,
+    "to": 5.888037109375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996354001,
+    "from": 5.888037109375,
+    "to": 6.388037109375,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996354986,
+    "from": 6.388037109375,
+    "to": 4.791027832031251,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796996358075,
+    "from": 4.791027832031251,
+    "to": 5.291027832031251,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996359921,
+    "from": 5.291027832031251,
+    "to": 5.791027832031251,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996361763,
+    "from": 5.791027832031251,
+    "to": 6.291027832031251,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996363425,
+    "from": 6.291027832031251,
+    "to": 6.791027832031251,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996363459,
+    "from": 6.791027832031251,
+    "to": 5.093270874023438,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996366425,
+    "from": 5.093270874023438,
+    "to": 5.593270874023438,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996368303,
+    "from": 5.593270874023438,
+    "to": 6.093270874023438,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996369958,
+    "from": 6.093270874023438,
+    "to": 6.593270874023438,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996370634,
+    "from": 6.593270874023438,
+    "to": 4.944953155517578,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996374084,
+    "from": 4.944953155517578,
+    "to": 5.444953155517578,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996375984,
+    "from": 5.444953155517578,
+    "to": 5.944953155517578,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996377841,
+    "from": 5.944953155517578,
+    "to": 6.444953155517578,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996378886,
+    "from": 6.444953155517578,
+    "to": 4.833714866638184,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996382004,
+    "from": 4.833714866638184,
+    "to": 5.333714866638184,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996383979,
+    "from": 5.333714866638184,
+    "to": 5.833714866638184,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996386080,
+    "from": 5.833714866638184,
+    "to": 6.333714866638184,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996387350,
+    "from": 6.333714866638184,
+    "to": 4.750286149978638,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996390279,
+    "from": 4.750286149978638,
+    "to": 5.250286149978638,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996392122,
+    "from": 5.250286149978638,
+    "to": 5.750286149978638,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996394108,
+    "from": 5.750286149978638,
+    "to": 6.250286149978638,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996395828,
+    "from": 6.250286149978638,
+    "to": 6.750286149978638,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996395837,
+    "from": 6.750286149978638,
+    "to": 5.062714612483979,
+    "reason": "HTTP 429 (provider accepted 7 in the last second)"
+   },
+   {
+    "timestampMs": 1796996398983,
+    "from": 5.062714612483979,
+    "to": 5.562714612483979,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996400811,
+    "from": 5.562714612483979,
+    "to": 6.062714612483979,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996402595,
+    "from": 6.062714612483979,
+    "to": 6.562714612483979,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996403240,
+    "from": 6.562714612483979,
+    "to": 4.922035959362984,
+    "reason": "HTTP 429 (provider accepted 6 in the last second)"
+   },
+   {
+    "timestampMs": 1796996406365,
+    "from": 4.922035959362984,
+    "to": 5.422035959362984,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996408242,
+    "from": 5.422035959362984,
+    "to": 5.922035959362984,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996409821,
+    "from": 5.922035959362984,
+    "to": 6.422035959362984,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796996411099,
+    "from": 6.422035959362984,
+    "to": 4.816526969522238,
+    "reason": "HTTP 429 (provider accepted 8 in the last second)"
+   },
+   {
+    "timestampMs": 1796996414198,
+    "from": 4.816526969522238,
+    "to": 5.316526969522238,
+    "reason": "success window"
+   }
+  ]
+ }
+]

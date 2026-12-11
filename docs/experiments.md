@@ -263,15 +263,25 @@ one session (the v2 pause scenarios were re-run alongside as reference). Spend w
    pause before asking again, so at most the bucket (0.2 s of the rate) goes out when it lifts. Regression test
    `WorkerPoolGateTest.threadsDoNotHoardRateTokensDuringAPause` measures that burst: 25–26 requests before the
    fix, 10 after (limit 14). With the fix, the model puts rate + pause at 110.7 s steady and 158.1 s step.
-   _To confirm by measurement:_
-   `caffeinate -i python3 benchmarks/run_benchmark.py --only rate_adaptive_pause,step_rate_pause --repeat 3`.
+5. **Re-measured after the fix** (run `benchmarks/results/20261211-185634`, 1,000 tasks × 3, only the two
+   affected scenarios):
+
+   | AIMD rate + pause | Before fix | After fix | Model, after fix | AIMD rate, no pause |
+   |---|---:|---:|---:|---:|
+   | Steady 10 req/s | 192.7 ± 0.2 s, 13 × 429 | **110.2 ± 0.3 s**, 16 × 429 | 110.7 s | 108.4 s, 21 × 429 |
+   | Limit drops 20 → 5 req/s | 154.6 ± 1.1 s, 32 × 429 | 163.4 ± 7.8 s, 19 × 429 | 158.1 s | 151.1 s, 47 × 429 |
+
+   The steady-state slowdown is gone: 192.7 → 110.2 s, within 0.5% of the model. In the step test the fix
+   did not help: the runs were 160.8, 157.3 and 172.2 s, so the spread is wide and the mean is above the
+   pre-fix run. Its cause is not yet diagnosed (the timeline chart of that run is the place to start). With
+   or without the fix, the pause made rate mode slower in both scenarios.
 
 ### Decision
 
 - `ADAPTIVE_RATE` stays the default mode, now with measurements behind it.
 - `pause-on-retry-after` is now **off by default**. AIMD on the rate already slows itself to what the provider
-  accepts; adding the pause made it slower in both scenarios even before the defect showed (the model predicts
-  1–3% even after the fix), for 21 → 13 and 47 → 32 rejected requests per 1,000 tasks. The pause stays the
+  accepts; adding the pause made it slower in both scenarios, also after the fix (+1.7% steady, +8% in the step
+  test), for 21 → 16 and 47 → 19 rejected requests per 1,000 tasks. The pause stays the
   recommendation for `FIXED` and `ADAPTIVE` mode, which have no rate to lower (v2: 39–261× fewer 429s).
 
 ## Multi-instance chaos test
