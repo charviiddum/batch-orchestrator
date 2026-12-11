@@ -107,11 +107,12 @@ public class ConcurrencyGate {
         }
     }
 
-    /** Lifts any pause immediately (used when the configuration is reset). */
+    /** Lifts any pause immediately and zeroes the pause counter (used when the configuration is reset). */
     public void clearPause() {
         lock.lock();
         try {
             pausedUntilNanos = nanoClock.getAsLong();
+            pauseCount = 0;
             changed.signalAll();
         } finally {
             lock.unlock();

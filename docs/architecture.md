@@ -110,7 +110,7 @@ The cooldown matters: when the limit is halved, requests already in flight still
 of them would collapse the limit to the minimum. Any decrease also discards the partial success window.
 `FIXED` mode ignores all signals; switch at runtime with `PUT /api/v1/admin/concurrency`.
 
-With `pause-on-retry-after: true`, a 429 carrying Retry-After pauses the whole gate (no new dispatch, in either
+With `pause-on-retry-after: true` (the default since benchmark v2), a 429 carrying Retry-After pauses the whole gate (no new dispatch, in either
 mode) until it expires; the pause can be extended but never shortened. Without it, Retry-After delays only the
 rejected task and the freed slot immediately sends another request (benchmark v1 measured 45,780 rejections per
 1,000 tasks at fixed concurrency 16 for that reason).

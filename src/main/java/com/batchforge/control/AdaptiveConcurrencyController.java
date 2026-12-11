@@ -172,7 +172,7 @@ public class AdaptiveConcurrencyController {
         }
         if (newPauseOnRetryAfter != null) {
             pauseOnRetryAfter = newPauseOnRetryAfter;
-            if (!pauseOnRetryAfter) {
+            if (!pauseOnRetryAfter && gate.pausedRemainingMs() > 0) {
                 gate.clearPause();
             }
         }

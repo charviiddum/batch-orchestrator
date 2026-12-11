@@ -139,19 +139,23 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r benchmarks/
 python3 benchmarks/run_benchmark.py --tasks 300
 ```
 
-Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider limited to 10 req/s):
+Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider limited to 10 req/s). Same session for all rows:
 
 | Strategy | Completion | 429s per 1,000 tasks |
 |---|---:|---:|
-| Fixed 16, immediate retry | 106.8 s | 74,574 |
-| Fixed 16, backoff + Retry-After | 109.0 s | 45,780 |
-| Fixed 2 (rate × latency) | 126.0 s | 0 |
-| **AIMD adaptive (ceil rounding)** | **108.8 s** | **1,539** |
+| Fixed 16, backoff, Retry-After per task | 108.0 s | 44,786 |
+| Fixed 16, backoff, Retry-After pauses all dispatch | 110.8 s | 617 |
+| AIMD adaptive | 109.8 s | 986 |
+| **AIMD adaptive + Retry-After pauses all dispatch** (default) | **115.1 s** | **25** |
 
-The adaptive controller ran within ~2% of the provider's throughput ceiling with 48× fewer 429s than naive
-retries, and finished 13.7% faster than the limit computed from the published rate. When the provider's
-limit dropped mid-run it sent 16× fewer rejected requests but finished 5.9% later than a fixed limit; the
-cause and the v2 follow-up are in [docs/experiments.md](docs/experiments.md).
+- The adaptive controller matched fixed concurrency 16's speed (within 2%) with 45× fewer 429s, and in v1
+  finished 13.7% faster than the limit calculated from the provider's published rate.
+- Honouring Retry-After for the whole client instead of only the rejected request cut 429s 39–261× for 3–9%
+  more completion time. With both, rejections fell from 44,786 to 25 per 1,000 tasks.
+- When the provider's limit dropped mid-run, a fixed limit finished ~6% faster than adaptive (the needed ~1.2
+  slots cannot be expressed as an integer limit).
+
+Full methodology, both benchmark runs, charts and caveats: [docs/experiments.md](docs/experiments.md).
 
 ## Design
 

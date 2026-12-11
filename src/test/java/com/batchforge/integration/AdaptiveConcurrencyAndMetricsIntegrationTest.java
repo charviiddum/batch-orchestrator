@@ -154,6 +154,6 @@ class AdaptiveConcurrencyAndMetricsIntegrationTest extends AbstractIntegrationTe
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.concurrency.mode").value("ADAPTIVE"))
                 .andExpect(jsonPath("$.retry.honorRetryAfter").value(true))
-                .andExpect(jsonPath("$.concurrency.pauseOnRetryAfter").value(false));
+                .andExpect(jsonPath("$.concurrency.pauseOnRetryAfter").value(true));   // application.yml default
     }
 }

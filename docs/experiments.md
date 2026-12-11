@@ -122,8 +122,58 @@ rejections, and much of AIMD's count at a limit of 1–2. v2 adds a provider-wid
 
 ## Results: v2 (provider-wide pause)
 
-_Pending: `caffeinate -i python3 benchmarks/run_benchmark.py --only v2 --repeat 3`. Compares each v1 strategy
-with and without the provider-wide pause, in one run on the same machine._
+Run `benchmarks/results/20261211-154002`: 1,000 tasks × 3 repeats, under `caffeinate -i` (no clock warnings).
+All eight scenarios ran in the same session, so the with/without-pause pairs are directly comparable. The
+Pauses column of that run's `summary.md` is wrong (cumulative counter); see its `NOTE.md`.
+
+### Steady provider limit: 10 req/s
+
+| Scenario | Completion (s) | Tasks/s | 429s per 1,000 tasks |
+|---|---:|---:|---:|
+| Fixed 16, backoff + per-task Retry-After | 108.0 ± 0.7 | 9.26 | 44,786 ± 1,444 |
+| Fixed 16, backoff + **provider pause** | 110.8 ± 0.6 | 9.03 | 617 ± 1 |
+| AIMD, ceil | 109.8 ± 1.0 | 9.11 | 986 ± 80 |
+| AIMD, ceil + **provider pause** | 115.1 ± 1.6 | 8.69 | 25 ± 1 |
+
+### Provider limit drops from 20 to 5 req/s after 40% of the job
+
+| Scenario | Completion (s) | Tasks/s | 429s per 1,000 tasks |
+|---|---:|---:|---:|
+| Fixed 4 | 153.2 ± 0.9 | 6.53 | 33,386 ± 310 |
+| Fixed 4 + **provider pause** | 166.6 ± 0.4 | 6.00 | 128 ± 3 |
+| AIMD, ceil | 162.0 ± 2.1 | 6.17 | 2,589 ± 219 |
+| AIMD, ceil + **provider pause** | 175.0 ± 0.6 | 5.71 | 31 ± 1 |
+
+Charts: `steady_comparison.png`, `steady_concurrency.png`, `step_change.png` in the run folder.
+
+### What v2 shows
+
+1. **The hypothesis holds.** Honouring Retry-After for the whole client removes the "slot hops to the next task
+   and is rejected again" loop: 429s fall **73×** at fixed concurrency 16 (44,786 → 617), **39×** with AIMD
+   (986 → 25) and **261×** for fixed 4 in the step test (33,386 → 128).
+2. **It is not free.** Completion time rises 2.6% (fixed 16), 4.8% (AIMD) and 8.7% (fixed 4, step). Each 429
+   stops all dispatch for the full 1 s Retry-After, while the mock's token bucket starts refilling after 100 ms.
+   Against a real provider whose Retry-After reflects its actual recovery time, the cost should be smaller; that
+   is an assumption, not something measured here.
+3. **AIMD + pause is over-damped.** On a 429 it both halves the limit *and* pauses, so it reacts twice to the same
+   signal. It has the fewest rejections of any strategy (25 per 1,000 tasks, against 44,786 for fixed 16 with
+   per-task backoff: **1,791× fewer** for 6.6% more time) but is the slowest.
+4. **The v1 conclusions reproduce.** Without the pause, AIMD again matched fixed 16 within 2% (109.8 vs 108.0 s)
+   with 45× fewer 429s, and again lost the step test to fixed 4 by ~6% (162.0 vs 153.2 s).
+
+### Decision
+
+`pause-on-retry-after` is now **on by default**. Repeated 429s are what a provider escalates (longer back-offs,
+temporary blocks), and Retry-After is the provider's explicit instruction; a 3–9% slower batch is a reasonable
+price for sending 39–261× fewer requests it has already said it will reject. It stays switchable for providers
+known to send very conservative Retry-After values.
+
+### Ideas not yet tested
+
+- **Gentler decrease while pausing.** Since the pause already absorbs the burst, AIMD could cut by 0.75 instead
+  of 0.5 when it pauses, removing the double reaction in point 3.
+- **Rate-based control.** The step test needs ~1.2 requests in flight, which an integer concurrency limit cannot
+  express. A client-side token bucket whose *rate* is AIMD-controlled would remove that quantisation.
 
 ## Threats to validity
 

@@ -64,7 +64,9 @@ batchforge:
     success-window: 20
     decrease-cooldown-ms: 2000
     decrease-rounding: CEIL        # CEIL: 3 -> 2 on a 429. FLOOR (v1 behaviour): 3 -> 1
-    pause-on-retry-after: false    # true: a 429 with Retry-After pauses ALL dispatch until it expires (benchmark v2)
+    # A 429 with Retry-After pauses ALL dispatch until it expires. Benchmark v2: 39-261x fewer 429s for 3-9% longer
+    # completion against the mock. Set false only for providers whose Retry-After is known to be very conservative.
+    pause-on-retry-after: true
 
   retry:
     base-delay-ms: 1000

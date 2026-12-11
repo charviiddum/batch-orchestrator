@@ -180,6 +180,7 @@ class AdaptiveConcurrencyControllerTest {
 
         c.reset();
         assertThat(g.pausedRemainingMs()).isZero();
+        assertThat(c.snapshot().pauses()).isZero();               // per-run statistic, not cumulative
         assertThat(c.snapshot().pauseOnRetryAfter()).isFalse();
     }
 
