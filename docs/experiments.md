@@ -317,12 +317,51 @@ caffeinate -i python3 benchmarks/run_benchmark.py --real-model llama3.2:1b --rep
 
 Scenarios: fixed 1, 4 and 16 in flight, AIMD on concurrency (from 2) and AIMD on rate (from 1 req/s), with a
 2 s mean-latency target (`--latency-threshold-ms`). 100 tasks, at most 64 output tokens each, after a warm-up
-job so model loading does not count. Expected shape: fixed 1 is slow, fixed 16 is fast but with very high
-latency per request (requests wait in Ollama's queue), and the adaptive modes should settle near the knee where
-throughput stops improving.
+job so model loading does not count. Expected shape (written before the run): fixed 1 is slow, fixed 16 is
+fast but with very high latency per request (requests wait in Ollama's queue), and the adaptive modes should
+settle near the knee where throughput stops improving.
 
 ### Results
-_Pending._
+
+Run `benchmarks/results/20261211-195723`: `llama3.2:1b` on a MacBook Air (Apple M5) through Ollama 0.40, 100
+tasks × 2 repeats, at most 64 output tokens. No 429s, retries or errors in any run. Spend is notional (the
+default price applied to a free local model).
+
+| Scenario | Completion (s) | Tasks/s | p95 latency (ms) |
+|---|---:|---:|---:|
+| Fixed 1 | 138.7 ± 0.3 | 0.72 | 1,547 ± 50 |
+| Fixed 4 | 135.0 ± 1.8 | 0.74 | 5,674 ± 169 |
+| Fixed 16 | 134.6 ± 1.0 | 0.74 | 22,199 ± 774 |
+| **AIMD concurrency** (2 s latency target) | **136.1 ± 1.9** | **0.73** | **2,851 ± 70** |
+| AIMD rate (2 s latency target) | 146.1 ± 4.6 | 0.68 | 5,665 ± 286 |
+
+### What the real model shows
+
+1. **This server handles one request at a time.** Throughput is flat at 0.72–0.74 tasks/s from 1 to 16 in
+   flight, and p95 latency grows in proportion (1.5 → 5.7 → 22.2 s): extra requests only wait in Ollama's
+   queue. Fixed 16 gained 3% over fixed 1 (overlapping the app's own overhead with generation) for 14× the
+   latency. The prediction that fixed 1 would be slow was wrong; the knee is at 1–2 in flight.
+2. **AIMD on concurrency found the knee.** It finished within 1.1% of the fastest run (fixed 16) with
+   **7.8× lower p95 latency** (2.9 s against 22.2 s), from its latency signal alone, with no knowledge of the
+   server.
+3. **AIMD on the rate did worst** (8.5% slower than fixed 16, p95 5.7 s). A cap on requests in flight bounds a
+   server's queue directly: with ~1.4 s per request, a 2 s target means about two in flight, whatever happens.
+   A rate only bounds the queue while it is below the server's capacity (~0.72 req/s here): above it the queue
+   grows, below it the server idles, and the controller has to find that exact value through a latency signal
+   that lags by a whole window of requests. The timeline chart of the run (`real_timeline.png`) is the place to
+   confirm this.
+
+### Decision
+
+No single controller wins both kinds of provider, and the benchmarks say which to use where:
+
+- **Hosted APIs that limit requests per second** (429 + Retry-After): `ADAPTIVE_RATE`, the default (mock
+  benchmarks v3: fastest strategy, 690× fewer 429s than a hand-tuned limit).
+- **Self-hosted model servers** (Ollama, vLLM, TGI) whose limit is capacity, not a quota: `ADAPTIVE` with a
+  latency target (`PUT /api/v1/admin/concurrency {"mode":"ADAPTIVE","latencyThresholdMs":2000}`).
+
+Not tested: a server running several requests in parallel (`OLLAMA_NUM_PARALLEL` > 1), where the knee would
+sit higher; larger models; longer outputs.
 
 ## Threats to validity
 

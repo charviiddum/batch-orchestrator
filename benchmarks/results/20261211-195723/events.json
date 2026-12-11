@@ -1,0 +1,476 @@
+[
+ {
+  "scenario": "real_fixed1",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796999248767,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796999248767,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796999248767,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999248790,
+    "from": 20.0,
+    "to": 1.0,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "real_fixed4",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796999387806,
+    "from": 1.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796999387806,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796999387806,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999387813,
+    "from": 20.0,
+    "to": 4.0,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "real_fixed16",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796999524671,
+    "from": 4.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796999524671,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796999524671,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999524681,
+    "from": 20.0,
+    "to": 16.0,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "real_adaptive",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796999659153,
+    "from": 16.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796999659153,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796999659153,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999659164,
+    "from": 20.0,
+    "to": 2.0,
+    "reason": "manual ADAPTIVE"
+   },
+   {
+    "timestampMs": 1796999685476,
+    "from": 2.0,
+    "to": 1.0,
+    "reason": "latency 2545ms"
+   },
+   {
+    "timestampMs": 1796999713189,
+    "from": 1.0,
+    "to": 2.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796999740583,
+    "from": 2.0,
+    "to": 1.0,
+    "reason": "latency 2662ms"
+   },
+   {
+    "timestampMs": 1796999768082,
+    "from": 1.0,
+    "to": 2.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796999796525,
+    "from": 2.0,
+    "to": 1.0,
+    "reason": "latency 2767ms"
+   }
+  ]
+ },
+ {
+  "scenario": "real_rate",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796999796680,
+    "from": 1.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796999796680,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796999796680,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999796687,
+    "from": 1.0,
+    "to": 1.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999810528,
+    "from": 1.0,
+    "to": 0.75,
+    "reason": "latency 3113ms"
+   },
+   {
+    "timestampMs": 1796999822993,
+    "from": 0.75,
+    "to": 0.5625,
+    "reason": "latency 5005ms"
+   },
+   {
+    "timestampMs": 1796999838266,
+    "from": 0.5625,
+    "to": 0.5,
+    "reason": "latency 5395ms"
+   },
+   {
+    "timestampMs": 1796999874167,
+    "from": 0.5,
+    "to": 1.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796999887761,
+    "from": 1.0,
+    "to": 0.75,
+    "reason": "latency 2679ms"
+   },
+   {
+    "timestampMs": 1796999901332,
+    "from": 0.75,
+    "to": 0.5625,
+    "reason": "latency 5581ms"
+   },
+   {
+    "timestampMs": 1796999914994,
+    "from": 0.5625,
+    "to": 0.5,
+    "reason": "latency 5153ms"
+   },
+   {
+    "timestampMs": 1796999932134,
+    "from": 0.5,
+    "to": 1.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796999945919,
+    "from": 1.0,
+    "to": 0.75,
+    "reason": "latency 2800ms"
+   }
+  ]
+ },
+ {
+  "scenario": "real_fixed1",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796999946162,
+    "from": 20.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796999946162,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1796999946162,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1796999946169,
+    "from": 20.0,
+    "to": 1.0,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "real_fixed4",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1797000084704,
+    "from": 1.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1797000084704,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1797000084704,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1797000084717,
+    "from": 20.0,
+    "to": 4.0,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "real_fixed16",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1797000218478,
+    "from": 4.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1797000218478,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1797000218478,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1797000218483,
+    "from": 20.0,
+    "to": 16.0,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "real_adaptive",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1797000353823,
+    "from": 16.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1797000353823,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1797000353823,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1797000353832,
+    "from": 20.0,
+    "to": 2.0,
+    "reason": "manual ADAPTIVE"
+   },
+   {
+    "timestampMs": 1797000380354,
+    "from": 2.0,
+    "to": 1.0,
+    "reason": "latency 2567ms"
+   },
+   {
+    "timestampMs": 1797000408014,
+    "from": 1.0,
+    "to": 2.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1797000434798,
+    "from": 2.0,
+    "to": 1.0,
+    "reason": "latency 2603ms"
+   },
+   {
+    "timestampMs": 1797000461541,
+    "from": 1.0,
+    "to": 2.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1797000488486,
+    "from": 2.0,
+    "to": 1.0,
+    "reason": "latency 2616ms"
+   }
+  ]
+ },
+ {
+  "scenario": "real_rate",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1797000488654,
+    "from": 1.0,
+    "to": 5.0,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1797000488654,
+    "from": 5.0,
+    "to": 20.0,
+    "reason": "rate mode: in-flight cap"
+   },
+   {
+    "timestampMs": 1797000488654,
+    "from": 5.0,
+    "to": 5.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1797000488660,
+    "from": 1.0,
+    "to": 1.0,
+    "reason": "rate mode: start"
+   },
+   {
+    "timestampMs": 1797000502507,
+    "from": 1.0,
+    "to": 0.75,
+    "reason": "latency 3104ms"
+   },
+   {
+    "timestampMs": 1797000514926,
+    "from": 0.75,
+    "to": 0.5625,
+    "reason": "latency 5056ms"
+   },
+   {
+    "timestampMs": 1797000528541,
+    "from": 0.5625,
+    "to": 0.5,
+    "reason": "latency 4708ms"
+   },
+   {
+    "timestampMs": 1797000546311,
+    "from": 0.5,
+    "to": 1.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1797000559794,
+    "from": 1.0,
+    "to": 0.75,
+    "reason": "latency 2600ms"
+   },
+   {
+    "timestampMs": 1797000573092,
+    "from": 0.75,
+    "to": 0.5625,
+    "reason": "latency 5231ms"
+   },
+   {
+    "timestampMs": 1797000586434,
+    "from": 0.5625,
+    "to": 0.5,
+    "reason": "latency 4515ms"
+   },
+   {
+    "timestampMs": 1797000604335,
+    "from": 0.5,
+    "to": 1.0,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1797000617866,
+    "from": 1.0,
+    "to": 0.75,
+    "reason": "latency 2581ms"
+   },
+   {
+    "timestampMs": 1797000631110,
+    "from": 0.75,
+    "to": 0.5625,
+    "reason": "latency 5106ms"
+   }
+  ]
+ }
+]

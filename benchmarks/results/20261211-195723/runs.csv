@@ -1,0 +1,11 @@
+scenario,label,group,repeat,jobId,tasks,succeeded,deadLetter,completionSeconds,throughputTasksPerSec,serverCompletionSeconds,clockWarning,providerPauses,attempts,rateLimited429,retries,wastedAttempts,latencyAvgMs,latencyP50Ms,latencyP95Ms,spendUsd,limitChanges,stepAtSeconds
+real_fixed1,Fixed 1,real,0,62130a42-70bf-48c2-ad79-213947bfc115,100,100,0,138.91,0.72,138.74,False,0,100,0,0,0,1378.7,1378.0,1511.55,0.011503,3,
+real_fixed4,Fixed 4,real,0,0f54ad44-4e36-45d4-a8c8-843cd596569d,100,100,0,136.24,0.734,136.257,False,0,100,0,0,0,5355.27,5412.5,5793.8,0.011503,3,
+real_fixed16,Fixed 16,real,0,4ca20eb4-6b05-413b-9513-c0d76b3cbf34,100,100,0,133.88,0.747,133.586,False,0,100,0,0,0,19720.47,21438.0,21651.75,0.011503,3,
+real_adaptive,AIMD concurrency,real,0,e881b471-94a4-4860-8d45-d02affa433ca,100,100,0,137.43,0.728,137.35,False,0,100,0,0,0,2171.97,2691.5,2900.75,0.011503,8,
+real_rate,AIMD rate,real,0,271199d3-6a25-4505-91cf-c01bc30c26bd,100,100,0,149.39,0.669,149.224,False,0,100,0,0,0,3546.7,3733.5,5867.15,0.011503,12,
+real_fixed1,Fixed 1,real,1,e8fee486-1027-4266-9d68-b6dd2b2e42b1,100,100,0,138.47,0.722,138.413,False,0,100,0,0,0,1375.61,1356.5,1582.7,0.011503,3,
+real_fixed4,Fixed 4,real,1,63e5202a-f627-46c5-a2d9-e4210e28f04b,100,100,0,133.68,0.748,133.438,False,0,100,0,0,0,5246.2,5346.5,5554.9,0.011503,3,
+real_fixed16,Fixed 16,real,1,43bdb531-7a51-4fdf-89a3-2c0458f7d16c,100,100,0,135.28,0.739,134.853,False,0,100,0,0,0,19896.23,21399.5,22745.6,0.011503,3,
+real_adaptive,AIMD concurrency,real,1,6b7741d4-f0f6-4808-a862-b4800a9e4ad7,100,100,0,134.73,0.742,134.649,False,0,100,0,0,0,2125.61,2641.0,2801.15,0.011503,8,
+real_rate,AIMD rate,real,1,4b6860e3-2610-41c9-aec3-2287e002e0d2,100,100,0,142.89,0.7,142.444,False,0,100,0,0,0,3578.29,3854.0,5462.5,0.011503,13,

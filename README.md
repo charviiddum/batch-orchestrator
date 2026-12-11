@@ -59,7 +59,18 @@ JOB=$(curl -s -X POST localhost:8080/api/v1/jobs -F "file=@samples/prompts.jsonl
 Any model name that does not start with `mock` goes to the OpenAI-compatible provider
 (`OPENAI_BASE_URL`, default `http://host.docker.internal:11434/v1`; set `OPENAI_API_KEY` for hosted APIs).
 Costs use `batchforge.pricing` (per model, USD per 1M tokens); local models get the default price, which makes
-the budget a notional cap. Benchmarking a real model: [docs/experiments.md](docs/experiments.md#real-model).
+the budget a notional cap.
+
+For a self-hosted model server, switch to AIMD on concurrency with a latency target:
+
+```bash
+curl -s -X PUT localhost:8080/api/v1/admin/concurrency -H "Content-Type: application/json" \
+     -d '{"mode":"ADAPTIVE","latencyThresholdMs":2000}'
+```
+
+On Llama 3.2 1B (Ollama, MacBook Air M5) it finished within 1.1% of the fastest fixed setting with 7.8× lower
+p95 latency (2.9 s vs 22.2 s), while AIMD on the rate, the default for rate-limited APIs, was 8.5% slower:
+[docs/experiments.md](docs/experiments.md#real-model).
 
 ## API
 
