@@ -97,14 +97,23 @@ Threads pass the gate *before* claiming, so a claimed task never waits for a per
 
 | Signal | Action |
 |---|---|
-| HTTP 429 | `limit = max(min, floor(limit × 0.5))`, then a 2 s cooldown during which further 429s are ignored |
-| window of 20 successes, mean latency > 2000 ms | `limit = max(min, floor(limit × 0.75))` (respects the cooldown) |
+| HTTP 429 | `limit × 0.5`, rounded, then a 2 s cooldown during which further 429s are ignored |
+| window of 20 successes, mean latency > 2000 ms | `limit × 0.75`, rounded (respects the cooldown) |
 | window of 20 successes, mean latency OK | `limit = min(max, limit + 1)` |
 | 5xx / timeout / 400 | neutral |
+
+Rounding is configurable (`decrease-rounding`): `CEIL` (default) is `min(limit − 1, ceil(limit × factor))`,
+so 3 → 2 on a 429; `FLOOR` (the first version) gives 3 → 1, which over-reacts at small limits. Results never
+go below `min`.
 
 The cooldown matters: when the limit is halved, requests already in flight still return 429s. Reacting to each
 of them would collapse the limit to the minimum. Any decrease also discards the partial success window.
 `FIXED` mode ignores all signals; switch at runtime with `PUT /api/v1/admin/concurrency`.
+
+With `pause-on-retry-after: true`, a 429 carrying Retry-After pauses the whole gate (no new dispatch, in either
+mode) until it expires; the pause can be extended but never shortened. Without it, Retry-After delays only the
+rejected task and the freed slot immediately sends another request (benchmark v1 measured 45,780 rejections per
+1,000 tasks at fixed concurrency 16 for that reason).
 
 AIMD limits *concurrency*, not requests/tokens per minute. Under an RPM limit the sustainable concurrency is
 about `rps × latency`; AIMD finds it by probing, which costs some 429s. A client-side token bucket would be the

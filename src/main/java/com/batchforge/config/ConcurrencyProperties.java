@@ -1,6 +1,7 @@
 package com.batchforge.config;
 
 import com.batchforge.control.ConcurrencyMode;
+import com.batchforge.control.DecreaseRounding;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
@@ -11,6 +12,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param latencyThresholdMs     a window whose mean success latency exceeds this is treated as overload
  * @param decreaseCooldownMs     after a decrease, further decreases are ignored for this long, so a burst of
  *                               429s from requests that were already in flight only halves the limit once
+ * @param decreaseRounding       FLOOR or CEIL (see {@link DecreaseRounding}); null means CEIL
+ * @param pauseOnRetryAfter      a 429 carrying Retry-After pauses ALL new provider requests (not just the
+ *                               rejected task) until it expires; applies in FIXED and ADAPTIVE mode
  */
 @ConfigurationProperties(prefix = "batchforge.concurrency")
 public record ConcurrencyProperties(
@@ -22,6 +26,8 @@ public record ConcurrencyProperties(
         double latencyDecreaseFactor,
         long latencyThresholdMs,
         int successWindow,
-        long decreaseCooldownMs
+        long decreaseCooldownMs,
+        DecreaseRounding decreaseRounding,
+        boolean pauseOnRetryAfter
 ) {
 }

@@ -1,0 +1,494 @@
+[
+ {
+  "scenario": "fixed16_immediate",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978041517,
+    "from": 5,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978041545,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978073212,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978073218,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed2_tuned",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978105647,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978105655,
+    "from": 5,
+    "to": 2,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_floor",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978143892,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978144779,
+    "from": 5,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978146736,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978146875,
+    "from": 3,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978151539,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978153668,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978155146,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978155189,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978157480,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978158030,
+    "from": 3,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978161749,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978164254,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978165878,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978166067,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978168940,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978170411,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978170461,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978172479,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978172743,
+    "from": 3,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978176694,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978180325,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978184156,
+    "from": 3,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978184837,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978186573,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978187036,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978189256,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978189855,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978191984,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978192215,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978194501,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978194740,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978196986,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978197482,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978199580,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978199585,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978202509,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978203607,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978206616,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978208061,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978208065,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978210113,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978210558,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978212962,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978216353,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978217668,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978217675,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978262937,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978263968,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978264747,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978265309,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978266296,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978267356,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978268492,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978268656,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978269557,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978270656,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978272726,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978274726,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978278844,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978278850,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978286457,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978287215,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978291196,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978291200,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978295614,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978296230,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978300352,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796978300611,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796978309888,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   }
+  ]
+ }
+]

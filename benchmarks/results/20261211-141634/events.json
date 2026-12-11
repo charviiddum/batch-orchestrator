@@ -1,0 +1,56 @@
+[
+ {
+  "scenario": "fixed16_immediate",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978794539,
+    "from": 5,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978794548,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796978902242,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796978902251,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed2_tuned",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796979073666,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796979073670,
+    "from": 5,
+    "to": 2,
+    "reason": "manual FIXED"
+   }
+  ]
+ }
+]

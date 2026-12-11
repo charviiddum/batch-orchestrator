@@ -1,0 +1,4 @@
+scenario,label,group,repeat,jobId,tasks,succeeded,deadLetter,completionSeconds,throughputTasksPerSec,attempts,rateLimited429,retries,wastedAttempts,latencyAvgMs,latencyP50Ms,latencyP95Ms,spendUsd,limitChanges,stepAtSeconds
+fixed16_immediate,"Fixed 16, immediate retry",steady,0,c1368daf-c216-46bb-bb04-cf81a219d931,1000,1000,0,106.762,9.367,75595,74522,74595,74595,200.885,201.0,291.0,0.217742,1,
+fixed16_backoff,"Fixed 16, backoff + Retry-After",steady,0,22859800-f932-407a-a0c2-e285aeab64c7,1000,1000,0,171.222,5.84,46009,44936,45009,45009,201.951,202.0,291.05,0.217742,1,
+fixed2_tuned,Fixed 2 (hand-tuned),steady,0,5a0a98cd-d088-4404-b2d2-293e97a9158d,1000,1000,0,753.36,1.327,1073,0,73,73,204.218,204.0,294.0,0.217742,1,

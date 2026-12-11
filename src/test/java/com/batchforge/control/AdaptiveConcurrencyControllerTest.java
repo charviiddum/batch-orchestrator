@@ -135,6 +135,54 @@ class AdaptiveConcurrencyControllerTest {
                 .containsExactly(8, 4, 5);
     }
 
+    @Test
+    void ceilRoundingIsGentlerAtSmallLimitsThanFloor() {
+        controller.configure(ConcurrencyMode.ADAPTIVE, 3);
+        controller.onRateLimited();
+        assertThat(gate.limit()).isEqualTo(2);                 // ceil(1.5) = 2
+
+        controller.configure(ConcurrencyMode.ADAPTIVE, 3, DecreaseRounding.FLOOR);
+        now.addAndGet(COOLDOWN_MS);
+        controller.onRateLimited();
+        assertThat(gate.limit()).isEqualTo(1);                 // floor(1.5) = 1, the v1 behaviour
+        assertThat(controller.snapshot().decreaseRounding()).isEqualTo(DecreaseRounding.FLOOR);
+    }
+
+    @Test
+    void ceilRoundingStillDecreasesByAtLeastOne() {
+        controller.configure(ConcurrencyMode.ADAPTIVE, 2);
+        succeed(WINDOW, THRESHOLD_MS * 2);                     // ceil(2 * 0.75) = 2 would be a no-op
+        assertThat(gate.limit()).isEqualTo(1);
+    }
+
+    @Test
+    void retryAfterPausesTheWholeGateWhenEnabledEvenInFixedMode() {
+        AtomicLong nanos = new AtomicLong();
+        ConcurrencyGate g = new ConcurrencyGate(8, 1, 20, nanos::get);
+        AdaptiveConcurrencyController c =
+                new AdaptiveConcurrencyController(g, props(ConcurrencyMode.ADAPTIVE), 8, now::get);
+
+        c.onRateLimited(1_000L);                                   // disabled by default: no pause
+        assertThat(g.pausedRemainingMs()).isZero();
+
+        c.configure(ConcurrencyMode.FIXED, 8, null, true);
+        c.onRateLimited(1_000L);
+        assertThat(g.pausedRemainingMs()).isEqualTo(1_000);
+        assertThat(g.limit()).isEqualTo(8);                        // FIXED: pause, but no decrease
+        assertThat(c.snapshot().pauses()).isEqualTo(1);
+
+        nanos.addAndGet(400_000_000L);
+        c.onRateLimited(200L);                                     // would end earlier: never shortens
+        assertThat(g.pausedRemainingMs()).isEqualTo(600);
+        c.onRateLimited(null);                                     // no Retry-After: nothing to honour
+        assertThat(c.snapshot().pauses()).isEqualTo(1);
+        assertThat(c.snapshot().rateLimitSignals()).isEqualTo(4);
+
+        c.reset();
+        assertThat(g.pausedRemainingMs()).isZero();
+        assertThat(c.snapshot().pauseOnRetryAfter()).isFalse();
+    }
+
     private void succeed(int count, long latencyMs) {
         for (int i = 0; i < count; i++) {
             controller.onSuccess(latencyMs);
@@ -142,6 +190,7 @@ class AdaptiveConcurrencyControllerTest {
     }
 
     private static ConcurrencyProperties props(ConcurrencyMode mode) {
-        return new ConcurrencyProperties(mode, 1, 20, 1, 0.5, 0.75, THRESHOLD_MS, WINDOW, COOLDOWN_MS);
+        return new ConcurrencyProperties(mode, 1, 20, 1, 0.5, 0.75, THRESHOLD_MS, WINDOW, COOLDOWN_MS,
+                DecreaseRounding.CEIL, false);
     }
 }

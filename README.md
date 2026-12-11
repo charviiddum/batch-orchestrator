@@ -21,7 +21,7 @@ optional through any OpenAI-compatible endpoint, for example a local [Ollama](ht
 | 6 | Budget reservation / settlement / pause / resume | ✅ implemented (needed by the claim transaction) |
 | 5 | Strict per-job concurrency + AIMD adaptive concurrency controller | ✅ implemented |
 | 7 | Metrics endpoint + admin controls (concurrency mode, retry strategy, mock behaviour) | ✅ implemented |
-| 8 | Benchmark (fixed vs adaptive) | ⏳ next |
+| 8 | Benchmark runner: fixed vs adaptive, steady and step-change provider limits | ✅ implemented ([docs/experiments.md](docs/experiments.md)); results pending a run |
 
 ## Quick start
 
@@ -127,9 +127,31 @@ What the suite covers:
 | `WorkerPoolEndToEndTest` | real background pool, heartbeat, reaper and reconciler with injected failures |
 | `JobApiIntegrationTest` | validation (malformed or empty JSONL, bad parameters), 404s, pagination, pause/resume |
 | `…perJobConcurrencyLimitIsStrictUnderConcurrentClaimers` | 8 racing threads, `maxConcurrency=3`: exactly 3 claims |
-| `AdaptiveConcurrencyControllerTest` | halve on 429 once per cooldown, +1 per healthy window, ×0.75 on slow windows, bounds, FIXED mode |
+| `AdaptiveConcurrencyControllerTest` | halve on 429 once per cooldown, +1 per healthy window, ×0.75 on slow windows, bounds, FIXED mode, FLOOR vs CEIL rounding |
 | `AdaptiveConcurrencyAndMetricsIntegrationTest` | provider 429s lower the live limit; metrics endpoint; Retry-After causes no busy polling; admin API |
 | `WorkerPoolGateTest` | in-flight work tracks the gate limit as it moves 3 → 8 → 2 |
+
+## Benchmark
+
+```bash
+docker compose down -v && docker compose up --build -d
+python3 -m venv .venv && source .venv/bin/activate && pip install -r benchmarks/requirements.txt
+python3 benchmarks/run_benchmark.py --tasks 300
+```
+
+Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider limited to 10 req/s):
+
+| Strategy | Completion | 429s per 1,000 tasks |
+|---|---:|---:|
+| Fixed 16, immediate retry | 106.8 s | 74,574 |
+| Fixed 16, backoff + Retry-After | 109.0 s | 45,780 |
+| Fixed 2 (rate × latency) | 126.0 s | 0 |
+| **AIMD adaptive (ceil rounding)** | **108.8 s** | **1,539** |
+
+The adaptive controller ran within ~2% of the provider's throughput ceiling with 48× fewer 429s than naive
+retries, and finished 13.7% faster than the limit computed from the published rate. When the provider's
+limit dropped mid-run it sent 16× fewer rejected requests but finished 5.9% later than a fixed limit; the
+cause and the v2 follow-up are in [docs/experiments.md](docs/experiments.md).
 
 ## Design
 

@@ -63,6 +63,8 @@ batchforge:
     latency-threshold-ms: 2000
     success-window: 20
     decrease-cooldown-ms: 2000
+    decrease-rounding: CEIL        # CEIL: 3 -> 2 on a 429. FLOOR (v1 behaviour): 3 -> 1
+    pause-on-retry-after: false    # true: a 429 with Retry-After pauses ALL dispatch until it expires (benchmark v2)
 
   retry:
     base-delay-ms: 1000

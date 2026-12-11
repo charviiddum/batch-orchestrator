@@ -83,6 +83,48 @@ class ConcurrencyGateTest {
     }
 
     @Test
+    void pauseBlocksNewAcquisitionsUntilItExpires() throws Exception {
+        ConcurrencyGate gate = new ConcurrencyGate(4, 1, 10);
+        gate.pauseFor(300);
+        CountDownLatch acquired = new CountDownLatch(1);
+        long start = System.nanoTime();
+        Thread t = new Thread(() -> {
+            try {
+                gate.acquire();
+                acquired.countDown();
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        t.start();
+
+        assertThat(acquired.await(150, TimeUnit.MILLISECONDS)).isFalse();
+        assertThat(acquired.await(2, TimeUnit.SECONDS)).isTrue();
+        assertThat(TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start)).isGreaterThanOrEqualTo(290);
+    }
+
+    @Test
+    void clearPauseReleasesWaitersImmediately() throws Exception {
+        ConcurrencyGate gate = new ConcurrencyGate(4, 1, 10);
+        gate.pauseFor(60_000);
+        CountDownLatch acquired = new CountDownLatch(1);
+        Thread t = new Thread(() -> {
+            try {
+                gate.acquire();
+                acquired.countDown();
+            } catch (InterruptedException ignored) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        t.start();
+        assertThat(acquired.await(100, TimeUnit.MILLISECONDS)).isFalse();
+
+        gate.clearPause();
+        assertThat(acquired.await(2, TimeUnit.SECONDS)).isTrue();
+        assertThat(gate.pausedRemainingMs()).isZero();
+    }
+
+    @Test
     void releaseWithoutAcquireIsABug() {
         ConcurrencyGate gate = new ConcurrencyGate(1, 1, 1);
         assertThatThrownBy(gate::release).isInstanceOf(IllegalStateException.class);

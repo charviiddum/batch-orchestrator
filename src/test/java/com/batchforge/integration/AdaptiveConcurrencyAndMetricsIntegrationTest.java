@@ -118,10 +118,11 @@ class AdaptiveConcurrencyAndMetricsIntegrationTest extends AbstractIntegrationTe
     @Test
     void adminApiSwitchesModesAndReconfiguresAtRuntime() throws Exception {
         mvc.perform(put("/api/v1/admin/concurrency").contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"mode\":\"FIXED\",\"limit\":3}"))
+                        .content("{\"mode\":\"FIXED\",\"limit\":3,\"pauseOnRetryAfter\":true}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.mode").value("FIXED"))
-                .andExpect(jsonPath("$.limit").value(3));
+                .andExpect(jsonPath("$.limit").value(3))
+                .andExpect(jsonPath("$.pauseOnRetryAfter").value(true));
 
         UUID jobId = submit(jsonl(1));
         mvc.perform(get("/api/v1/jobs/{id}", jobId)).andExpect(jsonPath("$.currentConcurrency").value(3));
@@ -152,6 +153,7 @@ class AdaptiveConcurrencyAndMetricsIntegrationTest extends AbstractIntegrationTe
         mvc.perform(post("/api/v1/admin/reset"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.concurrency.mode").value("ADAPTIVE"))
-                .andExpect(jsonPath("$.retry.honorRetryAfter").value(true));
+                .andExpect(jsonPath("$.retry.honorRetryAfter").value(true))
+                .andExpect(jsonPath("$.concurrency.pauseOnRetryAfter").value(false));
     }
 }

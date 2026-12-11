@@ -6,6 +6,6 @@ target/
 .vscode/
 .DS_Store
 .env
-benchmarks/results/*.csv
-benchmarks/results/*.png
 __pycache__/
+.venv/
+benchmarks/results/*/dataset.jsonl

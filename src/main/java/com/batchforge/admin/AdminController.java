@@ -9,6 +9,7 @@ import com.batchforge.config.MockProviderProperties;
 import com.batchforge.config.RetryProperties;
 import com.batchforge.control.AdaptiveConcurrencyController;
 import com.batchforge.control.ConcurrencyMode;
+import com.batchforge.control.DecreaseRounding;
 import com.batchforge.provider.MockLlmProvider;
 import com.batchforge.reliability.RetryService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -29,7 +30,8 @@ import org.springframework.web.bind.annotation.RestController;
 @ConditionalOnProperty(prefix = "batchforge.admin", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class AdminController {
 
-    public record ConcurrencyUpdate(ConcurrencyMode mode, Integer limit) {
+    public record ConcurrencyUpdate(ConcurrencyMode mode, Integer limit, DecreaseRounding decreaseRounding,
+                                    Boolean pauseOnRetryAfter) {
     }
 
     private final AdaptiveConcurrencyController concurrency;
@@ -55,7 +57,7 @@ public class AdminController {
         if (update.limit() != null && update.limit() < 1) {
             throw new ValidationException("limit must be >= 1");
         }
-        concurrency.configure(update.mode(), update.limit());
+        concurrency.configure(update.mode(), update.limit(), update.decreaseRounding(), update.pauseOnRetryAfter());
         return concurrency.snapshot();
     }
 

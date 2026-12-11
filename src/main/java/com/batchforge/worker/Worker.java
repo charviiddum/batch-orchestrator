@@ -71,7 +71,7 @@ public class Worker {
                 long latency = elapsedMs(start);
                 FailureCategory category = classifier.classify(e);
                 if (category == FailureCategory.RATE_LIMITED) {
-                    concurrency.onRateLimited();
+                    concurrency.onRateLimited(e.retryAfterMs());
                 }
                 completions.fail(task, category, e.getMessage(), e.httpStatus(), e.retryAfterMs(), latency);
                 return;
