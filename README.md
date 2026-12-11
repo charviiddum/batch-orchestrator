@@ -28,7 +28,7 @@ own batch API is usually cheaper.
 - **Idempotent result cache**: identical requests (model + rendered prompt + parameters) are never paid for twice.
 - **Observability**: per-job metrics (throughput, p50/p95/p99 latency, 429s, retries, spend), Micrometer gauges,
   and a JSONL export of every task's outcome.
-- **Evidence**: 140+ tests against a real PostgreSQL, a crash demo, a 3-instance chaos test and reproducible
+- **Evidence**: 150 tests against a real PostgreSQL, a crash demo, a 3-instance chaos test and reproducible
   benchmarks with every result written up, including the ones the design lost.
 
 ## Quick start (mock provider, no cost)
