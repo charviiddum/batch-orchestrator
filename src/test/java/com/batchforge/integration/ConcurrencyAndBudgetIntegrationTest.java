@@ -191,7 +191,7 @@ class ConcurrencyAndBudgetIntegrationTest extends AbstractIntegrationTest {
         UUID probe = submit(fixedWidthJsonl(1));
         BigDecimal estimate = jdbc.queryForObject("SELECT estimated_cost_usd FROM tasks WHERE job_id = ?",
                 BigDecimal.class, probe);
-        jdbc.execute("TRUNCATE task_attempts, task_results, result_cache, tasks, jobs CASCADE");
+        TestDatabase.truncateAll(jdbc.getDataSource());
         return estimate;
     }
 

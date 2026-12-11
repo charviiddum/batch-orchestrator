@@ -69,7 +69,7 @@ public abstract class AbstractIntegrationTest {
 
     @BeforeEach
     void resetState() {
-        jdbc.execute("TRUNCATE task_attempts, task_results, result_cache, tasks, jobs CASCADE");
+        TestDatabase.truncateAll(jdbc.getDataSource());   // deadlock-free even while background workers run
         mockProvider.configure(mock(0, 0, 0, 0));
         concurrencyController.reset();
         retryService.reset();

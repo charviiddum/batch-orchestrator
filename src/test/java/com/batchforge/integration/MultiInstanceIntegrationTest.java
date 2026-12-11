@@ -34,11 +34,15 @@ class MultiInstanceIntegrationTest {
 
     @Test
     void twoInstancesShareOneQueueWithoutDuplicatesAndSurviveOneLeaving() throws Exception {
+        // Prepare the database before any instance exists: once A runs, its workers and schedulers query the
+        // tables continuously, and cleaning up underneath them is what deadlocked this test in CI.
+        TestDatabase.migrate();
+        TestDatabase.truncateAll(TestDatabase.dataSource());
+
         ConfigurableApplicationContext a = start();
         ConfigurableApplicationContext b = null;
         try {
             JdbcTemplate jdbc = a.getBean(JdbcTemplate.class);
-            jdbc.execute("TRUNCATE task_attempts, task_results, result_cache, tasks, jobs CASCADE");
             b = start();
 
             UUID jobId = a.getBean(JobService.class).submit(
