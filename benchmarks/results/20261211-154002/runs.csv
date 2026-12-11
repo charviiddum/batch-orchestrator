@@ -1,0 +1,25 @@
+scenario,label,group,repeat,jobId,tasks,succeeded,deadLetter,completionSeconds,throughputTasksPerSec,serverCompletionSeconds,clockWarning,providerPauses,attempts,rateLimited429,retries,wastedAttempts,latencyAvgMs,latencyP50Ms,latencyP95Ms,spendUsd,limitChanges,stepAtSeconds
+fixed16_backoff,"Fixed 16, backoff + Retry-After",steady,0,76b6946f-d64a-487f-88b5-62423bcd8081,1000,1000,0,108.76,9.194,108.543,False,0,45833,44760,44833,44833,201.44,201.0,291.05,0.217742,1,
+adaptive_ceil,"AIMD, ceil rounding",steady,0,d6801366-e775-470e-8cb4-4dd7617d6cf6,1000,1000,0,108.68,9.202,108.618,False,0,2046,973,1046,1046,203.17,202.0,293.05,0.217742,72,
+fixed16_backoff_pause,"Fixed 16, backoff + provider pause",steady,0,7e63a2ce-65e4-4aec-9b6e-37937b67f4ed,1000,1000,0,110.57,9.044,110.293,False,617,1690,617,690,690,202.487,202.0,293.0,0.217742,1,
+adaptive_ceil_pause,"AIMD, ceil + provider pause",steady,0,4bed2352-bdc0-4a2c-885c-35aa16773890,1000,1000,0,116.71,8.568,116.469,False,642,1098,25,98,98,203.081,202.0,294.0,0.217742,66,
+step_fixed4,Fixed 4 (tuned for 20 req/s),step,0,4529b318-6c20-4bd4-a270-91bfbe6620be,1000,1000,0,153.21,6.527,152.959,False,642,34217,33144,33217,33217,202.535,202.5,293.0,0.217742,1,24.74
+step_adaptive,"AIMD, ceil rounding",step,0,94995a5e-aa6a-487f-82f0-7278d89faabe,1000,1000,0,162.42,6.157,162.069,False,642,3870,2797,2870,2870,203.254,203.0,294.0,0.217742,68,22.08
+step_fixed4_pause,Fixed 4 + provider pause,step,0,548da198-9752-4281-9f6a-05aff1307b4e,1000,1000,0,166.39,6.01,166.165,False,773,1204,131,204,204,203.108,203.0,293.0,0.217742,1,24.65
+step_adaptive_pause,"AIMD, ceil + provider pause",step,0,f4679545-2ec0-4ca5-abb2-d8e3eb0adcb9,1000,1000,0,174.92,5.717,174.59,False,803,1103,30,103,103,203.257,202.0,293.05,0.217742,67,22.58
+fixed16_backoff,"Fixed 16, backoff + Retry-After",steady,1,a5e457b7-fe06-47a0-ac91-c78c9e69f0d5,1000,1000,0,107.91,9.267,107.785,False,803,44428,43355,43428,43428,201.639,202.0,292.0,0.217742,1,
+adaptive_ceil,"AIMD, ceil rounding",steady,1,e6363826-e472-4f34-ba00-c1f88d018cc9,1000,1000,0,110.43,9.056,110.497,False,803,2145,1072,1145,1145,203.448,203.0,293.0,0.217742,74,
+fixed16_backoff_pause,"Fixed 16, backoff + provider pause",steady,1,4256a2ea-7fef-442c-a80f-96a2c03292d4,1000,1000,0,111.44,8.973,111.218,False,1420,1690,617,690,690,202.437,202.0,293.0,0.217742,1,
+adaptive_ceil_pause,"AIMD, ceil + provider pause",steady,1,7d1f212b-0865-4a5b-9b13-b42d657d7dd0,1000,1000,0,113.47,8.813,113.494,False,1445,1098,25,98,98,203.277,202.5,293.05,0.217742,68,
+step_fixed4,Fixed 4 (tuned for 20 req/s),step,1,0bb3af1b-dd92-4ebd-ad51-e7db2a752844,1000,1000,0,154.15,6.487,153.829,False,1445,34808,33735,33808,33808,202.499,202.0,293.0,0.217742,1,24.61
+step_adaptive,"AIMD, ceil rounding",step,1,fd1a2655-3a40-428f-b7fd-97faaa616b82,1000,1000,0,159.73,6.261,159.727,False,1445,3433,2360,2433,2433,203.231,203.0,293.0,0.217742,71,21.48
+step_fixed4_pause,Fixed 4 + provider pause,step,1,c11d777b-220f-4262-bdcf-6a45265d2a8d,1000,1000,0,166.28,6.014,165.845,False,1570,1198,125,198,198,203.042,203.0,293.0,0.217742,1,24.6
+step_adaptive_pause,"AIMD, ceil + provider pause",step,1,cdc9fefd-962a-4470-95e1-3bc89b4a864a,1000,1000,0,175.64,5.693,175.527,False,1602,1105,32,105,105,203.278,203.0,293.0,0.217742,67,22.01
+fixed16_backoff,"Fixed 16, backoff + Retry-After",steady,2,af282406-ecf4-4bef-a4d2-b461140e0bd6,1000,1000,0,107.41,9.31,107.206,False,1602,47315,46242,46315,46315,201.617,201.0,291.05,0.217742,1,
+adaptive_ceil,"AIMD, ceil rounding",steady,2,56acb621-8bc4-43cd-a9db-c6633dcceecf,1000,1000,0,110.34,9.063,110.169,False,1602,1987,914,987,987,203.359,203.0,293.0,0.217742,70,
+fixed16_backoff_pause,"Fixed 16, backoff + provider pause",steady,2,e029c3f8-cd01-4b76-88b8-581414f8babd,1000,1000,0,110.26,9.069,110.176,False,2220,1691,618,691,691,202.633,202.0,292.0,0.217742,1,
+adaptive_ceil_pause,"AIMD, ceil + provider pause",steady,2,dec6c8eb-816d-4fad-942e-3736cb88f111,1000,1000,0,115.0,8.696,114.796,False,2246,1099,26,99,99,203.366,204.0,293.0,0.217742,66,
+step_fixed4,Fixed 4 (tuned for 20 req/s),step,2,2fd72593-7f8b-4af0-a3a5-ee6c4ac40db4,1000,1000,0,152.27,6.567,152.088,False,2246,34353,33280,33353,33353,202.504,202.0,293.0,0.217742,1,24.63
+step_adaptive,"AIMD, ceil rounding",step,2,77d6b7f0-6179-4773-94a3-4f63ca97bda3,1000,1000,0,163.91,6.101,163.812,False,2246,3682,2609,2682,2682,203.531,203.0,293.0,0.217742,71,21.54
+step_fixed4_pause,Fixed 4 + provider pause,step,2,4892722c-d839-4f60-91cd-1dcd087f6488,1000,1000,0,166.99,5.988,166.804,False,2373,1200,127,200,200,203.251,202.5,294.0,0.217742,1,24.64
+step_adaptive_pause,"AIMD, ceil + provider pause",step,2,2e782c41-987c-4269-8f40-4b624b6bbe1b,1000,1000,0,174.53,5.73,174.171,False,2404,1104,31,104,104,203.195,202.0,293.0,0.217742,67,22.53

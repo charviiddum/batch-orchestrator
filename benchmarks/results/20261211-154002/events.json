@@ -1,0 +1,5324 @@
+[
+ {
+  "scenario": "fixed16_backoff",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796983802850,
+    "from": 5,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796983802879,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796983911969,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796983912670,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983914436,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983914672,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983916772,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983917074,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983919300,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983919660,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983921866,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983922142,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983924654,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983925374,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983927534,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983927739,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983930695,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983932248,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983932304,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983934774,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983935711,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983937797,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983938210,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983940368,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983942898,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983943100,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983945550,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983947384,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983949566,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983949868,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983952726,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983954306,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983954313,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983956552,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983956911,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983959141,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983959698,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983961974,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983963887,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983966162,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983966199,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983968375,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983968731,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983971161,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983971475,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983974269,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983976790,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983978438,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983981666,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983983101,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983983262,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983985524,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983986151,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983989404,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983991022,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983991248,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983993118,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983993261,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796983996205,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983997563,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796983997568,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984000128,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984001694,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984001700,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984004236,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984006224,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984006479,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984008523,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984008721,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984011780,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984013158,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984013291,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984016695,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984018234,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984018430,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff_pause",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796984020802,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984020818,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil_pause",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796984131555,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984132236,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984134406,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984134722,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984137879,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984139328,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984139642,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984142424,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984144031,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984144248,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984147059,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984148509,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984148516,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984151521,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984153578,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984154132,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984157008,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984158558,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984158851,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984162267,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984164531,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984165006,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984168606,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984170073,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984170353,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984173193,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984174848,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984175444,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984178241,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984179709,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984179781,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984182789,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984184533,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984185199,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984188051,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984189676,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984189710,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984192848,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984194495,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984194680,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984199535,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984201359,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984202598,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984206623,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984208011,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984208239,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984211483,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984213556,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984214166,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984217213,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984218548,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984218732,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984221724,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984223232,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984224410,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984227376,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984229025,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984229338,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984232682,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984234095,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984234101,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984237820,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984239143,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984239223,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984243025,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984244844,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984245304,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796984248404,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984248411,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796984401820,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984402893,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984403683,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984404250,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984405236,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984406219,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984406251,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984408417,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984409448,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984410298,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984411147,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984411571,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984413166,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984414023,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984414737,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984414751,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984415681,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984416694,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984416751,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984419245,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984420686,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984421609,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984422348,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984422851,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984424100,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984424851,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984426852,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984430298,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984434808,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984435295,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984441174,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984442052,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984448590,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984448857,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984453224,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984453953,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984461160,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984461687,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984470117,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984470822,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984478482,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984479101,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984486233,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984486732,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984491569,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984492421,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984497198,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984497703,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984502508,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984503239,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984510356,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984510824,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984514795,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984514802,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984521479,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984522008,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984526713,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984527454,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984533490,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984534294,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984538633,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984538765,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984544767,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984545451,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984551122,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984551873,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984558002,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984558755,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984563419,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4_pause",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796984564384,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984564389,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive_pause",
+  "repeat": 0,
+  "events": [
+   {
+    "timestampMs": 1796984730911,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984732170,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984732949,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984733502,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984735356,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984736176,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984736945,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984737428,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984739130,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984740101,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984741121,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984741810,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984741921,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984743808,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984744709,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984745430,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984746287,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984746331,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984748463,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984749546,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984750354,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984750944,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984751001,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984753064,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984753792,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984756507,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984758583,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984763863,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984764416,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984771308,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984772336,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984777393,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984778327,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984783659,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984784339,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984790044,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984790626,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984799889,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984800601,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984809094,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984809685,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984816567,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984817491,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984822410,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984823161,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984830222,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984831131,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984837141,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984838065,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984842869,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984843489,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984849082,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984849849,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984857856,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984858399,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984863356,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984864227,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984870137,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984872436,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984877305,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984878131,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984884568,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984885204,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984890003,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984891958,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984898961,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796984899798,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796984905227,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796984905976,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796984905983,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985014079,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985014751,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985016410,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985016751,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985018853,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985018860,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985021272,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985021964,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985024182,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985024443,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985026830,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985027454,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985029347,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985029455,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985031654,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985031664,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985034785,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985036716,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985037279,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985039245,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985039539,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985041861,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985042477,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985046311,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985047962,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985047971,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985050822,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985052306,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985052485,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985054486,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985054495,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985057515,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985058993,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985058998,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985061240,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985061700,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985063859,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985063864,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985067061,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985068499,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985068507,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985070654,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985071359,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985073800,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985074365,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985076401,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985076406,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985081583,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985083416,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985084085,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985086872,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985088425,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985088455,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985090636,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985092782,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985092788,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985095265,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985095970,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985097995,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985098095,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985100073,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985100097,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985103708,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985105028,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985105033,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985107342,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985108013,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985111193,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985112625,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985112775,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985115525,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985116783,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985119603,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985121664,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985122401,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff_pause",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985124651,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985124657,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil_pause",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985236279,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985237075,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985239227,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985239383,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985242341,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985243881,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985244056,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985246919,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985248491,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985248696,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985251434,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985252789,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985252792,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985256494,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985258417,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985258931,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985261774,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985263280,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985263422,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985266253,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985268510,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985269256,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985272860,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985274463,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985274748,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985277613,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985279203,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985279487,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985282486,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985284016,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985284106,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985287208,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985288675,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985288680,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985292279,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985293721,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985293833,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985296659,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985298299,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985298304,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985301300,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985304067,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985305608,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985305612,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985308034,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985308258,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985311270,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985312970,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985312995,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985316473,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985318399,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985318638,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985321596,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985323042,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985323048,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985325849,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985327914,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985328800,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985331645,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985333448,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985334020,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985336920,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985338435,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985338652,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985341585,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985343226,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985343995,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985347223,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985348742,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985349893,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985349901,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985504224,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985505280,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985506062,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985506632,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985507736,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985508591,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985508634,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985509949,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985511112,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985511903,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985512408,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985514261,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985515635,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985516584,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985517315,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985517937,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985517940,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985519150,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985520484,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985521119,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985522948,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985524060,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985524967,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985525858,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985525988,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985527989,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985529991,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985534033,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985534355,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985538677,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985538895,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985544425,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985545483,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985551058,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985551892,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985556309,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985556821,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985561836,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985562510,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985569325,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985571385,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985577585,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985577953,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985584343,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985585109,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985589468,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985589962,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985596249,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985596854,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985602145,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985602830,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985606829,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985606836,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985611425,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985611778,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985615985,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985618431,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985622913,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985623073,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985627539,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985628375,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985634434,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985635200,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985639298,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985639305,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985645443,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985645921,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985651600,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985652206,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985658306,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985659116,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985663671,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4_pause",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985664112,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985664119,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive_pause",
+  "repeat": 1,
+  "events": [
+   {
+    "timestampMs": 1796985830565,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796985831774,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985832568,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985833138,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985835035,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985835884,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985836725,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985837125,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985838867,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985839951,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985840885,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985841540,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985841715,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985843512,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985844434,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985845160,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985846047,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985846059,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985848127,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985849245,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985850008,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985850590,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985850595,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985852589,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985852842,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985855746,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985859117,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985864776,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985865395,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985872014,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985872943,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985878229,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985879103,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985884174,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985884892,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985890590,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985891588,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985900756,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985901560,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985910189,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985910757,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985917500,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985918333,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985923127,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985923869,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985929167,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985931403,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985937579,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985938516,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985943372,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985944078,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985949396,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985950138,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985957868,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985958244,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985963264,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985964211,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985971574,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985972538,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985977551,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985978381,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985985115,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985985854,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985990634,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796985992590,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796985999583,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986000420,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986005819,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986006369,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986006376,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986114022,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986114720,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986116445,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986116720,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986118750,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986118819,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986121382,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986122281,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986124351,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986124357,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986126796,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986127472,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986130439,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986132117,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986132558,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986134724,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986135008,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986137060,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986137181,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986139342,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986139604,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986141904,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986142538,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986146313,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986147871,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986150786,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986152367,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986152542,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986154494,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986154542,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986157561,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986159094,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986159102,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986161377,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986162214,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986164446,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986165414,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986167905,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986169065,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986171306,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986171501,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986173965,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986174613,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986177874,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986180522,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986181352,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986184724,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986186181,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986186190,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986188582,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986190538,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986190688,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986193490,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986194391,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986196397,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986196403,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986198713,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986199106,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986202672,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986203958,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986203964,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986206191,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986206857,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986209949,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986211414,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986211481,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986214346,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986215619,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986218424,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986220486,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986221249,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   }
+  ]
+ },
+ {
+  "scenario": "fixed16_backoff_pause",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986224531,
+    "from": 2,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986224550,
+    "from": 5,
+    "to": 16,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "adaptive_ceil_pause",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986335013,
+    "from": 16,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986335738,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986337903,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986338214,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986341298,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986342800,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986342994,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986345816,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986347426,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986347650,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986350307,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986351590,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986355300,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986357263,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986357760,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986360759,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986362215,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986362306,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986365149,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986367447,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986368214,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986371979,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986373509,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986373580,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986376462,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986377928,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986377934,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986381233,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986382693,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986382701,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986385802,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986387253,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986387260,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986391150,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986392579,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986392585,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986395671,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986397235,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986397243,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986400375,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986402083,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986404063,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986404067,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986406902,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986407677,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986410829,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986412423,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986412431,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986415429,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986417663,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986418268,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986421094,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986422645,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986422708,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986425535,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986427881,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986428387,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986431907,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986433797,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986434405,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986437298,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986438907,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986439283,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986442178,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986444081,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986445430,
+    "from": 4,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986448374,
+    "from": 2,
+    "to": 3,
+    "reason": "success window"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986450216,
+    "from": 3,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986450225,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986602707,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986603927,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986604710,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986605284,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986606378,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986607227,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986607286,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986608985,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986610000,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986610789,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986611601,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986611724,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986613216,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986614199,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986614930,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986614938,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986615933,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986616776,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986616938,
+    "from": 6,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986619377,
+    "from": 3,
+    "to": 4,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986620736,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986621612,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986622348,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986622773,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986624006,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986624774,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986626938,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986628938,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986633298,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986633553,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986638148,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986638417,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986644279,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986644856,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986649100,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986649238,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986653852,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986654423,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986659094,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986659360,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986663735,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986664007,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986672487,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986673375,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986680674,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986681039,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986687201,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986687742,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986692441,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986693050,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986699346,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986699898,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986704812,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986705483,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986709417,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986709424,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986713948,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986714644,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986721804,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986722350,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986726691,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986726905,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986731882,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986732325,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986738578,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986739256,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986748832,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986749314,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986757417,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986759931,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986764067,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986764299,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   }
+  ]
+ },
+ {
+  "scenario": "step_fixed4_pause",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986766784,
+    "from": 1,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986766793,
+    "from": 5,
+    "to": 4,
+    "reason": "manual FIXED"
+   }
+  ]
+ },
+ {
+  "scenario": "step_adaptive_pause",
+  "repeat": 2,
+  "events": [
+   {
+    "timestampMs": 1796986933951,
+    "from": 4,
+    "to": 5,
+    "reason": "reset"
+   },
+   {
+    "timestampMs": 1796986935212,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986935973,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986936565,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986938458,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986939309,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986940136,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986940576,
+    "from": 7,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986942336,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986943341,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986944320,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986944986,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986945122,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986946923,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986947835,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986948568,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986949406,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986949413,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986951576,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986952623,
+    "from": 5,
+    "to": 6,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986953415,
+    "from": 6,
+    "to": 7,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986954007,
+    "from": 7,
+    "to": 8,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986954045,
+    "from": 8,
+    "to": 4,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986956105,
+    "from": 4,
+    "to": 5,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986956894,
+    "from": 5,
+    "to": 3,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986959605,
+    "from": 3,
+    "to": 2,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986961610,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986966931,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986967432,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986974170,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986975089,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986980084,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986980947,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986986294,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986986959,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796986992553,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796986993473,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987002569,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987003360,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987011901,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987012582,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987019439,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987020383,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987025415,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987026136,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987033177,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987034091,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987040068,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987040974,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987045747,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987046211,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987051583,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987052296,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987060271,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987060810,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987065710,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987066556,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987072306,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987074524,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987079528,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987080362,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987087070,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987087813,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987092598,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987094577,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987101605,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   },
+   {
+    "timestampMs": 1796987102441,
+    "from": 2,
+    "to": 1,
+    "reason": "HTTP 429"
+   },
+   {
+    "timestampMs": 1796987107864,
+    "from": 1,
+    "to": 2,
+    "reason": "success window"
+   }
+  ]
+ }
+]

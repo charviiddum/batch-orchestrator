@@ -1,0 +1,167 @@
+{
+  "startedAt": "2026-12-11T15:40:02",
+  "tasks": 1000,
+  "repeat": 3,
+  "dataset": "samples/prompts.jsonl",
+  "baseMock": {
+    "seed": 42,
+    "latencyMeanMs": 200,
+    "latencyJitterMs": 100,
+    "rateLimitPerSecond": 10,
+    "retryAfterMs": 1000,
+    "transientErrorRate": 0.05,
+    "timeoutRate": 0.02,
+    "permanentErrorRate": 0.0,
+    "timeoutMs": 1500
+  },
+  "scenarios": [
+    {
+      "name": "fixed16_backoff",
+      "group": "steady",
+      "label": "Fixed 16, backoff + Retry-After",
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 16
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "adaptive_ceil",
+      "group": "steady",
+      "label": "AIMD, ceil rounding",
+      "concurrency": {
+        "mode": "ADAPTIVE",
+        "limit": 5,
+        "decreaseRounding": "CEIL"
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "fixed16_backoff_pause",
+      "group": "steady",
+      "label": "Fixed 16, backoff + provider pause",
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 16,
+        "pauseOnRetryAfter": true
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "adaptive_ceil_pause",
+      "group": "steady",
+      "label": "AIMD, ceil + provider pause",
+      "concurrency": {
+        "mode": "ADAPTIVE",
+        "limit": 5,
+        "decreaseRounding": "CEIL",
+        "pauseOnRetryAfter": true
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "step_fixed4",
+      "group": "step",
+      "label": "Fixed 4 (tuned for 20 req/s)",
+      "mock": {
+        "rateLimitPerSecond": 20
+      },
+      "step": {
+        "atFraction": 0.4,
+        "rateLimitPerSecond": 5
+      },
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 4
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "step_adaptive",
+      "group": "step",
+      "label": "AIMD, ceil rounding",
+      "mock": {
+        "rateLimitPerSecond": 20
+      },
+      "step": {
+        "atFraction": 0.4,
+        "rateLimitPerSecond": 5
+      },
+      "concurrency": {
+        "mode": "ADAPTIVE",
+        "limit": 5,
+        "decreaseRounding": "CEIL"
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "step_fixed4_pause",
+      "group": "step",
+      "label": "Fixed 4 + provider pause",
+      "mock": {
+        "rateLimitPerSecond": 20
+      },
+      "step": {
+        "atFraction": 0.4,
+        "rateLimitPerSecond": 5
+      },
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 4,
+        "pauseOnRetryAfter": true
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "step_adaptive_pause",
+      "group": "step",
+      "label": "AIMD, ceil + provider pause",
+      "mock": {
+        "rateLimitPerSecond": 20
+      },
+      "step": {
+        "atFraction": 0.4,
+        "rateLimitPerSecond": 5
+      },
+      "concurrency": {
+        "mode": "ADAPTIVE",
+        "limit": 5,
+        "decreaseRounding": "CEIL",
+        "pauseOnRetryAfter": true
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    }
+  ]
+}
