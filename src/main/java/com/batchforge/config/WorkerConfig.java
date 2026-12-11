@@ -1,6 +1,7 @@
 package com.batchforge.config;
 
 import com.batchforge.control.AdaptiveConcurrencyController;
+import com.batchforge.control.ClientRateLimiter;
 import com.batchforge.control.ConcurrencyGate;
 import io.micrometer.core.instrument.Gauge;
 import io.micrometer.core.instrument.MeterRegistry;
@@ -23,11 +24,22 @@ public class WorkerConfig {
         return gate;
     }
 
+    /** Paces provider calls in ADAPTIVE_RATE mode; disabled (no limit) otherwise. */
+    @Bean
+    public ClientRateLimiter clientRateLimiter(ConcurrencyProperties concurrency, MeterRegistry registry) {
+        ClientRateLimiter limiter = new ClientRateLimiter(concurrency.rateOrDefaults().burstSeconds());
+        Gauge.builder("batchforge.concurrency.rate", limiter, l -> l.rate() == null ? Double.NaN : l.rate())
+                .description("Client request rate limit (requests/second), NaN when not in ADAPTIVE_RATE mode")
+                .register(registry);
+        return limiter;
+    }
+
     @Bean
     public AdaptiveConcurrencyController adaptiveConcurrencyController(ConcurrencyGate gate,
+                                                                       ClientRateLimiter limiter,
                                                                        ConcurrencyProperties concurrency,
                                                                        WorkerProperties worker) {
-        return new AdaptiveConcurrencyController(gate, concurrency, worker.initialConcurrency(),
+        return new AdaptiveConcurrencyController(gate, limiter, concurrency, worker.initialConcurrency(),
                 System::currentTimeMillis);
     }
 }

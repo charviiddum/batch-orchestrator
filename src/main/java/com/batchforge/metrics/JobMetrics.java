@@ -42,7 +42,8 @@ public record JobMetrics(
     }
 
     /** The in-flight limit is shared by all jobs on this instance, so it is reported separately. */
+    /** @param rate client request rate (req/s) in ADAPTIVE_RATE mode, otherwise null */
     public record InstanceConcurrency(ConcurrencyMode mode, int limit, int inFlight, int min, int max,
-                                      long increases, long decreases, long rateLimitSignals) {
+                                      long increases, long decreases, long rateLimitSignals, Double rate) {
     }
 }

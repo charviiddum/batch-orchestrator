@@ -1,0 +1,55 @@
+# Three BatchForge instances behind nginx, sharing one PostgreSQL. Used by scripts/chaos-multi-instance.sh.
+#   docker compose -f docker-compose.cluster.yml up --build -d
+# Separate project name and volume, so it never touches the single-instance stack's data.
+# Stop the single-instance stack first (docker compose down): both publish port 8080.
+name: batchforge-cluster
+
+x-app: &app
+  build: .
+  image: batchforge-app:local
+  depends_on:
+    postgres:
+      condition: service_healthy
+  environment:
+    DB_URL: jdbc:postgresql://postgres:5432/batchforge
+    DB_USER: batchforge
+    DB_PASSWORD: batchforge
+  restart: "no"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: batchforge
+      POSTGRES_USER: batchforge
+      POSTGRES_PASSWORD: batchforge
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata-cluster:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U batchforge -d batchforge"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app1:
+    <<: *app
+    hostname: app1
+  app2:
+    <<: *app
+    hostname: app2
+  app3:
+    <<: *app
+    hostname: app3
+
+  lb:
+    image: nginx:1.27-alpine
+    depends_on: [app1, app2, app3]
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata-cluster:

@@ -15,6 +15,8 @@ import com.batchforge.job.JobDtos.Page;
 import com.batchforge.task.ResultView;
 import com.batchforge.task.TaskStatus;
 import com.batchforge.task.TaskView;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -33,9 +35,11 @@ import org.springframework.web.multipart.MultipartFile;
 public class JobController {
 
     private final JobService jobs;
+    private final ResultExportService export;
 
-    public JobController(JobService jobs) {
+    public JobController(JobService jobs, ResultExportService export) {
         this.jobs = jobs;
+        this.export = export;
     }
 
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
@@ -81,6 +85,16 @@ public class JobController {
                                     @RequestParam(value = "page", defaultValue = "0") int page,
                                     @RequestParam(value = "size", defaultValue = "50") int size) {
         return jobs.results(id, page, size);
+    }
+
+    /** Every task's outcome as JSONL (one line per input line, in input order, failures included). */
+    @GetMapping("/{id}/results.jsonl")
+    public void exportJsonl(@PathVariable UUID id, HttpServletResponse response) throws IOException {
+        export.requireJob(id);                     // 404 before any byte is written
+        response.setContentType("application/x-ndjson");
+        response.setCharacterEncoding("UTF-8");
+        response.setHeader(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"batchforge-" + id + ".jsonl\"");
+        export.writeJsonl(id, response.getOutputStream());
     }
 
     @PostMapping("/{id}/pause")

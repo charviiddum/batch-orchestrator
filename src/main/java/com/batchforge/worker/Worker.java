@@ -41,19 +41,33 @@ public class Worker {
         this.concurrency = concurrency;
     }
 
+    /** What one {@link #processNextDetailed} call did. */
+    public enum WorkResult {
+        /** Nothing was eligible; the caller should back off. */
+        NONE,
+        /** A task was completed from the result cache; no provider call was made. */
+        CACHE_HIT,
+        /** A provider call was made (whatever its outcome). */
+        PROVIDER_CALL
+    }
+
     /**
      * Processes at most one task.
      *
      * @return false if no task was available (caller should back off)
      */
     public boolean processNext(String workerId) {
+        return processNextDetailed(workerId) != WorkResult.NONE;
+    }
+
+    public WorkResult processNextDetailed(String workerId) {
         ClaimOutcome outcome = claims.claim(workerId);
         return switch (outcome) {
-            case ClaimOutcome.None none -> false;
-            case ClaimOutcome.CacheHit hit -> true;
+            case ClaimOutcome.None none -> WorkResult.NONE;
+            case ClaimOutcome.CacheHit hit -> WorkResult.CACHE_HIT;
             case ClaimOutcome.Claimed claimed -> {
                 execute(claimed.task());
-                yield true;
+                yield WorkResult.PROVIDER_CALL;
             }
         };
     }
@@ -72,6 +86,8 @@ public class Worker {
                 FailureCategory category = classifier.classify(e);
                 if (category == FailureCategory.RATE_LIMITED) {
                     concurrency.onRateLimited(e.retryAfterMs());
+                } else {
+                    concurrency.onProviderError();
                 }
                 completions.fail(task, category, e.getMessage(), e.httpStatus(), e.retryAfterMs(), latency);
                 return;

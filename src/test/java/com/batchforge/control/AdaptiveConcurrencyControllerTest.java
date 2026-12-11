@@ -3,6 +3,7 @@ package com.batchforge.control;
 import java.util.concurrent.atomic.AtomicLong;
 
 import com.batchforge.config.ConcurrencyProperties;
+import com.batchforge.config.ConcurrencyProperties.RateControl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -132,7 +133,7 @@ class AdaptiveConcurrencyControllerTest {
         succeed(WINDOW, 100);
         assertThat(controller.snapshot().recentEvents())
                 .extracting(AdaptiveConcurrencyController.Event::to)
-                .containsExactly(8, 4, 5);
+                .containsExactly(8.0, 4.0, 5.0);
     }
 
     @Test
@@ -184,6 +185,100 @@ class AdaptiveConcurrencyControllerTest {
         assertThat(c.snapshot().pauseOnRetryAfter()).isFalse();
     }
 
+    // ------------------------------------------------------------------ ADAPTIVE_RATE
+
+    private final AtomicLong limiterNanos = new AtomicLong();
+
+    private AdaptiveConcurrencyController rateController(ConcurrencyGate g) {
+        ConcurrencyProperties p = new ConcurrencyProperties(ConcurrencyMode.ADAPTIVE_RATE, 1, 20, 1, 0.5, 0.75,
+                THRESHOLD_MS, WINDOW, COOLDOWN_MS, DecreaseRounding.CEIL, false, RateControl.DEFAULTS);
+        return new AdaptiveConcurrencyController(g, new ClientRateLimiter(0.2, limiterNanos::get), p, 5, now::get);
+    }
+
+    private static void succeed(AdaptiveConcurrencyController c, int count, long latencyMs) {
+        for (int i = 0; i < count; i++) {
+            c.onSuccess(latencyMs);
+        }
+    }
+
+    @Test
+    void rateModeStartsAtTheInitialRateWithTheInFlightCapAtMaximum() {
+        ConcurrencyGate g = new ConcurrencyGate(5, 1, 20);
+        AdaptiveConcurrencyController c = rateController(g);
+        assertThat(c.snapshot().rate()).isEqualTo(5.0);
+        assertThat(c.snapshot().slowStart()).isTrue();
+        assertThat(g.limit()).isEqualTo(20);
+    }
+
+    @Test
+    void slowStartDoublesUntilTheFirst429ThenIncreasesAdditively() {
+        AdaptiveConcurrencyController c = rateController(new ConcurrencyGate(5, 1, 20));
+        succeed(c, 10, 100);
+        assertThat(c.snapshot().rate()).isEqualTo(10.0);
+        succeed(c, 10, 100);
+        assertThat(c.snapshot().rate()).isEqualTo(20.0);
+
+        c.onRateLimited();                         // 20 accepted in the last second: min(20 x 0.75, 20 x 0.95)
+        assertThat(c.snapshot().rate()).isEqualTo(15.0);
+        assertThat(c.snapshot().slowStart()).isFalse();
+
+        succeed(c, 10, 100);
+        assertThat(c.snapshot().rate()).isEqualTo(15.5);
+    }
+
+    @Test
+    void after429TheRateDropsToWhatTheProviderActuallyAccepted() {
+        AdaptiveConcurrencyController c = rateController(new ConcurrencyGate(5, 1, 20));
+        succeed(c, 20, 100);                       // slow start to 20 req/s
+        now.addAndGet(2_000);                      // those responses fall out of the 1 s window
+        for (int i = 0; i < 5; i++) {
+            c.onProviderError();                   // provider now answers ~5 per second
+        }
+        c.onRateLimited();
+        assertThat(c.snapshot().rate()).isCloseTo(4.75, org.assertj.core.data.Offset.offset(1e-9));
+    }
+
+    @Test
+    void rateDecreasesAreRateLimitedByTheCooldownAndBounded() {
+        AdaptiveConcurrencyController c = rateController(new ConcurrencyGate(5, 1, 20));
+        c.onRateLimited();                         // nothing accepted yet: 5 x 0.75
+        assertThat(c.snapshot().rate()).isEqualTo(3.75);
+        c.onRateLimited();                         // within the 1 s cooldown: ignored
+        assertThat(c.snapshot().rate()).isEqualTo(3.75);
+        for (int i = 0; i < 30; i++) {
+            now.addAndGet(1_000);
+            c.onRateLimited();
+        }
+        assertThat(c.snapshot().rate()).isEqualTo(RateControl.DEFAULTS.min());
+    }
+
+    @Test
+    void slowRateWindowDecreasesTheRate() {
+        AdaptiveConcurrencyController c = rateController(new ConcurrencyGate(5, 1, 20));
+        succeed(c, 10, THRESHOLD_MS + 1_000);
+        assertThat(c.snapshot().rate()).isEqualTo(3.75);   // 5 x 0.75
+        assertThat(c.snapshot().slowStart()).isFalse();
+    }
+
+    @Test
+    void switchingModesEnablesAndDisablesPacing() {
+        ConcurrencyGate g = new ConcurrencyGate(5, 1, 20);
+        AdaptiveConcurrencyController c = rateController(g);
+
+        c.configure(ConcurrencyMode.FIXED, 4);
+        assertThat(c.snapshot().rate()).isNull();
+        assertThat(g.limit()).isEqualTo(4);
+
+        c.configure(ConcurrencyMode.ADAPTIVE_RATE, null, null, null, 8.0, null);
+        assertThat(c.snapshot().rate()).isEqualTo(8.0);
+        assertThat(c.snapshot().slowStart()).isTrue();
+        assertThat(g.limit()).isEqualTo(20);
+
+        c.configure(ConcurrencyMode.ADAPTIVE_RATE, 6, null, null, null, 5_000L);
+        assertThat(g.limit()).isEqualTo(6);                 // in-flight cap
+        assertThat(c.snapshot().latencyThresholdMs()).isEqualTo(5_000);
+    }
+
     private void succeed(int count, long latencyMs) {
         for (int i = 0; i < count; i++) {
             controller.onSuccess(latencyMs);
@@ -192,6 +287,6 @@ class AdaptiveConcurrencyControllerTest {
 
     private static ConcurrencyProperties props(ConcurrencyMode mode) {
         return new ConcurrencyProperties(mode, 1, 20, 1, 0.5, 0.75, THRESHOLD_MS, WINDOW, COOLDOWN_MS,
-                DecreaseRounding.CEIL, false);
+                DecreaseRounding.CEIL, false, null);
     }
 }

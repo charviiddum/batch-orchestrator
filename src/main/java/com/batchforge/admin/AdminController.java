@@ -30,8 +30,12 @@ import org.springframework.web.bind.annotation.RestController;
 @ConditionalOnProperty(prefix = "batchforge.admin", name = "enabled", havingValue = "true", matchIfMissing = true)
 public class AdminController {
 
+    /**
+     * @param limit       FIXED: in-flight limit; ADAPTIVE: starting limit; ADAPTIVE_RATE: in-flight cap
+     * @param rate        ADAPTIVE_RATE: starting rate in requests/second (restarts slow start)
+     */
     public record ConcurrencyUpdate(ConcurrencyMode mode, Integer limit, DecreaseRounding decreaseRounding,
-                                    Boolean pauseOnRetryAfter) {
+                                    Boolean pauseOnRetryAfter, Double rate, Long latencyThresholdMs) {
     }
 
     private final AdaptiveConcurrencyController concurrency;
@@ -57,7 +61,14 @@ public class AdminController {
         if (update.limit() != null && update.limit() < 1) {
             throw new ValidationException("limit must be >= 1");
         }
-        concurrency.configure(update.mode(), update.limit(), update.decreaseRounding(), update.pauseOnRetryAfter());
+        if (update.rate() != null && !(update.rate() > 0)) {
+            throw new ValidationException("rate must be > 0");
+        }
+        if (update.latencyThresholdMs() != null && update.latencyThresholdMs() < 1) {
+            throw new ValidationException("latencyThresholdMs must be >= 1");
+        }
+        concurrency.configure(update.mode(), update.limit(), update.decreaseRounding(), update.pauseOnRetryAfter(),
+                update.rate(), update.latencyThresholdMs());
         return concurrency.snapshot();
     }
 

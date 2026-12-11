@@ -116,6 +116,28 @@ class AdaptiveConcurrencyAndMetricsIntegrationTest extends AbstractIntegrationTe
     }
 
     @Test
+    void rateModeIsVisibleInTheAdminApiAndJobMetrics() throws Exception {
+        mvc.perform(put("/api/v1/admin/concurrency").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"mode\":\"ADAPTIVE_RATE\",\"rate\":7.5,\"latencyThresholdMs\":3000}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.mode").value("ADAPTIVE_RATE"))
+                .andExpect(jsonPath("$.rate").value(7.5))
+                .andExpect(jsonPath("$.slowStart").value(true))
+                .andExpect(jsonPath("$.latencyThresholdMs").value(3000));
+
+        UUID jobId = submit(jsonl(1));
+        mvc.perform(get("/api/v1/jobs/{id}/metrics", jobId))
+                .andExpect(jsonPath("$.instanceConcurrency.rate").value(7.5));
+
+        mvc.perform(put("/api/v1/admin/concurrency").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"mode\":\"ADAPTIVE_RATE\",\"rate\":-1}"))
+                .andExpect(status().isBadRequest());
+        mvc.perform(put("/api/v1/admin/concurrency").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"mode\":\"FIXED\",\"limit\":4}"))
+                .andExpect(jsonPath("$.rate").doesNotExist());
+    }
+
+    @Test
     void adminApiSwitchesModesAndReconfiguresAtRuntime() throws Exception {
         mvc.perform(put("/api/v1/admin/concurrency").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"mode\":\"FIXED\",\"limit\":3,\"pauseOnRetryAfter\":true}"))
@@ -152,7 +174,7 @@ class AdaptiveConcurrencyAndMetricsIntegrationTest extends AbstractIntegrationTe
 
         mvc.perform(post("/api/v1/admin/reset"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.concurrency.mode").value("ADAPTIVE"))
+                .andExpect(jsonPath("$.concurrency.mode").value("ADAPTIVE_RATE"))
                 .andExpect(jsonPath("$.retry.honorRetryAfter").value(true))
                 .andExpect(jsonPath("$.concurrency.pauseOnRetryAfter").value(true));   // application.yml default
     }

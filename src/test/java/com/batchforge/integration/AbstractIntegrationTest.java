@@ -23,17 +23,13 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.testcontainers.containers.PostgreSQLContainer;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /**
- * Integration tests run against a real PostgreSQL 16.
- *
- * <p>By default a Testcontainers PostgreSQL is started (requires Docker). To use an existing database
- * instead (e.g. in CI or a sandbox without Docker), set {@code BATCHFORGE_TEST_DB_URL},
- * {@code BATCHFORGE_TEST_DB_USER} and {@code BATCHFORGE_TEST_DB_PASSWORD}. The tests TRUNCATE all tables.
+ * Integration tests run against a real PostgreSQL 16 ({@link TestDatabase}: Testcontainers by default, or an
+ * existing database via {@code BATCHFORGE_TEST_DB_URL}). The tests TRUNCATE all tables.
  *
  * <p>Background workers and schedulers are disabled; tests drive {@link Worker#processNext} directly so
  * every interleaving is deterministic.
@@ -48,29 +44,12 @@ public abstract class AbstractIntegrationTest {
 
     protected static final String TEST_WORKER = "test-worker";
 
-    private static final String EXTERNAL_URL = System.getenv("BATCHFORGE_TEST_DB_URL");
-    private static final PostgreSQLContainer<?> POSTGRES;
-
-    static {
-        if (EXTERNAL_URL == null || EXTERNAL_URL.isBlank()) {
-            POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
-            POSTGRES.start();
-        } else {
-            POSTGRES = null;
-        }
-    }
-
     @DynamicPropertySource
     static void datasource(DynamicPropertyRegistry registry) {
-        if (POSTGRES != null) {
-            registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
-            registry.add("spring.datasource.username", POSTGRES::getUsername);
-            registry.add("spring.datasource.password", POSTGRES::getPassword);
-        } else {
-            registry.add("spring.datasource.url", () -> EXTERNAL_URL);
-            registry.add("spring.datasource.username", () -> envOr("BATCHFORGE_TEST_DB_USER", "batchforge"));
-            registry.add("spring.datasource.password", () -> envOr("BATCHFORGE_TEST_DB_PASSWORD", "batchforge"));
-        }
+        registry.add("spring.datasource.url", TestDatabase::url);
+        registry.add("spring.datasource.username", TestDatabase::username);
+        registry.add("spring.datasource.password", TestDatabase::password);
+        registry.add("spring.datasource.hikari.maximum-pool-size", () -> "12");
     }
 
     @Autowired
@@ -162,10 +141,5 @@ public abstract class AbstractIntegrationTest {
 
     protected BigDecimal jobMoney(UUID jobId, String column) {
         return jdbc.queryForObject("SELECT " + column + " FROM jobs WHERE id = ?", BigDecimal.class, jobId);
-    }
-
-    private static String envOr(String name, String fallback) {
-        String value = System.getenv(name);
-        return value == null || value.isBlank() ? fallback : value;
     }
 }

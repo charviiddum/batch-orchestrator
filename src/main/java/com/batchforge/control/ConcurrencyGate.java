@@ -107,6 +107,19 @@ public class ConcurrencyGate {
         }
     }
 
+    /** Blocks while a pause is in effect (used after waiting for a rate token, which may outlast a new pause). */
+    public void awaitPauseEnd() throws InterruptedException {
+        lock.lockInterruptibly();
+        try {
+            long left;
+            while ((left = pausedUntilNanos - nanoClock.getAsLong()) > 0) {
+                changed.awaitNanos(left);
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
     /** Lifts any pause immediately and zeroes the pause counter (used when the configuration is reset). */
     public void clearPause() {
         lock.lock();

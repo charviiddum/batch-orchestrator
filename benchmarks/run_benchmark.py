@@ -12,6 +12,8 @@ Usage:
     python3 benchmarks/run_benchmark.py --tasks 300          # quick run
     python3 benchmarks/run_benchmark.py --repeat 3           # mean +/- sd per scenario
     python3 benchmarks/run_benchmark.py --only adaptive_ceil,fixed2_tuned
+    python3 benchmarks/run_benchmark.py --only v3 --repeat 3      # rate-based AIMD vs the v2 strategies
+    python3 benchmarks/run_benchmark.py --real-model llama3.2:1b # real model via Ollama (see docs/experiments.md)
     python3 benchmarks/run_benchmark.py --plot-only benchmarks/results/<run-dir>
     caffeinate -i python3 benchmarks/run_benchmark.py ...  # macOS: keep the machine awake (see below)
 
@@ -91,11 +93,45 @@ SCENARIOS = [
      "retry": BACKOFF_RETRY},
 ]
 
+# v3: AIMD on the request RATE (ADAPTIVE_RATE) instead of the in-flight count
+SCENARIOS += [
+    {"name": "rate_adaptive_pause", "group": "steady", "label": "AIMD rate + provider pause",
+     "concurrency": {"mode": "ADAPTIVE_RATE", "rate": 5.0, "pauseOnRetryAfter": True}, "retry": BACKOFF_RETRY},
+    {"name": "rate_adaptive", "group": "steady", "label": "AIMD rate",
+     "concurrency": {"mode": "ADAPTIVE_RATE", "rate": 5.0}, "retry": BACKOFF_RETRY},
+    {"name": "step_rate_pause", "group": "step", "label": "AIMD rate + provider pause",
+     "mock": {"rateLimitPerSecond": 20}, "step": {"atFraction": 0.4, "rateLimitPerSecond": 5},
+     "concurrency": {"mode": "ADAPTIVE_RATE", "rate": 5.0, "pauseOnRetryAfter": True}, "retry": BACKOFF_RETRY},
+    {"name": "step_rate", "group": "step", "label": "AIMD rate",
+     "mock": {"rateLimitPerSecond": 20}, "step": {"atFraction": 0.4, "rateLimitPerSecond": 5},
+     "concurrency": {"mode": "ADAPTIVE_RATE", "rate": 5.0}, "retry": BACKOFF_RETRY},
+]
+
+
+def real_scenarios(latency_threshold_ms: int) -> list[dict]:
+    """Against a real model server the bottleneck is the server's own queue: latency grows with load."""
+    lt = {"latencyThresholdMs": latency_threshold_ms}
+    return [
+        {"name": "real_fixed1", "group": "real", "label": "Fixed 1",
+         "concurrency": {"mode": "FIXED", "limit": 1}, "retry": BACKOFF_RETRY},
+        {"name": "real_fixed4", "group": "real", "label": "Fixed 4",
+         "concurrency": {"mode": "FIXED", "limit": 4}, "retry": BACKOFF_RETRY},
+        {"name": "real_fixed16", "group": "real", "label": "Fixed 16",
+         "concurrency": {"mode": "FIXED", "limit": 16}, "retry": BACKOFF_RETRY},
+        {"name": "real_adaptive", "group": "real", "label": "AIMD concurrency",
+         "concurrency": {"mode": "ADAPTIVE", "limit": 2, **lt}, "retry": BACKOFF_RETRY},
+        {"name": "real_rate", "group": "real", "label": "AIMD rate",
+         "concurrency": {"mode": "ADAPTIVE_RATE", "rate": 1.0, **lt}, "retry": BACKOFF_RETRY},
+    ]
+
+
 # Named subsets for --only.
 SETS = {
     "v1": "fixed16_immediate,fixed16_backoff,fixed2_tuned,adaptive_floor,adaptive_ceil,step_fixed4,step_adaptive",
     "v2": "fixed16_backoff,fixed16_backoff_pause,adaptive_ceil,adaptive_ceil_pause,"
           "step_fixed4,step_fixed4_pause,step_adaptive,step_adaptive_pause",
+    "v3": "fixed16_backoff_pause,adaptive_ceil_pause,rate_adaptive_pause,rate_adaptive,"
+          "step_fixed4,step_adaptive_pause,step_rate_pause,step_rate",
 }
 
 TERMINAL = {"COMPLETED", "COMPLETED_WITH_ERRORS", "FAILED"}
@@ -164,14 +200,17 @@ def run_scenario(api: Api, sc: dict, dataset: Path, args, repeat: int):
     api.put("/admin/retry", sc["retry"])
     api.put("/admin/concurrency", {"pauseOnRetryAfter": False, **sc["concurrency"]})
 
-    job = api.submit(dataset, {
+    fields = {
         "name": f"bench-{sc['name']}-{repeat}",
-        "model": "mock-gpt",
+        "model": args.real_model or "mock-gpt",
         "maxBudgetUsd": "1000",
         "maxConcurrency": "20",
         "maxAttempts": str(args.max_attempts),
         "cacheEnabled": "false",
-    })
+    }
+    if args.real_model:
+        fields["maxOutputTokens"] = str(args.max_output_tokens)
+    job = api.submit(dataset, fields)
     job_id = job["jobId"]
     total = job["totalTasks"]
     print(f"  job {job_id} ({total} tasks)", flush=True)
@@ -188,6 +227,7 @@ def run_scenario(api: Api, sc: dict, dataset: Path, args, repeat: int):
             "completed": status["completedTasks"], "failed": status["failedTasks"],
             "running": status["runningTasks"], "retryWait": status["retryWaitTasks"],
             "limit": conc["limit"], "inFlight": conc["inFlight"],
+            "rate": conc.get("rate") if conc.get("rate") is not None else "",
             "rateLimitSignals": conc["rateLimitSignals"],
         })
         if sc.get("step") and step_at is None and done >= sc["step"]["atFraction"] * total:
@@ -287,16 +327,28 @@ def fmt(value, key):
     return f"{value:,.1f}" if key != "throughputTasksPerSec" else f"{value:.2f}"
 
 
+GROUP_ORDER = ("steady", "step", "real")
+
+
+def group_title(group: str, meta: dict) -> str:
+    if group == "steady":
+        return f"Steady provider limit: {meta.get('baseMock', BASE_MOCK)['rateLimitPerSecond']:g} req/s"
+    if group == "step":
+        return "Provider limit drops 20 → 5 req/s after 40% of the job"
+    return f"Real model: {meta.get('realModel')} (max {meta.get('maxOutputTokens')} output tokens)"
+
+
 def write_markdown(path: Path, agg: list[dict], meta: dict):
     lines = [f"# Benchmark results ({meta['startedAt']})", "",
              f"- Tasks per run: {meta['tasks']}; repeats: {meta['repeat']}; dataset: `{meta['dataset']}`",
-             f"- Mock provider: {json.dumps(BASE_MOCK)}",
+             (f"- Real model `{meta['realModel']}` through the OpenAI-compatible provider"
+              if meta.get("realModel") else f"- Mock provider: {json.dumps(BASE_MOCK)}"),
              "- Cache disabled for every run. Values are means; ± is the sample standard deviation when repeat > 1.",
              "- Completion time is measured by the benchmark client; runs where the server's clock disagreed by "
              "more than 2 s (machine sleep) are marked with ⚠.",
              ""]
-    for group, title in (("steady", "Steady provider limit: 10 req/s"),
-                         ("step", "Provider limit drops 20 → 5 req/s after 40% of the job")):
+    for group in GROUP_ORDER:
+        title = group_title(group, meta)
         rows = [a for a in agg if a["group"] == group]
         if not rows:
             continue
@@ -333,6 +385,7 @@ def _style(ax):
 
 
 def plot(run_dir: Path):
+    """Per group: <group>_comparison.png (bars) and <group>_timeline.png (progress, in-flight limit, rate)."""
     try:
         import matplotlib
         matplotlib.use("Agg")
@@ -343,105 +396,104 @@ def plot(run_dir: Path):
               f"python3 benchmarks/run_benchmark.py --plot-only {run_dir}")
         return
 
-    agg = aggregate(read_csv(run_dir / "runs.csv"))
+    config = json.loads((run_dir / "config.json").read_text())
+    rows = read_csv(run_dir / "runs.csv")
+    agg = aggregate(rows)
     series = read_csv(run_dir / "timeseries.csv")
-    color = {}
-    for group in ("steady", "step"):
-        members = [a["scenario"] for a in agg if a["group"] == group]
-        if len(members) > len(SERIES):
-            sys.exit(f"{len(members)} scenarios in group '{group}': more than {len(SERIES)} colours; use --only")
-        color.update({name: SERIES[i] for i, name in enumerate(members)})
+    modes = {sc["name"]: sc["concurrency"]["mode"] for sc in config["scenarios"]}
+    first_runs = {r["scenario"]: r for r in rows if r["repeat"] == "0"}
     plt.rcParams.update({"font.size": 10, "axes.titlesize": 11, "axes.titleweight": "bold",
                          "axes.titlecolor": INK, "axes.labelcolor": INK_MUTED})
 
-    # 1. Steady-state comparison: three single-measure bar charts (no dual axes).
-    steady = [a for a in agg if a["group"] == "steady"]
-    if steady:
+    for group in GROUP_ORDER:
+        members = [a for a in agg if a["group"] == group]
+        if not members:
+            continue
+        if len(members) > len(SERIES):
+            print(f"{len(members)} scenarios in group '{group}' exceed {len(SERIES)} colours; skipping its charts")
+            continue
+        # colour follows the scenario, in fixed slot order within the group (never cycled)
+        color = {a["scenario"]: SERIES[i] for i, a in enumerate(members)}
+        label = {a["scenario"]: a["label"] for a in members}
+        title = group_title(group, config)
+
+        # ---- comparison bars: one measure per panel (no dual axes)
         panels = [("completionSeconds", "Completion time (s), lower is better", False),
                   ("throughputTasksPerSec", "Throughput (tasks/s), higher is better", False),
                   ("rateLimited429", "HTTP 429 responses (log scale)", True)]
-        fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
-        labels = [a["label"] for a in steady]
-        for ax, (key, title, log) in zip(axes, panels):
-            values = [a[key] or 0 for a in steady]
-            errors = [a[key + "Sd"] for a in steady] if any(a["n"] > 1 for a in steady) else None
-            ys = range(len(steady))
+        fig, axes = plt.subplots(1, 3, figsize=(15, 0.75 * len(members) + 1.8))
+        ys = list(range(len(members)))
+        for ax, (key, panel_title, log) in zip(axes, panels):
+            values = [a[key] or 0 for a in members]
+            errors = [a[key + "Sd"] for a in members] if any(a["n"] > 1 for a in members) else None
             ax.barh(ys, [max(v, 0.5) if log else v for v in values], xerr=errors, height=0.6,
-                    color=[color[a["scenario"]] for a in steady], edgecolor="white", linewidth=2,
+                    color=[color[a["scenario"]] for a in members], edgecolor="white", linewidth=2,
                     error_kw={"ecolor": INK_MUTED, "elinewidth": 1})
-            ax.set_yticks(list(ys), labels if ax is axes[0] else [""] * len(labels), color=INK)
+            ax.set_yticks(ys, [a["label"] for a in members] if ax is axes[0] else [""] * len(members), color=INK)
             ax.invert_yaxis()
             if log:
                 ax.set_xscale("log")
-            ax.set_title(title, loc="left")
+            ax.set_title(panel_title, loc="left")
             for y, v in zip(ys, values):
                 ax.text(max(v, 0.5) if log else v, y, "  " + fmt(v, key), va="center", fontsize=9, color=INK)
             _style(ax)
             ax.grid(axis="y", visible=False)
             ax.grid(axis="x", color=GRID, linewidth=0.8)
             ax.margins(x=0.25)
-        fig.suptitle("Steady provider limit (10 req/s): fixed vs adaptive concurrency", x=0.01, ha="left",
-                     fontweight="bold", color=INK)
+        fig.suptitle(title, x=0.01, ha="left", fontweight="bold", color=INK)
         fig.tight_layout()
-        fig.savefig(run_dir / "steady_comparison.png", dpi=150)
+        fig.savefig(run_dir / f"{group}_comparison.png", dpi=150)
         plt.close(fig)
 
-    # 2. Concurrency limit over time, steady group (first repeat of each scenario).
-    def lines(scenarios, key):
-        out = {}
-        for s in series:
-            if s["scenario"] in scenarios and s["repeat"] == "0":
-                out.setdefault(s["scenario"], ([], []))
-                out[s["scenario"]][0].append(float(s["t"]))
-                out[s["scenario"]][1].append(float(s[key]))
-        return out
+        # ---- timeline (first repeat): progress, in-flight limit (ADAPTIVE), rate (ADAPTIVE_RATE)
+        def lines(names, key):
+            out = {}
+            for row in series:
+                if row["scenario"] in names and row["repeat"] == "0" and row.get(key, "") != "":
+                    xs, vs = out.setdefault(row["scenario"], ([], []))
+                    xs.append(float(row["t"]))
+                    vs.append(float(row[key]))
+            return out
 
-    def draw(ax, data, ylabel, step_line=None):
-        for name, (xs, ys) in data.items():
-            label = next(a["label"] for a in agg if a["scenario"] == name)
-            ax.step(xs, ys, where="post", linewidth=2, color=color[name], label=label)
-        if step_line is not None:
-            ax.axvline(step_line, color=INK_MUTED, linewidth=1, linestyle="--")
-            ax.text(step_line, ax.get_ylim()[1], " provider limit drops", color=INK_MUTED, fontsize=9, va="top")
-        ax.set_ylabel(ylabel)
-        ax.yaxis.set_major_locator(MaxNLocator(integer=True))
-        _style(ax)
+        names = [a["scenario"] for a in members]
+        adaptive = [n for n in names if modes.get(n) == "ADAPTIVE"]
+        rated = [n for n in names if modes.get(n) == "ADAPTIVE_RATE"]
+        panel_specs = [("completed", names, "tasks completed")]
+        if adaptive:
+            panel_specs.append(("limit", adaptive, "in-flight limit (AIMD concurrency)"))
+        if rated:
+            panel_specs.append(("rate", rated, "client rate, req/s (AIMD rate)"))
+        steps = [float(first_runs[n]["stepAtSeconds"]) for n in names
+                 if first_runs.get(n, {}).get("stepAtSeconds") not in (None, "")]
+        step_at = statistics.mean(steps) if steps else None
 
-    config = json.loads((run_dir / "config.json").read_text())
-    adaptive = {sc["name"] for sc in config["scenarios"] if sc["concurrency"]["mode"] == "ADAPTIVE"}
-    steady_adaptive = {a["scenario"] for a in steady} & adaptive
-    if steady_adaptive:
-        mock = {**config["baseMock"]}
-        ideal = mock["rateLimitPerSecond"] * mock["latencyMeanMs"] / 1000.0
-        fig, ax = plt.subplots(figsize=(11, 4.2))
-        draw(ax, lines(steady_adaptive, "limit"), "in-flight limit")
-        ax.axhline(ideal, color=INK_MUTED, linewidth=1, linestyle="--")
-        ax.text(ax.get_xlim()[1], ideal, f" rate limit x mean latency = {ideal:g}", color=INK_MUTED, fontsize=9,
-                va="bottom", ha="right")
-        ax.set_ylim(0, max(ax.get_ylim()[1], ideal + 1))
-        ax.set_xlabel("seconds since submission")
-        ax.set_title("AIMD in-flight limit over time (steady 10 req/s)", loc="left")
-        ax.legend(frameon=False, fontsize=9, ncol=3, loc="upper left", bbox_to_anchor=(0, -0.18))
+        fig, axes = plt.subplots(len(panel_specs), 1, figsize=(11, 3.2 * len(panel_specs) + 0.6), sharex=True,
+                                 squeeze=False)
+        for ax, (key, members_for_panel, ylabel) in zip(axes[:, 0], panel_specs):
+            for name, (xs, vs) in lines(set(members_for_panel), key).items():
+                ax.step(xs, vs, where="post", linewidth=2, color=color[name], label=label[name])
+            if key == "rate" and group == "steady":
+                limit = config.get("baseMock", BASE_MOCK)["rateLimitPerSecond"]
+                ax.axhline(limit, color=INK_MUTED, linewidth=1, linestyle="--")
+                ax.text(ax.get_xlim()[1], limit, f"provider limit {limit:g} req/s ", color=INK_MUTED, fontsize=9,
+                        va="bottom", ha="right")
+            if key == "rate" and group == "step" and step_at is not None:
+                x_end = ax.get_xlim()[1]
+                ax.hlines([20, 5], [0, step_at], [step_at, x_end], colors=INK_MUTED, linewidth=1,
+                          linestyles="--")
+                ax.text(x_end, 5, "provider limit ", color=INK_MUTED, fontsize=9, va="bottom", ha="right")
+            if step_at is not None:
+                ax.axvline(step_at, color=INK_MUTED, linewidth=1, linestyle=":")
+            ax.set_ylabel(ylabel)
+            if key != "completed":
+                ax.yaxis.set_major_locator(MaxNLocator(integer=(key == "limit")))
+                ax.set_ylim(bottom=0)
+            _style(ax)
+            ax.legend(frameon=False, fontsize=9, loc="upper left")
+        axes[0, 0].set_title(title + (" (dotted line: provider limit drops)" if step_at else ""), loc="left")
+        axes[-1, 0].set_xlabel("seconds since submission")
         fig.tight_layout()
-        fig.savefig(run_dir / "steady_concurrency.png", dpi=150)
-        plt.close(fig)
-
-    # 3. Step change: progress and limit, stacked panels sharing the time axis.
-    step = [a for a in agg if a["group"] == "step"]
-    if step:
-        runs = {r["scenario"]: r for r in read_csv(run_dir / "runs.csv") if r["repeat"] == "0"}
-        step_times = [float(runs[a["scenario"]]["stepAtSeconds"]) for a in step
-                      if runs.get(a["scenario"], {}).get("stepAtSeconds")]
-        step_line = statistics.mean(step_times) if step_times else None
-        fig, (top, bottom) = plt.subplots(2, 1, figsize=(11, 7), sharex=True)
-        names = {a["scenario"] for a in step}
-        draw(top, lines(names, "completed"), "tasks completed", step_line)
-        top.set_title("Provider limit drops 20 → 5 req/s after 40% of the job", loc="left")
-        top.legend(frameon=False, fontsize=9, loc="upper left")
-        draw(bottom, lines(names, "limit"), "in-flight limit", step_line)
-        bottom.set_xlabel("seconds since submission")
-        fig.tight_layout()
-        fig.savefig(run_dir / "step_change.png", dpi=150)
+        fig.savefig(run_dir / f"{group}_timeline.png", dpi=150)
         plt.close(fig)
 
     print(f"Charts written to {run_dir}")
@@ -450,18 +502,56 @@ def plot(run_dir: Path):
 # ---------------------------------------------------------------------------------------------- main
 
 
+def warm_up(api: Api, dataset: Path, args):
+    """Real models load lazily (seconds): run a tiny job first so the first scenario is not penalised."""
+    lines = [l for l in dataset.read_text().splitlines() if l.strip()][:2]
+    tmp = dataset.with_name("warmup.jsonl")
+    tmp.write_text("\n".join(lines) + "\n")
+    try:
+        api.post("/admin/reset")
+        job = api.submit(tmp, {"name": "bench-warmup", "model": args.real_model, "maxBudgetUsd": "1000",
+                               "maxOutputTokens": str(args.max_output_tokens), "cacheEnabled": "false",
+                               "maxAttempts": "2"})
+    except RuntimeError as e:
+        if "unsupported model" in str(e):
+            sys.exit(f"The app has no real provider enabled for '{args.real_model}'. Restart it with "
+                     "OPENAI_ENABLED=true (see docs/experiments.md, 'Real model').")
+        raise
+    finally:
+        tmp.unlink()
+    deadline = time.monotonic() + 300
+    print(f"Warming up {args.real_model} ...", flush=True)
+    while time.monotonic() < deadline:
+        status = api.get(f"/jobs/{job['jobId']}")
+        if status["status"] in TERMINAL:
+            if status["failedTasks"]:
+                failed = api.get(f"/jobs/{job['jobId']}/tasks?status=DEAD_LETTER")["items"]
+                sys.exit(f"Warm-up failed: {failed[0]['lastError'] if failed else 'unknown error'}. "
+                         "Is Ollama running and the model pulled?")
+            print("  model ready\n", flush=True)
+            return
+        time.sleep(1)
+    sys.exit("Warm-up did not finish within 5 minutes.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--base-url", default="http://localhost:8080/api/v1")
     parser.add_argument("--dataset", default="samples/prompts.jsonl")
-    parser.add_argument("--tasks", type=int, default=1000, help="use the first N lines of the dataset")
+    parser.add_argument("--tasks", type=int, default=None,
+                        help="use the first N lines of the dataset (default 1000; 100 with --real-model)")
     parser.add_argument("--repeat", type=int, default=1)
-    parser.add_argument("--only", default="", help="comma-separated scenario names, or a set: v1, v2")
+    parser.add_argument("--only", default="", help="comma-separated scenario names, or a set: v1, v2, v3")
     parser.add_argument("--max-attempts", type=int, default=10)
     parser.add_argument("--sample-interval", type=float, default=0.5)
     parser.add_argument("--timeout", type=float, default=900, help="seconds per scenario")
     parser.add_argument("--out", default="benchmarks/results")
     parser.add_argument("--plot-only", metavar="RUN_DIR")
+    parser.add_argument("--real-model", metavar="MODEL",
+                        help="benchmark a real model through the OpenAI-compatible provider (e.g. llama3.2:1b)")
+    parser.add_argument("--max-output-tokens", type=int, default=64, help="with --real-model")
+    parser.add_argument("--latency-threshold-ms", type=int, default=2000,
+                        help="with --real-model: latency above which the adaptive modes back off")
     args = parser.parse_args()
 
     if args.plot_only:
@@ -472,15 +562,23 @@ def main():
     try:
         api.get("/health")
     except Exception as e:  # noqa: BLE001
-        sys.exit(f"BatchForge is not reachable at {args.base_url} ({e}). Start it with: docker compose up -d")
+        sys.exit(f"BatchForge is not reachable at {args.base_url} ({e}). Start it with: docker compose up -d "
+                 "and wait until /api/v1/health answers.")
 
-    scenarios = SCENARIOS
+    if args.real_model:
+        available = real_scenarios(args.latency_threshold_ms)
+        default_tasks = 100
+    else:
+        available = SCENARIOS
+        default_tasks = 1000
+    scenarios = available
     if args.only:
         wanted = {s.strip() for s in SETS.get(args.only, args.only).split(",")}
-        unknown = wanted - {s["name"] for s in SCENARIOS}
+        unknown = wanted - {s["name"] for s in available}
         if unknown:
             sys.exit(f"Unknown scenario(s): {', '.join(sorted(unknown))}")
-        scenarios = [s for s in SCENARIOS if s["name"] in wanted]
+        scenarios = [s for s in available if s["name"] in wanted]
+    tasks = args.tasks or default_tasks
 
     if sys.platform == "darwin":
         print("Tip: run under `caffeinate -i` so the Mac cannot sleep mid-run (it corrupts timings).\n", flush=True)
@@ -488,12 +586,16 @@ def main():
     started = datetime.now()
     run_dir = Path(args.out) / started.strftime("%Y%m%d-%H%M%S")
     run_dir.mkdir(parents=True, exist_ok=True)
-    lines = [l for l in Path(args.dataset).read_text().splitlines() if l.strip()][: args.tasks]
+    lines = [l for l in Path(args.dataset).read_text().splitlines() if l.strip()][:tasks]
     dataset = run_dir / "dataset.jsonl"
     dataset.write_text("\n".join(lines) + "\n")
     meta = {"startedAt": started.isoformat(timespec="seconds"), "tasks": len(lines), "repeat": args.repeat,
-            "dataset": args.dataset, "baseMock": BASE_MOCK, "scenarios": scenarios}
+            "dataset": args.dataset, "baseMock": BASE_MOCK, "scenarios": scenarios,
+            "realModel": args.real_model, "maxOutputTokens": args.max_output_tokens if args.real_model else None}
     (run_dir / "config.json").write_text(json.dumps(meta, indent=2))
+
+    if args.real_model:
+        warm_up(api, dataset, args)
 
     rows, samples, events = [], [], []
     try:

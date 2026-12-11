@@ -54,7 +54,7 @@ batchforge:
   # AIMD controller for the instance-wide in-flight limit (see AdaptiveConcurrencyController).
   # Starts at worker.initial-concurrency; max is also capped by worker.pool-size.
   concurrency:
-    mode: ADAPTIVE                 # ADAPTIVE | FIXED (switchable at runtime: PUT /api/v1/admin/concurrency)
+    mode: ADAPTIVE_RATE            # ADAPTIVE_RATE | ADAPTIVE | FIXED (switch at runtime: PUT /api/v1/admin/concurrency)
     min: 1
     max: 20
     additive-increase: 1
@@ -67,6 +67,18 @@ batchforge:
     # A 429 with Retry-After pauses ALL dispatch until it expires. Benchmark v2: 39-261x fewer 429s for 3-9% longer
     # completion against the mock. Set false only for providers whose Retry-After is known to be very conservative.
     pause-on-retry-after: true
+    # ADAPTIVE_RATE: AIMD on requests/second with slow start; parameters chosen with docs/simulation
+    rate:
+      initial: 5.0
+      min: 0.5
+      max: 200.0
+      additive-increase: 0.5       # req/s added per healthy window (after slow start)
+      window: 10                   # successes per observation window
+      decrease-factor: 0.75        # on 429: rate <= rate x 0.75 ...
+      measured-factor: 0.95        # ... and <= (non-429 responses in the last second) x 0.95
+      cooldown-ms: 1000
+      burst-seconds: 0.2           # client bucket capacity, in seconds of the current rate
+      slow-start: true
 
   retry:
     base-delay-ms: 1000

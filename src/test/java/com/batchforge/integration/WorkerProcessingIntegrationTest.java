@@ -119,6 +119,41 @@ class WorkerProcessingIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
+    void resultsExportAsJsonlInInputOrderIncludingFailures() throws Exception {
+        String data = """
+                {"id":"a","prompt":"first"}
+                {"id":"b","prompt":"this is __POISON__"}
+                {"id":"c","prompt":"third"}
+                """;
+        UUID jobId = submit(data);
+        drain();
+
+        String body = mvc.perform(get("/api/v1/jobs/{id}/results.jsonl", jobId))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.header()
+                        .string("Content-Disposition", org.hamcrest.Matchers.containsString(".jsonl")))
+                .andReturn().getResponse().getContentAsString();
+
+        List<String> lines = body.lines().toList();
+        assertThat(lines).hasSize(3);
+        var first = mapper.readTree(lines.get(0));
+        var poison = mapper.readTree(lines.get(1));
+        assertThat(first.get("id").asText()).isEqualTo("a");
+        assertThat(first.get("status").asText()).isEqualTo("SUCCEEDED");
+        assertThat(first.get("output").asText()).contains("first");
+        assertThat(first.get("error").isNull()).isTrue();
+        assertThat(first.get("usage").get("outputTokens").asInt()).isPositive();
+        assertThat(first.get("input").get("prompt").asText()).isEqualTo("first");
+        assertThat(poison.get("id").asText()).isEqualTo("b");
+        assertThat(poison.get("status").asText()).isEqualTo("DEAD_LETTER");
+        assertThat(poison.get("output").isNull()).isTrue();
+        assertThat(poison.get("error").asText()).contains("invalid prompt");
+        assertThat(mapper.readTree(lines.get(2)).get("line").asInt()).isEqualTo(3);
+
+        mvc.perform(get("/api/v1/jobs/{id}/results.jsonl", UUID.randomUUID())).andExpect(status().isNotFound());
+    }
+
+    @Test
     void rateLimitedAttemptsDoNotConsumeRetries() throws Exception {
         UUID jobId = submit(jsonl(1), "maxAttempts", "1");
         ClaimedTask task = claimOne();

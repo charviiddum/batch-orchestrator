@@ -1,189 +1,177 @@
 # BatchForge
 
-A fault-tolerant LLM batch-inference orchestrator: Java 21, Spring Boot 3.5, PostgreSQL 16.
+[![CI](https://github.com/YOUR_GITHUB_USERNAME/batchforge/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_GITHUB_USERNAME/batchforge/actions/workflows/ci.yml)
 
-Upload a JSONL file of prompts. BatchForge stores every task in PostgreSQL, runs them through concurrent
-workers that claim with `FOR UPDATE SKIP LOCKED` and hold fenced leases, retries transient failures with
-jittered backoff, dead-letters poison inputs, caches results by SHA-256 request fingerprint, enforces a
-per-job spend cap with transactional reservations, and recovers from worker crashes.
+A fault-tolerant batch runner for LLM inference: Java 21, Spring Boot 3.5, PostgreSQL 16.
 
-Everything runs locally at no cost: the default provider is a configurable mock LLM. Real inference is
-optional through any OpenAI-compatible endpoint, for example a local [Ollama](https://ollama.com).
+Give it a JSONL file of prompts and an OpenAI-compatible endpoint (OpenAI, vLLM, a local Ollama, ...). It runs
+every prompt, survives crashes and restarts without paying twice for finished work, stays under a spending cap,
+adapts its request rate to the provider's limits, and gives you back one JSONL line per input.
 
-## Status
+**Use it when** you have thousands of prompts (evaluations, labelling, synthetic data, backfills), want results
+in minutes rather than a provider batch API's hours, run against a self-hosted model that has no batch API, or
+need a hard budget cap and crash-safe progress. For a single big provider with no time pressure, that provider's
+own batch API is usually cheaper.
 
-| Phase | Scope | State |
+## What it does
+
+- **Durable queue in PostgreSQL**: tasks are claimed with `FOR UPDATE SKIP LOCKED`; any number of instances can
+  share the queue (no Kafka/Redis; see [why](docs/architecture.md)).
+- **Crash safety**: leases with heartbeats and fencing tokens; a killed worker's tasks are requeued, and a worker
+  that lost its lease can never overwrite the new owner's result.
+- **Retries that respect the provider**: jittered exponential backoff, dead-letter for poison inputs, and a 429's
+  Retry-After pauses the whole client, not just the rejected request.
+- **Adaptive rate control**: AIMD on the request rate with slow start finds the provider's limit and follows it
+  when it changes. Three selectable modes (fixed, adaptive concurrency, adaptive rate), switchable at runtime.
+- **Budget cap**: worst-case cost is reserved atomically before every call; jobs pause when the budget runs out
+  and resume when it is raised.
+- **Idempotent result cache**: identical requests (model + rendered prompt + parameters) are never paid for twice.
+- **Observability**: per-job metrics (throughput, p50/p95/p99 latency, 429s, retries, spend), Micrometer gauges,
+  and a JSONL export of every task's outcome.
+- **Evidence**: 140+ tests against a real PostgreSQL, a crash demo, a 3-instance chaos test and reproducible
+  benchmarks with every result written up, including the ones the design lost.
+
+## Quick start (mock provider, no cost)
+
+```bash
+docker compose up --build -d
+until curl -sf localhost:8080/api/v1/health; do sleep 2; done
+
+JOB=$(curl -s -X POST localhost:8080/api/v1/jobs -F "file=@samples/prompts.jsonl" -F "maxBudgetUsd=5" \
+      | sed -E 's/.*"jobId":"([^"]+)".*/\1/')
+curl -s localhost:8080/api/v1/jobs/$JOB                     # progress
+curl -s localhost:8080/api/v1/jobs/$JOB/metrics             # throughput, latency, 429s, spend
+curl -s localhost:8080/api/v1/jobs/$JOB/results.jsonl > results.jsonl
+```
+
+## With a real model (free, local)
+
+```bash
+brew install ollama          # or download from ollama.com
+ollama serve &               # skip if the Ollama app is already running
+ollama pull llama3.2:1b
+
+OPENAI_ENABLED=true docker compose up --build -d
+JOB=$(curl -s -X POST localhost:8080/api/v1/jobs -F "file=@samples/prompts.jsonl" -F "model=llama3.2:1b" \
+      -F "maxOutputTokens=64" -F "maxBudgetUsd=5" | sed -E 's/.*"jobId":"([^"]+)".*/\1/')
+```
+
+Any model name that does not start with `mock` goes to the OpenAI-compatible provider
+(`OPENAI_BASE_URL`, default `http://host.docker.internal:11434/v1`; set `OPENAI_API_KEY` for hosted APIs).
+Costs use `batchforge.pricing` (per model, USD per 1M tokens); local models get the default price, which makes
+the budget a notional cap. Benchmarking a real model: [docs/experiments.md](docs/experiments.md#real-model).
+
+## API
+
+Base URL `http://localhost:8080/api/v1` · Swagger UI at `/swagger-ui.html`
+
+| Method | Path | Purpose |
 |---|---|---|
-| 1 | Project, schema, Docker, health | ✅ implemented |
-| 2 | Job submission, JSONL validation, status/tasks/results APIs | ✅ implemented |
-| 3 | Worker pool, SKIP LOCKED claiming, leases, heartbeat, mock provider | ✅ implemented |
-| 4 | Idempotency, result cache, retries, error classification, lease recovery | ✅ implemented |
-| 6 | Budget reservation / settlement / pause / resume | ✅ implemented (needed by the claim transaction) |
-| 5 | Strict per-job concurrency + AIMD adaptive concurrency controller | ✅ implemented |
-| 7 | Metrics endpoint + admin controls (concurrency mode, retry strategy, mock behaviour) | ✅ implemented |
-| 8 | Benchmark runner: fixed vs adaptive, steady and step-change provider limits | ✅ implemented ([docs/experiments.md](docs/experiments.md)); results pending a run |
+| POST | `/jobs` | create a job from a JSONL upload (multipart, fields below) |
+| GET | `/jobs/{id}` | status and progress (counts computed from the tasks table) |
+| GET | `/jobs/{id}/results.jsonl` | **export**: one line per input line, in order, failures included |
+| GET | `/jobs/{id}/results` | successful results, paginated |
+| GET | `/jobs/{id}/tasks?status=DEAD_LETTER` | tasks, paginated and filterable |
+| GET | `/jobs/{id}/metrics` | throughput, latency percentiles, 429s, retries, outcomes, spend |
+| POST | `/jobs/{id}/pause` · `/resume` | stop / restart claiming new tasks |
+| POST | `/jobs/{id}/budget` | `{"maxBudgetUsd": 10}`; a budget-paused job resumes |
+| GET/PUT | `/admin/concurrency` | mode `FIXED` / `ADAPTIVE` / `ADAPTIVE_RATE`, limit, rate, pause, latency threshold |
+| GET/PUT | `/admin/retry`, `/admin/mock-provider`; POST `/admin/reset` | experiment controls (instance-local) |
+| GET | `/health` | database check |
 
-## Quick start
+| Upload field | Default | Notes |
+|---|---|---|
+| `file` | required | JSONL, one JSON object per line; any invalid line rejects the upload with line numbers |
+| `maxBudgetUsd` | required | job spend cap |
+| `model` | `mock-gpt` | `mock*` uses the built-in mock; anything else the OpenAI-compatible provider |
+| `promptTemplate` | `{{prompt}}` | `{{field}}` placeholders over each JSON line |
+| `maxOutputTokens` | 256 | also the worst-case output used for budget reservations |
+| `maxConcurrency` | 5 | strict per-job in-flight cap, across all instances |
+| `maxAttempts` | 3 | for 5xx/timeouts (429s do not use attempts) |
+| `temperature` | 0 | part of the cache key |
+| `cacheEnabled` | true | reuse results of identical requests |
 
-```bash
-docker compose up --build
+Export line format:
+
+```json
+{"id":"7","line":7,"status":"SUCCEEDED","output":"...","error":null,"attempts":1,
+ "usage":{"inputTokens":12,"outputTokens":80},"costUsd":0.000126,"fromCache":false,"input":{"id":"7","prompt":"..."}}
 ```
 
-```bash
-# submit
-curl -X POST http://localhost:8080/api/v1/jobs \
-  -F "file=@samples/prompts.jsonl" \
-  -F "model=mock-gpt" \
-  -F "maxBudgetUsd=5.00" \
-  -F "maxConcurrency=8"
+## Running several instances
 
-# progress
-curl http://localhost:8080/api/v1/jobs/{jobId}
-
-# results / tasks (paginated; tasks can be filtered by status)
-curl "http://localhost:8080/api/v1/jobs/{jobId}/results?page=0&size=20"
-curl "http://localhost:8080/api/v1/jobs/{jobId}/tasks?status=DEAD_LETTER"
-
-# control
-curl -X POST http://localhost:8080/api/v1/jobs/{jobId}/pause
-curl -X POST http://localhost:8080/api/v1/jobs/{jobId}/resume
-curl -X POST http://localhost:8080/api/v1/jobs/{jobId}/budget \
-  -H 'Content-Type: application/json' -d '{"maxBudgetUsd": 10}'
-```
+All coordination happens in PostgreSQL, so instances need no knowledge of each other.
 
 ```bash
-# metrics: throughput, avg/p50/p95/p99 latency, 429s, retries, outcomes, spend, current concurrency
-curl http://localhost:8080/api/v1/jobs/{jobId}/metrics
-
-# runtime controls (no restart; instance-local; disable with batchforge.admin.enabled=false)
-curl http://localhost:8080/api/v1/admin/concurrency
-curl -X PUT http://localhost:8080/api/v1/admin/concurrency -H 'Content-Type: application/json' \
-  -d '{"mode":"FIXED","limit":10}'            # or {"mode":"ADAPTIVE"}
-curl -X PUT http://localhost:8080/api/v1/admin/mock-provider -H 'Content-Type: application/json' \
-  -d '{"seed":42,"latencyMeanMs":200,"latencyJitterMs":100,"rateLimitPerSecond":10,"retryAfterMs":1000,
-       "transientErrorRate":0.05,"timeoutRate":0.02,"permanentErrorRate":0,"timeoutMs":1500}'
-curl -X PUT http://localhost:8080/api/v1/admin/retry -H 'Content-Type: application/json' \
-  -d '{"baseDelayMs":1000,"maxDelayMs":30000,"honorRetryAfter":true}'
-curl -X POST http://localhost:8080/api/v1/admin/reset   # back to application.yml settings
+docker compose down                         # the cluster uses port 8080 too
+./scripts/chaos-multi-instance.sh           # 3 instances + nginx; kill -9 random instances mid-batch
 ```
 
-Swagger UI: http://localhost:8080/swagger-ui.html
+The chaos script then checks the database: every task finished, none committed twice, one result per
+succeeded task, no budget or concurrency slot leaked, no attempt left open. `MultiInstanceIntegrationTest` runs
+two instances in CI on every push. Per-instance limits (adaptive rate, admin settings) are not shared; see
+[limitations](docs/architecture.md#known-limitations).
 
-Crash-recovery demo (SIGKILLs the app mid-batch, restarts it, and waits for completion):
+## Tests and CI
 
 ```bash
-./scripts/demo-crash-recovery.sh
+mvn test                       # unit + integration tests; Testcontainers starts PostgreSQL (Docker required)
+./scripts/smoke-test.sh        # builds the image, runs a job end to end through Docker Compose
+./scripts/demo-crash-recovery.sh   # kill -9 the app mid-batch and watch it recover
 ```
 
-### Submission parameters (multipart form)
+GitHub Actions runs `mvn verify` and the smoke test on every push. Without Docker, point the tests at an empty
+database: `BATCHFORGE_TEST_DB_URL=jdbc:postgresql://localhost:5432/batchforge_test mvn test` (they truncate it).
 
-| Field | Required | Default | Notes |
-|---|---|---|---|
-| `file` | yes | | JSONL; one JSON object per line |
-| `maxBudgetUsd` | yes | | job spend cap |
-| `model` | | `mock-gpt` | `mock*` → mock provider; others need the OpenAI-compatible provider |
-| `promptTemplate` | | `{{prompt}}` | `{{field}}` placeholders over each JSON line |
-| `maxConcurrency` | | 5 | per-job in-flight cap |
-| `maxAttempts` | | 3 | retries for 5xx/timeouts (429s don't count) |
-| `maxOutputTokens` | | 256 | also the worst-case output used for budget reservations |
-| `temperature` | | 0 | part of the idempotency key |
-| `cacheEnabled` | | true | reuse results of identical requests |
-| `name` | | | free text |
-
-Any invalid line rejects the whole upload with line-numbered errors. Duplicate requests within one upload
-are collapsed and reported as `duplicatesSkipped`.
-
-## Running the tests
-
-Integration tests use a real PostgreSQL. By default they start one with **Testcontainers** (Docker required):
-
-```bash
-mvn test
-```
-
-(Testcontainers is pinned to 1.21.4, the first 1.x release that works with Docker Engine 29 / recent Docker Desktop.)
-
-To use an existing database instead (no Docker), point the tests at an **empty** database; they truncate every table:
-
-```bash
-BATCHFORGE_TEST_DB_URL=jdbc:postgresql://localhost:5432/batchforge_test \
-BATCHFORGE_TEST_DB_USER=batchforge BATCHFORGE_TEST_DB_PASSWORD=batchforge \
-mvn test
-```
-
-What the suite covers:
+Highlights of what the tests prove:
 
 | Test | Proves |
 |---|---|
-| `ConcurrencyAndBudgetIntegrationTest.concurrentWorkersNeverClaimTheSameTask` | 8 threads × 200 tasks: every task is claimed exactly once |
-| `…concurrentReservationsNeverOversubscribeTheBudget` | 8 racing threads reserve exactly what the budget allows |
-| `…reservationIsReleasedExactlyOnceWhenCompletionRacesTheReaper` | each task has exactly one winner; no leaked or double-released reservations |
-| `…budgetExhaustionPausesJobAndBudgetIncreaseResumesIt` | `PAUSED_BUDGET`, spend ≤ cap, and resume after a budget increase |
-| `WorkerProcessingIntegrationTest.crashedWorkerLeaseIsRecoveredAndTaskCompletes` | expired lease → requeued → completed on attempt 2 |
-| `…zombieWorkerCannotCommitAfterLosingLease` | fencing token rejects the stale worker's heartbeat and result |
-| `…ambiguousOutcomeIsResolvedFromCacheWithoutPayingTwice` | a late success is cached and the retry costs no second provider call |
-| `…retriesAreExhaustedIntoDeadLetter`, `…poisonInputsGoStraightToDeadLetter` | retry limits and terminal errors |
-| `…resubmittingIdenticalJobIsServedFromCache` | an identical resubmission makes zero provider calls and costs $0 |
-| `WorkerPoolEndToEndTest` | real background pool, heartbeat, reaper and reconciler with injected failures |
-| `JobApiIntegrationTest` | validation (malformed or empty JSONL, bad parameters), 404s, pagination, pause/resume |
-| `…perJobConcurrencyLimitIsStrictUnderConcurrentClaimers` | 8 racing threads, `maxConcurrency=3`: exactly 3 claims |
-| `AdaptiveConcurrencyControllerTest` | halve on 429 once per cooldown, +1 per healthy window, ×0.75 on slow windows, bounds, FIXED mode, FLOOR vs CEIL rounding |
-| `AdaptiveConcurrencyAndMetricsIntegrationTest` | provider 429s lower the live limit; metrics endpoint; Retry-After causes no busy polling; admin API |
-| `WorkerPoolGateTest` | in-flight work tracks the gate limit as it moves 3 → 8 → 2 |
+| `ConcurrencyAndBudgetIntegrationTest` | 8 racing threads: every task claimed once, budget never oversubscribed, per-job concurrency strict, reservation released exactly once when completion races the reaper |
+| `WorkerProcessingIntegrationTest` | crash recovery, fencing rejects a zombie worker, ambiguous outcome resolved from cache without paying twice, retries, dead-letter, cache reuse, JSONL export |
+| `MultiInstanceIntegrationTest` | two full instances share one queue, one leaves mid-job, no task committed twice |
+| `AdaptiveConcurrencyControllerTest`, `ClientRateLimiterTest` | AIMD on concurrency and on rate: slow start, measured decrease, cooldowns, bounds, Retry-After pause |
+| `WorkerPoolGateTest` | in-flight work follows the gate as it moves; the rate limiter paces calls but not idle polling |
+| `JobApiIntegrationTest`, `AdaptiveConcurrencyAndMetricsIntegrationTest` | validation, 404s, pagination, pause/resume, metrics and admin API |
 
-## Benchmark
+## Benchmarks
 
 ```bash
-docker compose down -v && docker compose up --build -d
 python3 -m venv .venv && source .venv/bin/activate && pip install -r benchmarks/requirements.txt
-python3 benchmarks/run_benchmark.py --tasks 300
+caffeinate -i python3 benchmarks/run_benchmark.py --only v3 --repeat 3     # macOS: keep the machine awake
 ```
 
-Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider limited to 10 req/s). Same session for all rows:
+Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider limited to 10 req/s, same session):
 
 | Strategy | Completion | 429s per 1,000 tasks |
 |---|---:|---:|
 | Fixed 16, backoff, Retry-After per task | 108.0 s | 44,786 |
-| Fixed 16, backoff, Retry-After pauses all dispatch | 110.8 s | 617 |
-| AIMD adaptive | 109.8 s | 986 |
-| **AIMD adaptive + Retry-After pauses all dispatch** (default) | **115.1 s** | **25** |
+| Fixed 16, Retry-After pauses all dispatch | 110.8 s | 617 |
+| AIMD on concurrency | 109.8 s | 986 |
+| AIMD on concurrency + pause | 115.1 s | 25 |
 
-- The adaptive controller matched fixed concurrency 16's speed (within 2%) with 45× fewer 429s, and in v1
-  finished 13.7% faster than the limit calculated from the provider's published rate.
-- Honouring Retry-After for the whole client instead of only the rejected request cut 429s 39–261× for 3–9%
-  more completion time. With both, rejections fell from 44,786 to 25 per 1,000 tasks.
-- When the provider's limit dropped mid-run, a fixed limit finished ~6% faster than adaptive (the needed ~1.2
-  slots cannot be expressed as an integer limit).
+- AIMD matched fixed concurrency 16 within 2% with 45× fewer 429s, and finished 13.7% faster than the limit
+  calculated from the provider's published rate.
+- Honouring Retry-After for the whole client cut 429s 39–261× for 3–9% more time.
+- When the provider's limit dropped mid-run, a fixed limit beat AIMD-on-concurrency by ~6%: the ~1.2 slots
+  needed cannot be expressed as an integer. **AIMD on the request rate** (the default now) was designed against
+  that loss using a model calibrated on these runs; benchmark v3 measures it.
 
-Full methodology, both benchmark runs, charts and caveats: [docs/experiments.md](docs/experiments.md).
+Methodology, all runs, charts, the calibrated simulator and caveats: [docs/experiments.md](docs/experiments.md).
 
 ## Design
 
-See [docs/architecture.md](docs/architecture.md) for the state machine, the claim/lease/fencing protocol,
-the budget table and the limitations. The short version:
+[docs/architecture.md](docs/architecture.md) covers the state machine, the claim/lease/fencing protocol, the
+budget invariant, the concurrency controllers and the limitations. In short:
 
-- **PostgreSQL is the only source of truth.** Workers keep no authoritative state in memory.
-- **Short transactions.** Claim, cache lookup and budget reservation happen in one transaction; the result
-  commit is another. No transaction stays open during a provider call.
-- **Fencing.** Every claim bumps `lease_version`. All later writes for that attempt must match it.
-- **No fake exactly-once.** An expired lease doesn't mean the provider call failed. The reaper charges the
-  attempt's worst-case cost and retries, and a late success is still written to the cache.
-- **Budget cap through reservations.** The cap holds because pre-request reservations are atomic and bounded,
-  not because external spend is transactional.
-
-## Real inference (optional, free)
-
-```bash
-ollama pull llama3.2:1b
-OPENAI_ENABLED=true OPENAI_BASE_URL=http://host.docker.internal:11434/v1 docker compose up --build
-curl -X POST http://localhost:8080/api/v1/jobs -F "file=@samples/small.jsonl" \
-  -F "model=llama3.2:1b" -F "maxBudgetUsd=1"
-```
-
-Local models are priced with `batchforge.pricing.default-price`; set per-model prices in `application.yml`.
+- **PostgreSQL is the only source of truth.** Claim, cache lookup and budget reservation are one short
+  transaction; no transaction stays open during a provider call.
+- **Fencing.** Every claim bumps `lease_version`; all later writes for that attempt must match it.
+- **No fake exactly-once.** An expired lease does not mean the provider call failed: the reaper charges the
+  worst-case cost and retries, and a late success is still written to the cache.
+- **The budget cap holds through reservations,** not because external spend is transactional.
 
 ## Configuration
 
-Everything lives under `batchforge.*` in `src/main/resources/application.yml`: worker pool size, initial
-concurrency, lease/heartbeat/reaper intervals, retry backoff, model prices and the mock provider's failure
-profile (latency, 429 rate limit, transient/timeout/permanent error rates and seed).
+Everything lives under `batchforge.*` in `src/main/resources/application.yml`: worker pool, leases, retry
+backoff, concurrency mode and AIMD parameters, model prices and the mock provider's behaviour.

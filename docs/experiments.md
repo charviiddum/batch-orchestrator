@@ -175,6 +175,76 @@ known to send very conservative Retry-After values.
 - **Rate-based control.** The step test needs ~1.2 requests in flight, which an integer concurrency limit cannot
   express. A client-side token bucket whose *rate* is AIMD-controlled would remove that quantisation.
 
+## v3: AIMD on the request rate
+
+### Why
+v1 and v2 found one scenario the adaptive controller lost: after the provider's limit dropped to 5 req/s, it
+needed ~1.2 requests in flight, which an integer limit cannot express. It spent 85–89% of the time at 1 slot
+(too slow) and probed 2 (rejected). v3 controls a *rate* instead (`ADAPTIVE_RATE`, see
+[architecture](architecture.md#adaptive_rate-aimd-on-the-request-rate-default)).
+
+### Designed with a calibrated model, not by trial and error
+Every benchmark run costs about an hour, so the parameters were chosen with a time-stepped model of the worker
+pool, the database overhead and the mock provider (`docs/simulation/sim.py`). Before using it for design it was
+checked against all ten measured v1/v2 scenarios:
+
+| Scenario | Model (s) | Measured (s) | Error |
+|---|---:|---:|---:|
+| Fixed 16, immediate retry | 106.7 | 106.8 | −0.1% |
+| Fixed 16, backoff | 107.6 | 108.0 | −0.4% |
+| Fixed 2 | 129.1 | 126.0 | +2.4% |
+| AIMD concurrency | 109.3 | 109.8 | −0.4% |
+| Fixed 16 + pause | 111.0 | 110.8 | +0.2% |
+| AIMD concurrency + pause | 116.8 | 115.1 | +1.4% |
+| Step: fixed 4 | 155.8 | 153.2 | +1.7% |
+| Step: AIMD concurrency | 163.3 | 162.0 | +0.8% |
+| Step: fixed 4 + pause | 170.2 | 166.6 | +2.2% |
+| Step: AIMD concurrency + pause | 174.8 | 175.0 | −0.1% |
+
+Completion times match within ±2.4%. The model under-counts 429s when there is no provider pause (it is
+optimistic about how fast a rejected slot returns), so its 429 numbers are only indicative.
+
+A grid search over the rate controller (decrease factor, increase step, window, cooldown, burst, slow start,
+measured decrease, pause) showed plain rate-AIMD still losing to fixed 4 by ~1% because it climbed from 5 to
+20 req/s too slowly. Slow start plus a decrease to the measured accepted rate fixed both phases.
+`python3 docs/simulation/compare_strategies.py` reproduces the comparison (5 seeds):
+
+| Strategy (model) | Step (s) | Step 429s | Steady (s) | Steady 429s |
+|---|---:|---:|---:|---:|
+| Fixed 4 | 154.4 | 22,421 | 107.4 | 12,494 |
+| AIMD concurrency + pause (v2 default) | 172.2 | 32 | 116.3 | 26 |
+| **AIMD rate** | **151.5** | **50** | **108.8** | **25** |
+| AIMD rate + pause | 155.9 | 23 | 110.0 | 16 |
+
+**Prediction to verify:** AIMD on the rate beats fixed 4 in the step test by ~2% with several hundred times
+fewer 429s, and stays within ~1% of the fastest steady-state strategies. The provider-wide pause costs it
+1–3%.
+
+### Results
+_Pending: `caffeinate -i python3 benchmarks/run_benchmark.py --only v3 --repeat 3`. If the measurement
+disagrees with the model, the measurement wins and the default mode is revisited._
+
+## Real model
+
+The mock limits requests per second and never slows down under load. A real model server is the opposite: it
+has no explicit 429 limit, but its latency grows as requests queue. That exercises the controllers' latency
+signal, which the mock never triggers.
+
+```bash
+ollama pull llama3.2:1b
+OPENAI_ENABLED=true docker compose up --build -d
+caffeinate -i python3 benchmarks/run_benchmark.py --real-model llama3.2:1b --repeat 2
+```
+
+Scenarios: fixed 1, 4 and 16 in flight, AIMD on concurrency (from 2) and AIMD on rate (from 1 req/s), with a
+2 s mean-latency target (`--latency-threshold-ms`). 100 tasks, at most 64 output tokens each, after a warm-up
+job so model loading does not count. Expected shape: fixed 1 is slow, fixed 16 is fast but with very high
+latency per request (requests wait in Ollama's queue), and the adaptive modes should settle near the knee where
+throughput stops improving.
+
+### Results
+_Pending._
+
 ## Threats to validity
 
 - Laptop sleep corrupts server-side timings (it happened twice in v1). Run under `caffeinate -i`.

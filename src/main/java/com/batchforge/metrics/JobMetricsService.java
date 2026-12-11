@@ -102,7 +102,7 @@ public class JobMetricsService {
                 new JobMetrics.Spend(job.actualSpendUsd(), job.reservedCostUsd(), job.maxBudgetUsd(),
                         timing.estimatedMax()),
                 new JobMetrics.InstanceConcurrency(c.mode(), c.limit(), c.inFlight(), c.min(), c.max(),
-                        c.increases(), c.decreases(), c.rateLimitSignals()));
+                        c.increases(), c.decreases(), c.rateLimitSignals(), c.rate()));
     }
 
     private static Double nullableDouble(ResultSet rs, String column) throws SQLException {

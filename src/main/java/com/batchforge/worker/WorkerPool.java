@@ -7,6 +7,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import com.batchforge.config.WorkerProperties;
+import com.batchforge.control.ClientRateLimiter;
 import com.batchforge.control.ConcurrencyGate;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,9 +15,10 @@ import org.springframework.context.SmartLifecycle;
 import org.springframework.stereotype.Component;
 
 /**
- * Fixed pool of worker threads. Each loop iteration passes the {@link ConcurrencyGate} before claiming, so the
- * number of in-flight provider calls follows the gate's (adjustable) limit, not the thread count.
- * The gate is acquired BEFORE claiming so a claimed task never waits for a permit while its lease ticks.
+ * Fixed pool of worker threads. Each loop iteration passes the {@link ConcurrencyGate} (in-flight limit and
+ * Retry-After pause) and the {@link ClientRateLimiter} (request pacing, ADAPTIVE_RATE mode only) before claiming,
+ * so a claimed task never waits for a permit while its lease ticks. A rate token is refunded when the iteration
+ * made no provider call (nothing to do, or a cache hit), so idle polling and cached results are not paced.
  */
 @Component
 public class WorkerPool implements SmartLifecycle {
@@ -25,15 +27,18 @@ public class WorkerPool implements SmartLifecycle {
 
     private final Worker worker;
     private final ConcurrencyGate gate;
+    private final ClientRateLimiter rateLimiter;
     private final WorkerId workerId;
     private final WorkerProperties properties;
 
     private volatile boolean running;
     private ExecutorService executor;
 
-    public WorkerPool(Worker worker, ConcurrencyGate gate, WorkerId workerId, WorkerProperties properties) {
+    public WorkerPool(Worker worker, ConcurrencyGate gate, ClientRateLimiter rateLimiter, WorkerId workerId,
+                      WorkerProperties properties) {
         this.worker = worker;
         this.gate = gate;
+        this.rateLimiter = rateLimiter;
         this.workerId = workerId;
         this.properties = properties;
     }
@@ -61,13 +66,18 @@ public class WorkerPool implements SmartLifecycle {
                     gate.release();
                     return;
                 }
-                boolean worked;
+                Worker.WorkResult result = Worker.WorkResult.NONE;
                 try {
-                    worked = worker.processNext(id);
+                    rateLimiter.acquire();
+                    gate.awaitPauseEnd();
+                    result = worker.processNextDetailed(id);
                 } finally {
+                    if (result != Worker.WorkResult.PROVIDER_CALL) {
+                        rateLimiter.refund();
+                    }
                     gate.release();
                 }
-                if (!worked) {
+                if (result == Worker.WorkResult.NONE) {
                     Thread.sleep(properties.pollIntervalMs());
                 }
             } catch (InterruptedException e) {
