@@ -51,6 +51,44 @@ class WorkerPoolGateTest {
         assertThat(pool.isRunning()).isFalse();
     }
 
+    /**
+     * Regression test for benchmark v3: threads must not collect rate tokens while a Retry-After pause holds them,
+     * or they all fire together when it lifts.
+     */
+    @Test
+    void threadsDoNotHoardRateTokensDuringAPause() throws Exception {
+        java.util.concurrent.ConcurrentLinkedQueue<Long> callTimes = new java.util.concurrent.ConcurrentLinkedQueue<>();
+        Worker worker = mock(Worker.class);
+        when(worker.processNextDetailed(anyString())).thenAnswer(invocation -> {
+            callTimes.add(System.nanoTime());
+            Thread.sleep(2);
+            return Worker.WorkResult.PROVIDER_CALL;
+        });
+        ConcurrencyGate gate = new ConcurrencyGate(16, 1, 16);
+        ClientRateLimiter limiter = new ClientRateLimiter(0.2);
+        limiter.enable(40);                                  // bucket capacity max(1, 40 x 0.2) = 8
+        WorkerPool pool = new WorkerPool(worker, gate, limiter, new WorkerId(),
+                new WorkerProperties(true, 16, 16, 5, 30, 10, 5000, 2000));
+        pool.start();
+        long pauseEnd;
+        try {
+            Thread.sleep(300);
+            gate.pauseFor(600);
+            pauseEnd = System.nanoTime() + 600_000_000L;
+            Thread.sleep(900);
+        } finally {
+            pool.stop();
+        }
+        long burst = callTimes.stream()
+                .filter(t -> t >= pauseEnd - 5_000_000L && t <= pauseEnd + 60_000_000L)
+                .count();
+        // Before the fix each of the 16 threads held a token through the pause, so 16 + the full bucket (8) went out
+        // together (25-26 measured). Now only the bucket plus what the rate adds in 60 ms (~2) can (10 measured).
+        assertThat(burst).isLessThanOrEqualTo(14);
+        assertThat(callTimes.stream().filter(t -> t > pauseEnd - 590_000_000L && t < pauseEnd - 5_000_000L).count())
+                .isZero();                                   // nothing is sent while paused
+    }
+
     @Test
     void rateLimiterPacesProviderCallsButNotIdlePolling() throws Exception {
         AtomicInteger providerCalls = new AtomicInteger();

@@ -64,9 +64,11 @@ batchforge:
     success-window: 20
     decrease-cooldown-ms: 2000
     decrease-rounding: CEIL        # CEIL: 3 -> 2 on a 429. FLOOR (v1 behaviour): 3 -> 1
-    # A 429 with Retry-After pauses ALL dispatch until it expires. Benchmark v2: 39-261x fewer 429s for 3-9% longer
-    # completion against the mock. Set false only for providers whose Retry-After is known to be very conservative.
-    pause-on-retry-after: true
+    # A 429 with Retry-After pauses ALL dispatch until it expires. Off by default because the default mode,
+    # ADAPTIVE_RATE, already backs off by itself: benchmark v3 measured it fastest WITHOUT the pause
+    # (108.4 s / 21 429s steady, 151.1 s / 47 429s after a limit drop). Turn it on for FIXED or ADAPTIVE mode,
+    # where it cut 429s 39-261x (benchmark v2).
+    pause-on-retry-after: false
     # ADAPTIVE_RATE: AIMD on requests/second with slow start; parameters chosen with docs/simulation
     rate:
       initial: 5.0

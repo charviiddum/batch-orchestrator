@@ -19,8 +19,8 @@ own batch API is usually cheaper.
   share the queue (no Kafka/Redis; see [why](docs/architecture.md)).
 - **Crash safety**: leases with heartbeats and fencing tokens; a killed worker's tasks are requeued, and a worker
   that lost its lease can never overwrite the new owner's result.
-- **Retries that respect the provider**: jittered exponential backoff, dead-letter for poison inputs, and a 429's
-  Retry-After pauses the whole client, not just the rejected request.
+- **Retries that respect the provider**: jittered exponential backoff, dead-letter for poison inputs, and an
+  optional provider-wide pause that makes a 429's Retry-After hold the whole client, not just one request.
 - **Adaptive rate control**: AIMD on the request rate with slow start finds the provider's limit and follows it
   when it changes. Three selectable modes (fixed, adaptive concurrency, adaptive rate), switchable at runtime.
 - **Budget cap**: worst-case cost is reserved atomically before every call; jobs pause when the budget runs out
@@ -108,7 +108,9 @@ docker compose down                         # the cluster uses port 8080 too
 ```
 
 The chaos script then checks the database: every task finished, none committed twice, one result per
-succeeded task, no budget or concurrency slot leaked, no attempt left open. `MultiInstanceIntegrationTest` runs
+succeeded task, no budget or concurrency slot leaked, no attempt left open. Measured: all checks passed with
+1,000 tasks, 11 tasks recovered from killed instances, attempts split 368 / 347 / 369
+([details](docs/experiments.md#multi-instance-chaos-test)). `MultiInstanceIntegrationTest` runs
 two instances in CI on every push. Per-instance limits (adaptive rate, admin settings) are not shared; see
 [limitations](docs/architecture.md#known-limitations).
 
@@ -131,7 +133,7 @@ Highlights of what the tests prove:
 | `WorkerProcessingIntegrationTest` | crash recovery, fencing rejects a zombie worker, ambiguous outcome resolved from cache without paying twice, retries, dead-letter, cache reuse, JSONL export |
 | `MultiInstanceIntegrationTest` | two full instances share one queue, one leaves mid-job, no task committed twice |
 | `AdaptiveConcurrencyControllerTest`, `ClientRateLimiterTest` | AIMD on concurrency and on rate: slow start, measured decrease, cooldowns, bounds, Retry-After pause |
-| `WorkerPoolGateTest` | in-flight work follows the gate as it moves; the rate limiter paces calls but not idle polling |
+| `WorkerPoolGateTest` | in-flight work follows the gate as it moves; the rate limiter paces calls but not idle polling; no token hoarding during a Retry-After pause |
 | `JobApiIntegrationTest`, `AdaptiveConcurrencyAndMetricsIntegrationTest` | validation, 404s, pagination, pause/resume, metrics and admin API |
 
 ## Benchmarks
@@ -141,21 +143,24 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r benchmarks/
 caffeinate -i python3 benchmarks/run_benchmark.py --only v3 --repeat 3     # macOS: keep the machine awake
 ```
 
-Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider limited to 10 req/s, same session):
+Measured on a MacBook Air (1,000 tasks × 3 repeats, mock provider, one session, benchmark v3):
 
-| Strategy | Completion | 429s per 1,000 tasks |
-|---|---:|---:|
-| Fixed 16, backoff, Retry-After per task | 108.0 s | 44,786 |
-| Fixed 16, Retry-After pauses all dispatch | 110.8 s | 617 |
-| AIMD on concurrency | 109.8 s | 986 |
-| AIMD on concurrency + pause | 115.1 s | 25 |
+| Strategy | Steady 10 req/s | 429s | Limit drops 20 → 5 req/s | 429s |
+|---|---:|---:|---:|---:|
+| Fixed limit, hand-tuned (16 / 4) | 110.3 s ¹ | 617 | 152.9 s | 32,482 |
+| AIMD on concurrency + pause (v2 default) | 114.5 s | 24 | 172.9 s | 31 |
+| **AIMD on the request rate (default)** | **108.4 s** | **21** | **151.1 s** | **47** |
 
-- AIMD matched fixed concurrency 16 within 2% with 45× fewer 429s, and finished 13.7% faster than the limit
-  calculated from the provider's published rate.
-- Honouring Retry-After for the whole client cut 429s 39–261× for 3–9% more time.
-- When the provider's limit dropped mid-run, a fixed limit beat AIMD-on-concurrency by ~6%: the ~1.2 slots
-  needed cannot be expressed as an integer. **AIMD on the request rate** (the default now) was designed against
-  that loss using a model calibrated on these runs; benchmark v3 measures it.
+¹ with the provider-wide Retry-After pause; without it fixed 16 took 108.0 s with 44,786 429s (v2).
+429s are counted per 1,000 tasks.
+
+- AIMD on the request rate was the fastest strategy in both scenarios. After the provider's limit dropped it
+  beat the hand-tuned fixed limit by 1.2% while sending ~690× fewer requests the provider rejected, closing the
+  ~6% loss AIMD on concurrency had there. Both results were predicted within 0.4% by a simulator calibrated on
+  the earlier runs.
+- The benchmark also exposed a defect: combined with the provider-wide pause, the rate mode took 192.7 s
+  because threads hoarded rate tokens during each pause. Fixed, with a regression test; the pause is now off by
+  default for the rate mode.
 
 Methodology, all runs, charts, the calibrated simulator and caveats: [docs/experiments.md](docs/experiments.md).
 

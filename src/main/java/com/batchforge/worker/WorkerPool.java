@@ -67,12 +67,25 @@ public class WorkerPool implements SmartLifecycle {
                     return;
                 }
                 Worker.WorkResult result = Worker.WorkResult.NONE;
+                boolean holdingToken = false;
                 try {
-                    rateLimiter.acquire();
-                    gate.awaitPauseEnd();
+                    // A token obtained while a Retry-After pause is in force is given back, and the thread waits
+                    // for the pause before asking again. Holding it instead (benchmark v3) let every waiting thread
+                    // collect a token during the pause and fire together when it lifted: the rejections that burst
+                    // caused drove ADAPTIVE_RATE + pause to 192.7 s against 108.4 s without the pause.
+                    while (true) {
+                        rateLimiter.acquire();
+                        holdingToken = true;
+                        if (gate.pausedRemainingMs() == 0) {
+                            break;
+                        }
+                        rateLimiter.refund();
+                        holdingToken = false;
+                        gate.awaitPauseEnd();
+                    }
                     result = worker.processNextDetailed(id);
                 } finally {
-                    if (result != Worker.WorkResult.PROVIDER_CALL) {
+                    if (holdingToken && result != Worker.WorkResult.PROVIDER_CALL) {
                         rateLimiter.refund();
                     }
                     gate.release();

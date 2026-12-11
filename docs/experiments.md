@@ -163,7 +163,8 @@ Charts: `steady_comparison.png`, `steady_concurrency.png`, `step_change.png` in 
 
 ### Decision
 
-`pause-on-retry-after` is now **on by default**. Repeated 429s are what a provider escalates (longer back-offs,
+`pause-on-retry-after` was turned **on by default** (benchmark v3 later turned it off again for the rate mode;
+see [v3 decision](#decision-1)). Repeated 429s are what a provider escalates (longer back-offs,
 temporary blocks), and Retry-After is the provider's explicit instruction; a 3–9% slower batch is a reasonable
 price for sending 39–261× fewer requests it has already said it will reject. It stays switchable for providers
 known to send very conservative Retry-After values.
@@ -221,8 +222,76 @@ fewer 429s, and stays within ~1% of the fastest steady-state strategies. The pro
 1–3%.
 
 ### Results
-_Pending: `caffeinate -i python3 benchmarks/run_benchmark.py --only v3 --repeat 3`. If the measurement
-disagrees with the model, the measurement wins and the default mode is revisited._
+
+Run `benchmarks/results/20261211-172903`: 1,000 tasks × 3 repeats under `caffeinate -i`, all eight scenarios in
+one session (the v2 pause scenarios were re-run alongside as reference). Spend was $0.2177 in every run.
+
+**Steady provider limit: 10 req/s**
+
+| Scenario | Completion (s) | Tasks/s | 429s per 1,000 tasks | Model (s) |
+|---|---:|---:|---:|---:|
+| Fixed 16 + provider pause | 110.3 ± 0.3 | 9.07 | 617 | 111.0 |
+| AIMD concurrency + pause (v2 default) | 114.5 ± 0.5 | 8.73 | 24 | 116.3 |
+| **AIMD rate** | **108.4 ± 0.1** | **9.23** | **21** | 108.8 |
+| AIMD rate + pause | 192.7 ± 0.2 | 5.19 | 13 | 110.0 |
+
+**Provider limit drops from 20 to 5 req/s after 40% of the job**
+
+| Scenario | Completion (s) | Tasks/s | 429s per 1,000 tasks | Model (s) |
+|---|---:|---:|---:|---:|
+| Fixed 4 | 152.9 ± 0.1 | 6.54 | 32,482 | 154.4 |
+| AIMD concurrency + pause (v2 default) | 172.9 ± 3.3 | 5.78 | 31 | 172.2 |
+| **AIMD rate** | **151.1 ± 0.5** | **6.62** | **47** | 151.5 |
+| AIMD rate + pause | 154.6 ± 1.1 | 6.47 | 32 | 155.9 |
+
+### What v3 shows
+
+1. **The prediction held for AIMD on the rate.** It was the fastest strategy in both scenarios. In the step
+   test it beat the hand-tuned fixed 4 by 1.2% while sending **~690× fewer** requests the provider rejected
+   (47 vs 32,482), which closes the loss v1 and v2 recorded. In the steady test it was 1.7% faster than fixed 16
+   with a pause and sent 29× fewer rejected requests. Both results are within 0.4% of the model.
+2. **One result contradicted the model: rate control plus the provider pause took 192.7 s in the steady test**,
+   78% slower than without the pause and 75% above the prediction. The step test showed no such loss
+   (154.6 s, near the model's 155.9 s).
+3. **Cause: a defect in the worker loop, not in the controller.** A thread took its rate token *before* waiting
+   for the pause, then held it until the pause ended. During every pause each waiting thread collected a token,
+   so when the pause lifted they all fired at once (16 held tokens plus the full bucket), hit the provider limit
+   together, and triggered the next pause. The model had assumed the opposite order. Running the model with the
+   loop's real order reproduces the slowdown's direction (110 → 136 s) but only about a third of its size, so
+   something else in the real system amplifies it; the fix removes the mechanism the model does reproduce.
+4. **Fix** (`WorkerPool`): a token taken while a pause is in force is given back and the thread waits for the
+   pause before asking again, so at most the bucket (0.2 s of the rate) goes out when it lifts. Regression test
+   `WorkerPoolGateTest.threadsDoNotHoardRateTokensDuringAPause` measures that burst: 25–26 requests before the
+   fix, 10 after (limit 14). With the fix, the model puts rate + pause at 110.7 s steady and 158.1 s step.
+   _To confirm by measurement:_
+   `caffeinate -i python3 benchmarks/run_benchmark.py --only rate_adaptive_pause,step_rate_pause --repeat 3`.
+
+### Decision
+
+- `ADAPTIVE_RATE` stays the default mode, now with measurements behind it.
+- `pause-on-retry-after` is now **off by default**. AIMD on the rate already slows itself to what the provider
+  accepts; adding the pause made it slower in both scenarios even before the defect showed (the model predicts
+  1–3% even after the fix), for 21 → 13 and 47 → 32 rejected requests per 1,000 tasks. The pause stays the
+  recommendation for `FIXED` and `ADAPTIVE` mode, which have no rate to lower (v2: 39–261× fewer 429s).
+
+## Multi-instance chaos test
+
+`scripts/chaos-multi-instance.sh`: three instances behind nginx share one PostgreSQL; instances are killed with
+`kill -9` at random while a 1,000-task job runs, then restarted.
+
+| Check | Result |
+|---|---|
+| Tasks in a final state | 1,000 / 1,000 |
+| Tasks committed twice | 0 |
+| Results (one per succeeded task) | 1,000 |
+| Budget reservation or concurrency slot leaked | none |
+| Attempts left open | none |
+| Tasks recovered after their lease expired | 11 (`LEASE_EXPIRED`) |
+| Late writes rejected by fencing | 0 (`LEASE_LOST`) |
+| Attempts per instance | 368 / 347 / 369 |
+
+Every invariant held. No late write needed rejecting in this run because killed instances never came back
+mid-call; `WorkerProcessingIntegrationTest` covers that case directly (a zombie worker's write is rejected).
 
 ## Real model
 
