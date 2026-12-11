@@ -83,13 +83,35 @@ the cache. Duplicates inside one upload are collapsed; identical requests in lat
 (`task_results.from_cache = true`, no spend). Caching can be disabled per job (`cacheEnabled=false`) for
 benchmarks.
 
-### Concurrency control
-A fixed thread pool (`pool-size`, the maximum) plus a resizable `ConcurrencyGate`. Threads pass the gate
-*before* claiming, so a claimed task never waits for a permit while its lease is running. The AIMD controller
-(Day 2) only changes the gate's limit.
+### Concurrency control (two levels)
+
+**Per job, strict.** `jobs.running_tasks` is incremented in the same conditional `UPDATE` that reserves budget
+(`… AND running_tasks < max_concurrency`) and decremented in the same `UPDATE` that settles it. The check and
+the increment are one statement under the job row lock, so the limit holds across threads and instances.
+V1 used a `COUNT(*)` pre-check in the claim query; concurrent claimers all saw the same count and a job with
+`maxConcurrency=8` was observed with 10 running tasks. That check is now only a pre-filter.
+
+**Per instance, adaptive.** A fixed thread pool (`pool-size`, the maximum) plus a resizable `ConcurrencyGate`.
+Threads pass the gate *before* claiming, so a claimed task never waits for a permit while its lease is running.
+`AdaptiveConcurrencyController` (AIMD) moves the gate's limit:
+
+| Signal | Action |
+|---|---|
+| HTTP 429 | `limit = max(min, floor(limit × 0.5))`, then a 2 s cooldown during which further 429s are ignored |
+| window of 20 successes, mean latency > 2000 ms | `limit = max(min, floor(limit × 0.75))` (respects the cooldown) |
+| window of 20 successes, mean latency OK | `limit = min(max, limit + 1)` |
+| 5xx / timeout / 400 | neutral |
+
+The cooldown matters: when the limit is halved, requests already in flight still return 429s. Reacting to each
+of them would collapse the limit to the minimum. Any decrease also discards the partial success window.
+`FIXED` mode ignores all signals; switch at runtime with `PUT /api/v1/admin/concurrency`.
+
+AIMD limits *concurrency*, not requests/tokens per minute. Under an RPM limit the sustainable concurrency is
+about `rps × latency`; AIMD finds it by probing, which costs some 429s. A client-side token bucket would be the
+direct tool when the provider's limit is known.
 
 ## Known limitations
-- Per-job `max_concurrency` is soft across instances: simultaneous claimers can each see the same RUNNING count.
+- The AIMD controller and the admin API are per instance; N instances each probe the provider independently.
 - The mock's rate limiter is time-based and therefore not deterministic (failure injection is).
 - Infinite 429s never dead-letter a task, because rate-limited attempts are refunded.
 - A worker that crashes before calling the provider is still charged its reservation (conservative).

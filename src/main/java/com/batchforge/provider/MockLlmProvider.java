@@ -19,13 +19,20 @@ public class MockLlmProvider implements LlmProvider {
 
     public static final String POISON_MARKER = "__POISON__";
 
+    private final MockProviderProperties defaults;
     private volatile State state;
 
     private record State(MockProviderProperties settings, TokenBucket limiter) {
     }
 
     public MockLlmProvider(MockProviderProperties properties) {
+        this.defaults = properties;
         configure(properties);
+    }
+
+    /** Restores the configured (application.yml) behaviour. */
+    public void reset() {
+        configure(defaults);
     }
 
     /** Replace the behaviour at runtime (used by tests and benchmarks). Resets the rate limiter. */

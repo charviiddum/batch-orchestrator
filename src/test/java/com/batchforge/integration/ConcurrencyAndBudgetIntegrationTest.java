@@ -55,6 +55,7 @@ class ConcurrencyAndBudgetIntegrationTest extends AbstractIntegrationTest {
 
         assertThat(claimed).hasSize(200);
         assertThat(new HashSet<>(claimed)).hasSize(200);
+        assertRunningCounterConsistent(jobId);
         assertThat(countTasks(jobId, "RUNNING")).isEqualTo(200);
         assertThat(jdbc.queryForObject("SELECT max(lease_version) FROM tasks", Long.class)).isEqualTo(1);
         // Job-level reservation equals the sum of the per-task reservations.
@@ -63,14 +64,35 @@ class ConcurrencyAndBudgetIntegrationTest extends AbstractIntegrationTest {
     }
 
     @Test
-    void perJobConcurrencyLimitIsRespected() throws Exception {
-        UUID jobId = submit(fixedWidthJsonl(10), "maxConcurrency", "3");
-        int claimedCount = 0;
-        while (claims.claim("w") instanceof ClaimOutcome.Claimed) {
-            claimedCount++;
-        }
-        assertThat(claimedCount).isEqualTo(3);
+    void perJobConcurrencyLimitIsStrictUnderConcurrentClaimers() throws Exception {
+        // V1 used a COUNT(*) pre-check and could overshoot (10 running with a limit of 8 was observed).
+        UUID jobId = submit(fixedWidthJsonl(100), "maxConcurrency", "3");
+        ConcurrentLinkedQueue<UUID> claimed = new ConcurrentLinkedQueue<>();
+
+        runConcurrently(worker -> {
+            for (int i = 0; i < 25; i++) {
+                if (claims.claim("w-" + worker) instanceof ClaimOutcome.Claimed c) {
+                    claimed.add(c.task().taskId());
+                }
+            }
+        });
+
+        assertThat(claimed).hasSize(3);
         assertThat(countTasks(jobId, "RUNNING")).isEqualTo(3);
+        assertRunningCounterConsistent(jobId);
+    }
+
+    @Test
+    void finishingATaskFreesItsConcurrencySlot() throws Exception {
+        UUID jobId = submit(fixedWidthJsonl(5), "maxConcurrency", "1");
+        ClaimOutcome first = claims.claim("w");
+        assertThat(first).isInstanceOf(ClaimOutcome.Claimed.class);
+        assertThat(claims.claim("w")).isInstanceOf(ClaimOutcome.None.class);
+
+        completions.succeed(((ClaimOutcome.Claimed) first).task(), new LlmResponse("ok", 1, 1, "r"), 1);
+
+        assertThat(claims.claim("w")).isInstanceOf(ClaimOutcome.Claimed.class);
+        assertRunningCounterConsistent(jobId);
     }
 
     @Test
@@ -151,6 +173,7 @@ class ConcurrencyAndBudgetIntegrationTest extends AbstractIntegrationTest {
 
         assertThat(jobMoney(jobId, "reserved_cost_usd")).isEqualByComparingTo("0");
         assertThat(countTasks(jobId, "RUNNING")).isZero();
+        assertRunningCounterConsistent(jobId);
         assertThat(jdbc.queryForObject("SELECT sum(reserved_cost_usd) FROM tasks", BigDecimal.class))
                 .isEqualByComparingTo("0");
     }

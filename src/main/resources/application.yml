@@ -51,9 +51,23 @@ batchforge:
     reaper-interval-ms: 5000
     reconcile-interval-ms: 2000
 
+  # AIMD controller for the instance-wide in-flight limit (see AdaptiveConcurrencyController).
+  # Starts at worker.initial-concurrency; max is also capped by worker.pool-size.
+  concurrency:
+    mode: ADAPTIVE                 # ADAPTIVE | FIXED (switchable at runtime: PUT /api/v1/admin/concurrency)
+    min: 1
+    max: 20
+    additive-increase: 1
+    rate-limit-decrease-factor: 0.5
+    latency-decrease-factor: 0.75
+    latency-threshold-ms: 2000
+    success-window: 20
+    decrease-cooldown-ms: 2000
+
   retry:
     base-delay-ms: 1000
     max-delay-ms: 30000
+    honor-retry-after: true
 
   # USD per 1M tokens. Used for pre-request reservations (worst case) and post-request accounting.
   pricing:

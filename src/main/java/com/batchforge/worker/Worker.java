@@ -1,5 +1,6 @@
 package com.batchforge.worker;
 
+import com.batchforge.control.AdaptiveConcurrencyController;
 import com.batchforge.provider.LlmRequest;
 import com.batchforge.provider.LlmResponse;
 import com.batchforge.provider.ProviderException;
@@ -28,14 +29,16 @@ public class Worker {
     private final ProviderRouter providers;
     private final ErrorClassifier classifier;
     private final WorkerHeartbeat heartbeat;
+    private final AdaptiveConcurrencyController concurrency;
 
     public Worker(TaskClaimService claims, TaskCompletionService completions, ProviderRouter providers,
-                  ErrorClassifier classifier, WorkerHeartbeat heartbeat) {
+                  ErrorClassifier classifier, WorkerHeartbeat heartbeat, AdaptiveConcurrencyController concurrency) {
         this.claims = claims;
         this.completions = completions;
         this.providers = providers;
         this.classifier = classifier;
         this.heartbeat = heartbeat;
+        this.concurrency = concurrency;
     }
 
     /**
@@ -65,15 +68,21 @@ public class Worker {
             try {
                 response = providers.forModel(task.model()).generate(request);
             } catch (ProviderException e) {
+                long latency = elapsedMs(start);
                 FailureCategory category = classifier.classify(e);
-                completions.fail(task, category, e.getMessage(), e.httpStatus(), e.retryAfterMs(), elapsedMs(start));
+                if (category == FailureCategory.RATE_LIMITED) {
+                    concurrency.onRateLimited();
+                }
+                completions.fail(task, category, e.getMessage(), e.httpStatus(), e.retryAfterMs(), latency);
                 return;
             } catch (RuntimeException e) {
                 log.error("Unexpected error calling provider for task {}", task.taskId(), e);
                 completions.fail(task, classifier.classify(e), e.toString(), null, null, elapsedMs(start));
                 return;
             }
-            completions.succeed(task, response, elapsedMs(start));
+            long latency = elapsedMs(start);
+            concurrency.onSuccess(latency);
+            completions.succeed(task, response, latency);
         } finally {
             // Completion failures (e.g. database down) propagate to the pool loop; the lease then
             // expires and the reaper recovers the task.

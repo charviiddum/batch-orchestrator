@@ -8,7 +8,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class RetryServiceTest {
 
-    private final RetryService retry = new RetryService(new RetryProperties(1000, 30_000));
+    private final RetryService retry = new RetryService(new RetryProperties(1000, 30_000, true));
 
     @Test
     void exponentialGrowthIsCapped() {
@@ -30,5 +30,15 @@ class RetryServiceTest {
         assertThat(retry.delayMs(FailureCategory.RATE_LIMITED, 1, 7_500L)).isEqualTo(7_500L);
         assertThat(retry.delayMs(FailureCategory.RATE_LIMITED, 1, null)).isBetween(500L, 1000L);
         assertThat(retry.delayMs(FailureCategory.TRANSIENT, 1, 7_500L)).isBetween(500L, 1000L);
+    }
+
+    @Test
+    void immediateRetryBaselineIgnoresRetryAfter() {
+        RetryService naive = new RetryService(new RetryProperties(1000, 30_000, true));
+        naive.configure(new RetryProperties(0, 0, false));
+        assertThat(naive.delayMs(FailureCategory.RATE_LIMITED, 3, 7_500L)).isZero();
+        assertThat(naive.backoffMs(5)).isZero();
+        naive.reset();
+        assertThat(naive.delayMs(FailureCategory.RATE_LIMITED, 3, 7_500L)).isEqualTo(7_500L);
     }
 }

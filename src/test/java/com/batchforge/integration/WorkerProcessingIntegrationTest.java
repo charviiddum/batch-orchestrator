@@ -180,6 +180,7 @@ class WorkerProcessingIntegrationTest extends AbstractIntegrationTest {
         // Unknown outcome: the whole reservation is charged (worst case) and nothing stays reserved.
         assertThat(jobMoney(jobId, "reserved_cost_usd")).isEqualByComparingTo("0");
         assertThat(jobMoney(jobId, "actual_spend_usd")).isEqualByComparingTo(reservation);
+        assertRunningCounterConsistent(jobId);
 
         Thread.sleep(10);
         drain();
@@ -281,5 +282,6 @@ class WorkerProcessingIntegrationTest extends AbstractIntegrationTest {
                 Integer.class, jobId, jobId);
         assertThat(counters.get(0)).isEqualTo((int) countTasks(jobId, "SUCCEEDED"));
         assertThat(counters.get(1)).isEqualTo((int) countTasks(jobId, "DEAD_LETTER"));
+        assertRunningCounterConsistent(jobId);
     }
 }

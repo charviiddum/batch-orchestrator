@@ -19,9 +19,9 @@ optional through any OpenAI-compatible endpoint, for example a local [Ollama](ht
 | 3 | Worker pool, SKIP LOCKED claiming, leases, heartbeat, mock provider | ✅ implemented |
 | 4 | Idempotency, result cache, retries, error classification, lease recovery | ✅ implemented |
 | 6 | Budget reservation / settlement / pause / resume | ✅ implemented (needed by the claim transaction) |
-| 5 | AIMD adaptive concurrency controller | ⏳ Day 2 (`ConcurrencyGate` is in place) |
-| 7 | Metrics endpoint | ⏳ Day 2 (`task_attempts` table already records the raw data) |
-| 8 | Benchmark (fixed vs adaptive) | ⏳ Day 2 |
+| 5 | Strict per-job concurrency + AIMD adaptive concurrency controller | ✅ implemented |
+| 7 | Metrics endpoint + admin controls (concurrency mode, retry strategy, mock behaviour) | ✅ implemented |
+| 8 | Benchmark (fixed vs adaptive) | ⏳ next |
 
 ## Quick start
 
@@ -49,6 +49,22 @@ curl -X POST http://localhost:8080/api/v1/jobs/{jobId}/pause
 curl -X POST http://localhost:8080/api/v1/jobs/{jobId}/resume
 curl -X POST http://localhost:8080/api/v1/jobs/{jobId}/budget \
   -H 'Content-Type: application/json' -d '{"maxBudgetUsd": 10}'
+```
+
+```bash
+# metrics: throughput, avg/p50/p95/p99 latency, 429s, retries, outcomes, spend, current concurrency
+curl http://localhost:8080/api/v1/jobs/{jobId}/metrics
+
+# runtime controls (no restart; instance-local; disable with batchforge.admin.enabled=false)
+curl http://localhost:8080/api/v1/admin/concurrency
+curl -X PUT http://localhost:8080/api/v1/admin/concurrency -H 'Content-Type: application/json' \
+  -d '{"mode":"FIXED","limit":10}'            # or {"mode":"ADAPTIVE"}
+curl -X PUT http://localhost:8080/api/v1/admin/mock-provider -H 'Content-Type: application/json' \
+  -d '{"seed":42,"latencyMeanMs":200,"latencyJitterMs":100,"rateLimitPerSecond":10,"retryAfterMs":1000,
+       "transientErrorRate":0.05,"timeoutRate":0.02,"permanentErrorRate":0,"timeoutMs":1500}'
+curl -X PUT http://localhost:8080/api/v1/admin/retry -H 'Content-Type: application/json' \
+  -d '{"baseDelayMs":1000,"maxDelayMs":30000,"honorRetryAfter":true}'
+curl -X POST http://localhost:8080/api/v1/admin/reset   # back to application.yml settings
 ```
 
 Swagger UI: http://localhost:8080/swagger-ui.html
@@ -110,6 +126,10 @@ What the suite covers:
 | `…resubmittingIdenticalJobIsServedFromCache` | an identical resubmission makes zero provider calls and costs $0 |
 | `WorkerPoolEndToEndTest` | real background pool, heartbeat, reaper and reconciler with injected failures |
 | `JobApiIntegrationTest` | validation (malformed or empty JSONL, bad parameters), 404s, pagination, pause/resume |
+| `…perJobConcurrencyLimitIsStrictUnderConcurrentClaimers` | 8 racing threads, `maxConcurrency=3`: exactly 3 claims |
+| `AdaptiveConcurrencyControllerTest` | halve on 429 once per cooldown, +1 per healthy window, ×0.75 on slow windows, bounds, FIXED mode |
+| `AdaptiveConcurrencyAndMetricsIntegrationTest` | provider 429s lower the live limit; metrics endpoint; Retry-After causes no busy polling; admin API |
+| `WorkerPoolGateTest` | in-flight work tracks the gate limit as it moves 3 → 8 → 2 |
 
 ## Design
 

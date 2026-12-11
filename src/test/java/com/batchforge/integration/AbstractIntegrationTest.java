@@ -7,7 +7,9 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import com.batchforge.config.MockProviderProperties;
+import com.batchforge.control.AdaptiveConcurrencyController;
 import com.batchforge.provider.MockLlmProvider;
+import com.batchforge.reliability.RetryService;
 import com.batchforge.worker.Worker;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -81,11 +83,23 @@ public abstract class AbstractIntegrationTest {
     protected MockLlmProvider mockProvider;
     @Autowired
     protected Worker worker;
+    @Autowired
+    protected AdaptiveConcurrencyController concurrencyController;
+    @Autowired
+    protected RetryService retryService;
 
     @BeforeEach
     void resetState() {
         jdbc.execute("TRUNCATE task_attempts, task_results, result_cache, tasks, jobs CASCADE");
         mockProvider.configure(mock(0, 0, 0, 0));
+        concurrencyController.reset();
+        retryService.reset();
+    }
+
+    /** jobs.running_tasks (the admission counter) must always equal the number of RUNNING task rows. */
+    protected void assertRunningCounterConsistent(UUID jobId) {
+        Integer counter = jdbc.queryForObject("SELECT running_tasks FROM jobs WHERE id = ?", Integer.class, jobId);
+        org.assertj.core.api.Assertions.assertThat(counter.longValue()).isEqualTo(countTasks(jobId, "RUNNING"));
     }
 
     /** Mock with zero latency and the given failure profile. */

@@ -67,8 +67,8 @@ public class TaskRepository {
      *   <li>PENDING, or RETRY_WAIT whose backoff has elapsed (so no separate "promoter" job is needed)</li>
      *   <li>its job is QUEUED or RUNNING (paused jobs are skipped)</li>
      *   <li>its job can still afford the task's worst-case cost</li>
-     *   <li>its job is below its own max_concurrency. This is a soft limit across instances: concurrent
-     *       claimers may each see the same count and overshoot by the number of simultaneous claimers.</li>
+     *   <li>its job is below its own max_concurrency (a pre-filter only; the authoritative check is the
+     *       conditional reservation UPDATE in {@code BudgetService.reserve})</li>
      * </ul>
      * {@code FOR UPDATE OF t SKIP LOCKED} makes concurrent claimers pick different rows without blocking.
      */
@@ -82,8 +82,7 @@ public class TaskRepository {
                           AND (t.next_attempt_at IS NULL OR t.next_attempt_at <= now())
                           AND j.status IN ('QUEUED', 'RUNNING')
                           AND j.actual_spend_usd + j.reserved_cost_usd + t.estimated_cost_usd <= j.max_budget_usd
-                          AND (SELECT count(*) FROM tasks r
-                               WHERE r.job_id = t.job_id AND r.status = 'RUNNING') < j.max_concurrency
+                          AND j.running_tasks < j.max_concurrency
                         ORDER BY t.created_at, t.line_no
                         LIMIT 1
                         FOR UPDATE OF t SKIP LOCKED
