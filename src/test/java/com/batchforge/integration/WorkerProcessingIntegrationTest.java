@@ -124,6 +124,7 @@ class WorkerProcessingIntegrationTest extends AbstractIntegrationTest {
                 {"id":"a","prompt":"first"}
                 {"id":"b","prompt":"this is __POISON__"}
                 {"id":"c","prompt":"third"}
+                {"id":"d","prompt":"first"}
                 """;
         UUID jobId = submit(data);
         drain();
@@ -135,7 +136,9 @@ class WorkerProcessingIntegrationTest extends AbstractIntegrationTest {
                 .andReturn().getResponse().getContentAsString();
 
         List<String> lines = body.lines().toList();
-        assertThat(lines).hasSize(3);
+        assertThat(lines).hasSize(4);                      // one per input line, including the duplicate
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM tasks WHERE job_id = ?", Long.class, jobId))
+                .isEqualTo(3);                             // ... but only 3 tasks: the duplicate was not run again
         var first = mapper.readTree(lines.get(0));
         var poison = mapper.readTree(lines.get(1));
         assertThat(first.get("id").asText()).isEqualTo("a");
@@ -149,8 +152,91 @@ class WorkerProcessingIntegrationTest extends AbstractIntegrationTest {
         assertThat(poison.get("output").isNull()).isTrue();
         assertThat(poison.get("error").asText()).contains("invalid prompt");
         assertThat(mapper.readTree(lines.get(2)).get("line").asInt()).isEqualTo(3);
+        assertThat(first.get("duplicateOfLine").isNull()).isTrue();
+        var duplicate = mapper.readTree(lines.get(3));
+        assertThat(duplicate.get("id").asText()).isEqualTo("d");
+        assertThat(duplicate.get("duplicateOfLine").asInt()).isEqualTo(1);
+        assertThat(duplicate.get("output").asText()).isEqualTo(first.get("output").asText());
+        assertThat(duplicate.get("costUsd").decimalValue()).isZero();
 
         mvc.perform(get("/api/v1/jobs/{id}/results.jsonl", UUID.randomUUID())).andExpect(status().isNotFound());
+    }
+
+    /**
+     * Regression test for the Docker smoke-test failure "expected 20 exported lines, got 19": the smoke dataset's
+     * two poison lines (7 and 13) are identical requests, so they share one task. Every input line must still be
+     * exported, with its own id and input, and both poison lines must be reported as dead letters.
+     */
+    @Test
+    void smokeDatasetExportsAllTwentyInputLinesWithEighteenSuccessesAndTwoDeadLetters() throws Exception {
+        String dataset = java.nio.file.Files.readString(java.nio.file.Path.of("samples/with_poison.jsonl"));
+        List<String> inputLines = dataset.lines().filter(l -> !l.isBlank()).toList();
+        assertThat(inputLines).hasSize(20);
+
+        UUID jobId = submit(dataset, "maxAttempts", "10", "cacheEnabled", "false");
+        drain();
+
+        assertThat(jobStatus(jobId)).isEqualTo("COMPLETED_WITH_ERRORS");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM tasks WHERE job_id = ?", Long.class, jobId))
+                .isEqualTo(19);                                    // the identical poison lines share one task
+        assertThat(jdbc.queryForList("SELECT line_no FROM task_aliases WHERE job_id = ?", Integer.class, jobId))
+                .containsExactly(13);
+
+        String body = mvc.perform(get("/api/v1/jobs/{id}/results.jsonl", jobId))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        List<com.fasterxml.jackson.databind.JsonNode> records = new java.util.ArrayList<>();
+        for (String line : body.lines().toList()) {
+            records.add(mapper.readTree(line));
+        }
+
+        assertThat(records).hasSize(20);
+        for (int i = 0; i < 20; i++) {
+            var record = records.get(i);
+            var input = mapper.readTree(inputLines.get(i));
+            assertThat(record.get("line").asInt()).isEqualTo(i + 1);
+            assertThat(record.get("id")).isEqualTo(input.get("id"));
+            assertThat(record.get("input")).isEqualTo(input);
+        }
+        assertThat(records).filteredOn(r -> r.get("status").asText().equals("SUCCEEDED")).hasSize(18)
+                .allSatisfy(r -> assertThat(r.get("output").asText()).isNotBlank());
+        assertThat(records).filteredOn(r -> r.get("status").asText().equals("DEAD_LETTER"))
+                .extracting(r -> r.get("id").asText())
+                .containsExactly("7", "13");
+        assertThat(records.get(12).get("duplicateOfLine").asInt()).isEqualTo(7);
+        assertThat(records.get(12).get("error").asText()).contains("invalid prompt");
+        // the provider was called once for the two identical poison lines
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM task_attempts WHERE job_id = ?", Long.class, jobId))
+                .isEqualTo(19);
+    }
+
+    @Test
+    void exportPagesAcrossChunkBoundariesIncludingDuplicateLines() throws Exception {
+        // 1,000 distinct requests, then 10 lines identical to lines 1-10: the duplicates land on the second page
+        StringBuilder data = new StringBuilder();
+        for (int i = 1; i <= 1010; i++) {
+            int prompt = i <= 1000 ? i : i - 1000;
+            data.append("{\"id\":\"row-").append(i).append("\",\"prompt\":\"Prompt ").append(prompt).append("\"}\n");
+        }
+        UUID jobId = submit(data.toString());           // not processed: the export also covers pending work
+
+        String body = mvc.perform(get("/api/v1/jobs/{id}/results.jsonl", jobId))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+        List<String> lines = body.lines().toList();
+
+        assertThat(lines).hasSize(1010);
+        for (int i = 0; i < lines.size(); i++) {
+            var record = mapper.readTree(lines.get(i));
+            assertThat(record.get("line").asInt()).isEqualTo(i + 1);
+            assertThat(record.get("id").asText()).isEqualTo("row-" + (i + 1));
+            assertThat(record.get("status").asText()).isEqualTo("PENDING");
+            if (i >= 1000) {
+                assertThat(record.get("duplicateOfLine").asInt()).isEqualTo(i + 1 - 1000);
+            } else {
+                assertThat(record.get("duplicateOfLine").isNull()).isTrue();
+            }
+        }
     }
 
     @Test

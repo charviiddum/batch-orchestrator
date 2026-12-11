@@ -62,6 +62,7 @@ class JobApiIntegrationTest extends AbstractIntegrationTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.totalTasks").value(2))
                 .andExpect(jsonPath("$.duplicatesSkipped").value(1));
+        assertThat(jdbc.queryForObject("SELECT line_no FROM task_aliases", Integer.class)).isEqualTo(2);
     }
 
     @Test

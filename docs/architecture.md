@@ -81,7 +81,10 @@ pretending to close it. A late worker that lost its lease still writes its (vali
 ### Idempotency and cache
 `idempotency_key = SHA-256({v: cacheVersion, model, renderedPrompt, maxOutputTokens, temperature})`.
 The rendered prompt is hashed rather than the raw JSONL line, so record ids and unused fields do not defeat
-the cache. Duplicates inside one upload are collapsed; identical requests in later jobs are cache hits
+the cache. Duplicates inside one upload share one task (one provider call); each later copy is recorded in
+`task_aliases` (V3) pointing at that task, so `GET /jobs/{id}/results.jsonl` still returns exactly one record per
+input line, with its own `id`/`input` and `duplicateOfLine`. (Before V3 the export silently dropped those lines;
+the CI smoke test caught it.) Identical requests in later jobs are cache hits
 (`task_results.from_cache = true`, no spend). Caching can be disabled per job (`cacheEnabled=false`) for
 benchmarks.
 

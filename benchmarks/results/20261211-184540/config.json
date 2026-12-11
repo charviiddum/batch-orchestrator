@@ -1,0 +1,93 @@
+{
+  "startedAt": "2026-12-11T18:45:40",
+  "tasks": 100,
+  "repeat": 2,
+  "dataset": "samples/prompts.jsonl",
+  "baseMock": {
+    "seed": 42,
+    "latencyMeanMs": 200,
+    "latencyJitterMs": 100,
+    "rateLimitPerSecond": 10,
+    "retryAfterMs": 1000,
+    "transientErrorRate": 0.05,
+    "timeoutRate": 0.02,
+    "permanentErrorRate": 0.0,
+    "timeoutMs": 1500
+  },
+  "scenarios": [
+    {
+      "name": "real_fixed1",
+      "group": "real",
+      "label": "Fixed 1",
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 1
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "real_fixed4",
+      "group": "real",
+      "label": "Fixed 4",
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 4
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "real_fixed16",
+      "group": "real",
+      "label": "Fixed 16",
+      "concurrency": {
+        "mode": "FIXED",
+        "limit": 16
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "real_adaptive",
+      "group": "real",
+      "label": "AIMD concurrency",
+      "concurrency": {
+        "mode": "ADAPTIVE",
+        "limit": 2,
+        "latencyThresholdMs": 2000
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    },
+    {
+      "name": "real_rate",
+      "group": "real",
+      "label": "AIMD rate",
+      "concurrency": {
+        "mode": "ADAPTIVE_RATE",
+        "rate": 1.0,
+        "latencyThresholdMs": 2000
+      },
+      "retry": {
+        "baseDelayMs": 1000,
+        "maxDelayMs": 30000,
+        "honorRetryAfter": true
+      }
+    }
+  ],
+  "realModel": "llama3.2:1b",
+  "maxOutputTokens": 64
+}

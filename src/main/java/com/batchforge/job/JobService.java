@@ -23,6 +23,7 @@ import com.batchforge.provider.ProviderRouter;
 import com.batchforge.reliability.IdempotencyService;
 import com.batchforge.task.ResultView;
 import com.batchforge.task.TaskRepository;
+import com.batchforge.task.TaskRepository.NewAlias;
 import com.batchforge.task.TaskRepository.NewTask;
 import com.batchforge.task.TaskResultRepository;
 import com.batchforge.task.TaskStatus;
@@ -64,7 +65,8 @@ public class JobService {
     /**
      * Validates the whole dataset first, then inserts the job and all its tasks in ONE transaction, so a
      * job is never visible to workers half-inserted. Identical requests within the upload (same idempotency
-     * key) are collapsed into one task.
+     * key) are collapsed into one task; each later copy is recorded as an alias of it, so the provider is called
+     * once but every input line still gets its own line in the export.
      */
     public JobSubmissionResponse submit(JobSubmission request, InputStream dataset) {
         String model = blankToDefault(request.model(), props.defaultModel());
@@ -79,10 +81,13 @@ public class JobService {
         List<JsonlParser.ParsedLine> lines = parser.parse(dataset, template, props.maxLines(), props.maxPromptChars());
 
         Map<String, NewTask> unique = new LinkedHashMap<>();
+        List<NewAlias> aliases = new ArrayList<>();
         BigDecimal estimatedTotal = BigDecimal.ZERO;
         for (JsonlParser.ParsedLine line : lines) {
             String key = idempotency.key(model, line.prompt(), maxOutputTokens, temperature);
-            if (unique.containsKey(key)) {
+            NewTask existing = unique.get(key);
+            if (existing != null) {
+                aliases.add(new NewAlias(line.lineNo(), line.input().toString(), existing.id()));
                 continue;
             }
             BigDecimal estimate = costs.estimateMaxCost(model, line.prompt(), maxOutputTokens);
@@ -99,6 +104,9 @@ public class JobService {
         tx.executeWithoutResult(status -> {
             jobs.insert(job);
             tasks.batchInsert(job.id(), maxAttempts, newTasks);
+            if (!aliases.isEmpty()) {
+                tasks.batchInsertAliases(job.id(), aliases);
+            }
         });
 
         return new JobSubmissionResponse(job.id(), job.status(), newTasks.size(), lines.size() - newTasks.size(),

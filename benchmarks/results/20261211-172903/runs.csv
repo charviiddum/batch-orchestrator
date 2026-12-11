@@ -1,0 +1,25 @@
+scenario,label,group,repeat,jobId,tasks,succeeded,deadLetter,completionSeconds,throughputTasksPerSec,serverCompletionSeconds,clockWarning,providerPauses,attempts,rateLimited429,retries,wastedAttempts,latencyAvgMs,latencyP50Ms,latencyP95Ms,spendUsd,limitChanges,stepAtSeconds
+fixed16_backoff_pause,"Fixed 16, backoff + provider pause",steady,0,a69a6222-38ec-4fb7-86cc-a9050d89422d,1000,1000,0,110.5,9.05,110.418,False,617,1690,617,690,690,202.465,202.0,292.05,0.217742,3,
+adaptive_ceil_pause,"AIMD, ceil + provider pause",steady,0,c1d6620d-b9ac-444b-9c52-bb6f6876d8b0,1000,1000,0,114.5,8.734,114.488,False,23,1096,23,96,96,203.153,203.0,293.0,0.217742,69,
+step_fixed4,Fixed 4 (tuned for 20 req/s),step,0,b98b2a87-006c-47e4-b699-818c5f83d29b,1000,1000,0,152.98,6.537,152.579,False,0,34173,33100,33173,33173,202.693,202.0,293.0,0.217742,3,24.68
+step_adaptive_pause,"AIMD, ceil + provider pause",step,0,a998e70e-d296-4d8d-adfb-e41ed6189727,1000,1000,0,174.21,5.74,174.08,False,30,1103,30,103,103,203.354,203.0,293.05,0.217742,70,22.1
+rate_adaptive_pause,AIMD rate + provider pause,steady,0,0777b8db-efe5-408f-8ba6-e2e5d0a04b49,1000,1000,0,192.84,5.186,192.472,False,13,1086,13,86,86,203.232,203.0,293.0,0.217742,111,
+rate_adaptive,AIMD rate,steady,0,fabadb75-9cfb-47b6-a1ad-99d3d89621b5,1000,1000,0,108.5,9.217,108.385,False,0,1095,22,95,95,203.032,203.0,293.05,0.217742,112,
+step_rate_pause,AIMD rate + provider pause,step,0,78573de4-1993-462c-80dc-600206f5bd85,1000,1000,0,155.8,6.418,155.529,False,33,1106,33,106,106,202.824,202.0,293.0,0.217742,117,23.09
+step_rate,AIMD rate,step,0,432b825e-16c3-476d-b1e8-eb542d3b68c3,1000,1000,0,151.57,6.598,151.559,False,0,1122,49,122,122,202.858,202.0,293.0,0.217742,115,23.06
+fixed16_backoff_pause,"Fixed 16, backoff + provider pause",steady,1,5d487a45-07ee-46be-88bf-6f21e2b8ef73,1000,1000,0,110.0,9.091,109.986,False,615,1688,615,688,688,202.696,202.0,293.0,0.217742,3,
+adaptive_ceil_pause,"AIMD, ceil + provider pause",steady,1,50f2ead1-7cc9-458b-b929-59d19ea2f728,1000,1000,0,114.09,8.765,114.123,False,26,1099,26,99,99,203.506,203.5,294.0,0.217742,69,
+step_fixed4,Fixed 4 (tuned for 20 req/s),step,1,8e7f4919-5b6d-46fc-abdd-e0802a1b9750,1000,1000,0,152.97,6.537,152.952,False,0,32658,31585,31658,31658,202.401,202.0,293.0,0.217742,3,24.63
+step_adaptive_pause,"AIMD, ceil + provider pause",step,1,e05aeb95-74c5-4b3c-ae83-1a47eef45f12,1000,1000,0,169.15,5.912,168.744,False,31,1104,31,104,104,203.326,203.0,293.0,0.217742,69,22.06
+rate_adaptive_pause,AIMD rate + provider pause,steady,1,37446f54-427d-462c-a579-41efa15bea12,1000,1000,0,192.69,5.19,192.699,False,14,1087,14,87,87,203.131,202.0,294.0,0.217742,111,
+rate_adaptive,AIMD rate,steady,1,af284efc-4a5b-4b24-a168-556d54abe3ec,1000,1000,0,108.32,9.232,108.351,False,0,1093,20,93,93,203.074,203.0,293.0,0.217742,112,
+step_rate_pause,AIMD rate + provider pause,step,1,0cf9bd36-ad5f-4781-88fb-ea39f64a9327,1000,1000,0,153.82,6.501,153.614,False,32,1105,32,105,105,202.881,202.0,293.0,0.217742,117,23.64
+step_rate,AIMD rate,step,1,c03a54f1-1856-4f68-b368-4b42d9136763,1000,1000,0,150.6,6.64,150.599,False,0,1120,47,120,120,202.931,202.5,293.0,0.217742,113,23.54
+fixed16_backoff_pause,"Fixed 16, backoff + provider pause",steady,2,08aedc15-4a7b-4a57-83ab-35558d0932ce,1000,1000,0,110.27,9.068,110.161,False,618,1691,618,691,691,202.603,202.5,293.0,0.217742,3,
+adaptive_ceil_pause,"AIMD, ceil + provider pause",steady,2,f9e7a69c-ed65-4297-a567-9ff06fff44cd,1000,1000,0,115.0,8.695,114.735,False,24,1097,24,97,97,203.449,204.0,293.0,0.217742,70,
+step_fixed4,Fixed 4 (tuned for 20 req/s),step,2,a8d53ecf-ff27-4216-8e96-db130ee72830,1000,1000,0,152.78,6.545,152.615,False,0,33835,32762,32835,32835,202.619,202.5,292.0,0.217742,3,24.61
+step_adaptive_pause,"AIMD, ceil + provider pause",step,2,c2db55df-70cf-49d5-911a-0b64f6849f4f,1000,1000,0,175.47,5.699,175.158,False,31,1104,31,104,104,203.233,202.5,293.05,0.217742,70,22.09
+rate_adaptive_pause,AIMD rate + provider pause,steady,2,da2d67c2-2ca7-456b-9f64-b1ab1199c034,1000,1000,0,192.54,5.194,192.529,False,13,1086,13,86,86,203.112,203.5,293.0,0.217742,111,
+rate_adaptive,AIMD rate,steady,2,57721aea-20d8-4220-ac7f-d90e6b259840,1000,1000,0,108.26,9.237,108.318,False,0,1095,22,95,95,203.125,202.0,293.0,0.217742,112,
+step_rate_pause,AIMD rate + provider pause,step,2,3f8d885b-2285-4b0d-97ee-1bd53fd47897,1000,1000,0,154.16,6.487,153.951,False,32,1105,32,105,105,202.937,202.0,293.0,0.217742,116,23.57
+step_rate,AIMD rate,step,2,8563b6aa-9671-461b-b191-2e032ab18aa3,1000,1000,0,151.0,6.622,150.837,False,0,1119,46,119,119,202.914,203.0,294.0,0.217742,111,23.58

@@ -21,6 +21,10 @@ public class TaskRepository {
                           BigDecimal estimatedCostUsd) {
     }
 
+    /** An input line identical to an earlier one: served by that line's task instead of a second provider call. */
+    public record NewAlias(int lineNo, String inputJson, UUID taskId) {
+    }
+
     /** A task row locked by {@link #lockNextEligible()}, joined with the job settings needed to run it. */
     public record Candidate(UUID taskId, UUID jobId, String prompt, String idempotencyKey,
                             BigDecimal estimatedCostUsd, int maxAttempts, String model, int maxOutputTokens,
@@ -56,6 +60,19 @@ public class TaskRepository {
                     ps.setString(6, t.idempotencyKey());
                     ps.setInt(7, maxAttempts);
                     ps.setBigDecimal(8, t.estimatedCostUsd());
+                });
+    }
+
+    public void batchInsertAliases(UUID jobId, List<NewAlias> aliases) {
+        jdbc.batchUpdate("""
+                        INSERT INTO task_aliases (job_id, line_no, input_data, task_id)
+                        VALUES (?, ?, ?::jsonb, ?)
+                        """,
+                aliases, 1000, (ps, a) -> {
+                    ps.setObject(1, jobId);
+                    ps.setInt(2, a.lineNo());
+                    ps.setString(3, a.inputJson());
+                    ps.setObject(4, a.taskId());
                 });
     }
 

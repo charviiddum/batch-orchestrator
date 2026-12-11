@@ -17,11 +17,13 @@ import org.springframework.stereotype.Service;
 
 /**
  * Streams a job's outcome as JSONL: one line per input line, in input order, including failures, so the output
- * can be joined back to the dataset by {@code id} / {@code line}. Reads in keyset-paginated chunks, so memory
- * use does not grow with the job size.
+ * can be joined back to the dataset by {@code id} / {@code line}. A line whose request was identical to an
+ * earlier line shares that line's outcome ({@code duplicateOfLine}) and costs 0: the provider was called once.
+ * Reads in keyset-paginated chunks, so memory use does not grow with the job size.
  *
  * <pre>{"id":"7","line":7,"status":"SUCCEEDED","output":"...","error":null,"attempts":1,
- *  "usage":{"inputTokens":12,"outputTokens":80},"costUsd":0.000126,"fromCache":false,"input":{...}}</pre>
+ *  "usage":{"inputTokens":12,"outputTokens":80},"costUsd":0.000126,"fromCache":false,"duplicateOfLine":null,
+ *  "input":{...}}</pre>
  */
 @Service
 public class ResultExportService {
@@ -29,7 +31,8 @@ public class ResultExportService {
     private static final int CHUNK = 1000;
 
     private record Row(int lineNo, String status, String inputJson, int attempts, String lastError, String content,
-                       Integer inputTokens, Integer outputTokens, BigDecimal costUsd, Boolean fromCache) {
+                       Integer inputTokens, Integer outputTokens, BigDecimal costUsd, Boolean fromCache,
+                       Integer duplicateOf) {
     }
 
     private final JdbcTemplate jdbc;
@@ -67,13 +70,22 @@ public class ResultExportService {
 
     private List<Row> page(UUID jobId, int afterLine) {
         return jdbc.query("""
-                        SELECT t.line_no, t.status, t.input_data::text AS input, t.attempt_count, t.last_error,
+                        SELECT x.line_no, t.status, x.input, t.attempt_count, t.last_error,
                                r.result->>'content' AS content, r.input_tokens, r.output_tokens,
-                               r.actual_cost_usd, r.from_cache
-                        FROM tasks t
+                               CASE WHEN x.duplicate_of IS NULL THEN r.actual_cost_usd ELSE 0 END AS actual_cost_usd,
+                               r.from_cache, x.duplicate_of
+                        FROM (SELECT t.id AS task_id, t.line_no, t.input_data::text AS input,
+                                     NULL::int AS duplicate_of
+                              FROM tasks t
+                              WHERE t.job_id = ? AND t.line_no > ?
+                              UNION ALL
+                              SELECT a.task_id, a.line_no, a.input_data::text, ct.line_no
+                              FROM task_aliases a
+                              JOIN tasks ct ON ct.id = a.task_id
+                              WHERE a.job_id = ? AND a.line_no > ?) x
+                        JOIN tasks t ON t.id = x.task_id
                         LEFT JOIN task_results r ON r.task_id = t.id
-                        WHERE t.job_id = ? AND t.line_no > ?
-                        ORDER BY t.line_no
+                        ORDER BY x.line_no
                         LIMIT ?
                         """,
                 (rs, n) -> new Row(
@@ -86,8 +98,9 @@ public class ResultExportService {
                         (Integer) rs.getObject("input_tokens"),
                         (Integer) rs.getObject("output_tokens"),
                         rs.getBigDecimal("actual_cost_usd"),
-                        (Boolean) rs.getObject("from_cache")),
-                jobId, afterLine, CHUNK);
+                        (Boolean) rs.getObject("from_cache"),
+                        (Integer) rs.getObject("duplicate_of")),
+                jobId, afterLine, jobId, afterLine, CHUNK);
     }
 
     private String toLine(Row row) {
@@ -109,6 +122,7 @@ public class ResultExportService {
             }
             node.put("costUsd", row.costUsd());
             node.put("fromCache", row.fromCache());
+            node.put("duplicateOfLine", row.duplicateOf());
             node.set("input", input);
             return mapper.writeValueAsString(node);
         } catch (JsonProcessingException e) {
